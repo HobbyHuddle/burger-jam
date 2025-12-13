@@ -1,0 +1,122 @@
+[gd_scene load_steps=13 format=3 uid="uid://cq8fn8sj861ne"]
+
+[ext_resource type="Script" uid="uid://d30sn8y65bqhm" path="res://tests/game_level.gd" id="1_6tqa2"]
+[ext_resource type="Texture2D" uid="uid://3ei0ip70mjnh" path="res://tests/prototyping/PNG/Dark/texture_08.png" id="1_7o1wb"]
+[ext_resource type="Texture2D" uid="uid://dhfkct1x4hx2n" path="res://tests/prototyping/PNG/Light/texture_07.png" id="2_kx1qd"]
+[ext_resource type="PackedScene" uid="uid://bp2anto7oyvs1" path="res://assets/burgers/ingredient_2d.tscn" id="2_oqtbb"]
+[ext_resource type="Texture2D" uid="uid://cfk31cv2a14ji" path="res://tests/prototyping/PNG/Purple/texture_13.png" id="3_oqtbb"]
+[ext_resource type="Texture2D" uid="uid://b7vn81fy8gi78" path="res://tests/prototyping/PNG/Orange/texture_01.png" id="3_pygge"]
+[ext_resource type="Script" uid="uid://barrtig30x7gk" path="res://tests/customer_2d.gd" id="4_bldwh"]
+[ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="5_uex5r"]
+[ext_resource type="Resource" uid="uid://diavsoxvgb5ag" path="res://assets/burgers/resources/beef.tres" id="6_j35wf"]
+[ext_resource type="Resource" uid="uid://tq2i57onbv2p" path="res://assets/burgers/resources/mayo.tres" id="7_g1efi"]
+[ext_resource type="PackedScene" uid="uid://dh0oyqphgxvdv" path="res://assets/ui/ingredient_button.tscn" id="11_uex5r"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_uex5r"]
+font_size = 32
+
+[node name="GameLevel" type="Node2D" node_paths=PackedStringArray("ingredients_list", "bun", "order_request", "customers_list", "marker", "timer", "time_label")]
+script = ExtResource("1_6tqa2")
+ingredients_list = NodePath("CanvasLayer/RightPanel/MarginContainer/IngredientsList")
+bun = NodePath("Bun")
+order_request = NodePath("CanvasLayer/RequestLabel")
+customers_list = [NodePath("Customer2D"), NodePath("Customer2D2")]
+marker = NodePath("EntryMarker")
+timer = NodePath("Timer")
+time_label = NodePath("CanvasLayer/RightPanel/MarginContainer2/TimeLabel")
+
+[node name="background" type="Sprite2D" parent="."]
+position = Vector2(398.99997, 397)
+scale = Vector2(0.79101557, 0.7792969)
+texture = ExtResource("1_7o1wb")
+
+[node name="Customer2D" type="Sprite2D" parent="."]
+position = Vector2(-182, 271)
+scale = Vector2(0.111328125, 0.16601563)
+texture = ExtResource("3_oqtbb")
+script = ExtResource("4_bldwh")
+favorites = Array[ExtResource("5_uex5r")]([ExtResource("6_j35wf"), ExtResource("7_g1efi")])
+order = "Gimme a burger with mayo only."
+
+[node name="Customer2D2" type="Sprite2D" parent="."]
+position = Vector2(-182, 271)
+scale = Vector2(0.111328125, 0.16601563)
+texture = ExtResource("3_oqtbb")
+script = ExtResource("4_bldwh")
+favorites = Array[ExtResource("5_uex5r")]([ExtResource("6_j35wf"), ExtResource("7_g1efi")])
+
+[node name="Table" type="Sprite2D" parent="."]
+position = Vector2(299, 515)
+scale = Vector2(0.58593744, 0.16162117)
+texture = ExtResource("2_kx1qd")
+
+[node name="Bun" parent="." instance=ExtResource("2_oqtbb")]
+position = Vector2(300, 541)
+texture = ExtResource("3_pygge")
+region_rect = Rect2(264, 512, 496, 32)
+
+[node name="EntryMarker" type="Marker2D" parent="."]
+position = Vector2(293, 271)
+
+[node name="ExitMarker" type="Marker2D" parent="."]
+position = Vector2(916, 271)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 20.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="RightPanel" type="VBoxContainer" parent="CanvasLayer"]
+anchors_preset = -1
+anchor_left = 0.755
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_vertical = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/RightPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="IngredientsList" type="VBoxContainer" parent="CanvasLayer/RightPanel/MarginContainer"]
+layout_mode = 2
+
+[node name="Ingredient" parent="CanvasLayer/RightPanel/MarginContainer/IngredientsList" instance=ExtResource("11_uex5r")]
+layout_mode = 2
+
+[node name="Ingredient2" type="Button" parent="CanvasLayer/RightPanel/MarginContainer/IngredientsList"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Tomato"
+
+[node name="Ingredient3" type="Button" parent="CanvasLayer/RightPanel/MarginContainer/IngredientsList"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Chicken Patty"
+
+[node name="Ingredient4" type="Button" parent="CanvasLayer/RightPanel/MarginContainer/IngredientsList"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Beef Patty"
+
+[node name="Ingredient5" type="Button" parent="CanvasLayer/RightPanel/MarginContainer/IngredientsList"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Mayo"
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/RightPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TimeLabel" type="Label" parent="CanvasLayer/RightPanel/MarginContainer2"]
+layout_mode = 2
+text = ":30"
+label_settings = SubResource("LabelSettings_uex5r")
+horizontal_alignment = 1
+
+[node name="RequestLabel" type="Label" parent="CanvasLayer"]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Order Request"

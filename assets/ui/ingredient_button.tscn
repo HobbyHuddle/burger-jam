@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://dh0oyqphgxvdv"]
+
+[ext_resource type="Script" uid="uid://dy8ptd0ds2b6g" path="res://tests/ingredient_button.gd" id="1_jvcde"]
+[ext_resource type="PackedScene" uid="uid://bp2anto7oyvs1" path="res://assets/burgers/ingredient_2d.tscn" id="2_58ooe"]
+
+[node name="Ingredient" type="Button"]
+size_flags_vertical = 3
+text = "Lettuce"
+script = ExtResource("1_jvcde")
+food_name = "pickles"
+item = ExtResource("2_58ooe")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

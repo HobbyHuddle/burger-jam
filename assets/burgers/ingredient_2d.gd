@@ -1,0 +1,1 @@
+class_name Ingredient2D extends Sprite2D

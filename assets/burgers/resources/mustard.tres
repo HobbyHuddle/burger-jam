@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="Ingredient" load_steps=2 format=3 uid="uid://d1xg7ix6nuaha"]
+
+[ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="1_qcgkh"]
+
+[resource]
+script = ExtResource("1_qcgkh")
+metadata/_custom_type_script = "uid://ha2cvtfxtyu8"
