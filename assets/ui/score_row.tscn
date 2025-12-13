@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://cq1snh3ss6xre"]
+
+[ext_resource type="Script" uid="uid://bd2yve3n3aoga" path="res://assets/ui/score_row.gd" id="1_yp7xp"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_g1efi"]
+font_size = 18
+
+[sub_resource type="LabelSettings" id="LabelSettings_a7r32"]
+font_size = 18
+
+[node name="ScoreRow" type="HBoxContainer" node_paths=PackedStringArray("name_label", "value_label")]
+script = ExtResource("1_yp7xp")
+row_name = "Row Name"
+name_label = NodePath("Name")
+value_label = NodePath("Value")
+
+[node name="Name" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Good Orders"
+label_settings = SubResource("LabelSettings_g1efi")
+
+[node name="Value" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0"
+label_settings = SubResource("LabelSettings_a7r32")
+horizontal_alignment = 1

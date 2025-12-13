@@ -1,5 +1,8 @@
 class_name GameLevel extends Node2D
 
+signal score_updated(stats : Dictionary)
+signal game_ended
+
 @export var ingredient_2d : PackedScene
 @export var ingredients_list : VBoxContainer
 @export var bun : Node2D
@@ -12,12 +15,13 @@ class_name GameLevel extends Node2D
 @export var time_label : Label
 @export var stack_height : int = 32
 
-var ingredients_count : int
 var current_order : Array
 var current_customer : Customer2D
 var is_ordering : bool = true
 var order_complete : bool = false
 var score : int = 0
+var player_stats : Dictionary = {'bonus': 0, 'penalty': 0, 'correct': 0, 'incorrect': 0, 'score': 0}
+var is_last_order : bool = false
 
 
 func _ready():
@@ -44,12 +48,28 @@ func _physics_process(_delta):
 
 	if order_complete:
 		update_score()
+		if not customers_list and is_last_order:
+			end_game()
 		current_customer.leave(exit_marker.position)
+	
+	if not customers_list and not is_last_order:
+		is_last_order = true
 
 
 func update_score():
 	is_ordering = true
 	order_complete = false
+	for item in bun.get_children():
+		# favorites value * 2, dislikes -value * 2
+		if item.ingredient in current_customer.favorites:
+			player_stats['bonus'] += (item.ingredient.value *2)
+			player_stats['correct'] += 1
+		elif item.ingredient in current_customer.dislikes:
+			player_stats['penalty'] -= (item.ingredient.value *2)
+			player_stats['incorrect'] += 1
+		else:
+			player_stats['score'] += item.ingredient.value
+	serve()
 
 
 func check_order():
@@ -57,23 +77,28 @@ func check_order():
 	burger.sort_custom(func (a,b): return a.name.naturalnocasecmp_to(b.name) < 0)
 	if burger == current_order:
 		order_complete = true
-		serve()
 	elif timer.time_left < 0.2:
 		timer.stop()
+		current_customer.leave(exit_marker.position)
+		update_score()
 
 
+## Clear the board to prepare for the next customer.
 func serve():
+	await get_tree().create_timer(0.25).timeout
 	burger = []
-	for item in bun.find_children('*', 'Ingredient2D'):
-		score += item.ingredient.value
+	for item in bun.get_children():
 		item.queue_free()
 
 
+func end_game():
+	score_updated.emit(player_stats)
+
+
 func _on_ingredient_selected(item : Ingredient):
-	ingredients_count += 1
 	var food = ingredient_2d.instantiate()
 	food.init(item)
 	bun.add_child(food)
 	burger.append(item)
-	food.position.y -= (stack_height *ingredients_count)
+	food.position.y -= (stack_height *len(burger))
 	
