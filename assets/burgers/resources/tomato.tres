@@ -1,7 +1,10 @@
-[gd_resource type="Resource" script_class="Ingredient" load_steps=2 format=3 uid="uid://dewdcuyqxu1r5"]
+[gd_resource type="Resource" script_class="Ingredient" load_steps=3 format=3 uid="uid://dewdcuyqxu1r5"]
 
 [ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="1_fgj44"]
+[ext_resource type="Texture2D" uid="uid://bao6jnql1seek" path="res://assets/burgers/textures/tomatoes.png" id="2_5suei"]
 
 [resource]
 script = ExtResource("1_fgj44")
+name = "Tomatoes"
+texture = ExtResource("2_5suei")
 metadata/_custom_type_script = "uid://ha2cvtfxtyu8"

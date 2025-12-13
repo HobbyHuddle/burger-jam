@@ -1,10 +1,14 @@
 class_name IngredientButton extends Button
 
-signal ingredient_selected(item)
+signal ingredient_selected(item : Ingredient)
 
 
-@export var food_name : String
-@export var item : PackedScene
+@export var item : Ingredient
+
+
+func _process(_delta):
+	if not text == item.name:
+		text = item.name
 
 
 func _on_pressed():

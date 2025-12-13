@@ -10,9 +10,10 @@ config_version=5
 
 [application]
 
-config/name="burger_grind"
-config/description="3-day game jam creation, inspired by the classic Burger Time and original Mario Bros."
+config/name="burger_mind"
+config/description="3-day game jam creation, inspired by the classic Burger Time, Cook Serve Delicious, and original Mario Bros."
 config/version="1.0"
+run/main_scene="uid://cq8fn8sj861ne"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 config/icon="res://icon.svg"
 

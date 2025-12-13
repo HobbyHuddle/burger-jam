@@ -4,10 +4,17 @@
 [ext_resource type="PackedScene" uid="uid://bp2anto7oyvs1" path="res://assets/burgers/ingredient_2d.tscn" id="2_58ooe"]
 
 [node name="Ingredient" type="Button"]
-size_flags_vertical = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -33.0
+offset_right = 33.0
+offset_bottom = 31.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
 text = "Lettuce"
 script = ExtResource("1_jvcde")
-food_name = "pickles"
 item = ExtResource("2_58ooe")
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]

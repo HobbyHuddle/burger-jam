@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Ingredient" load_steps=3 format=3 uid="uid://diavsoxvgb5ag"]
 
 [ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="1_qewwi"]
-[ext_resource type="Texture2D" uid="uid://c0qicfob58yos" path="res://tests/prototyping/PNG/Red/texture_01.png" id="2_j3yuo"]
+[ext_resource type="Texture2D" uid="uid://braefolx84uad" path="res://assets/burgers/textures/beef_patty.png" id="2_j3yuo"]
 
 [resource]
 script = ExtResource("1_qewwi")

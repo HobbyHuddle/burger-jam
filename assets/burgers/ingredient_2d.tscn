@@ -5,6 +5,5 @@
 
 [node name="Ingredient2D" type="Sprite2D"]
 texture = ExtResource("1_gpm7d")
-region_enabled = true
 region_rect = Rect2(256, 512, 512, 32)
 script = ExtResource("1_q0qfg")
