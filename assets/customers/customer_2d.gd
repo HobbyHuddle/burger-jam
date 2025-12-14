@@ -3,20 +3,19 @@ class_name Customer2D extends Sprite2D
 enum CustomerState { IDLE, ENTER, ORDER, EXIT }
 
 @export var customer : Customer
-#@export var favorites : Array[Ingredient]
-#@export var dislikes : Array[Ingredient]
 @export var order : Array[Ingredient]
 @export var order_text : String
 @export var comments : Array[String]
-@export var speed : float = 5
+@export var speed : float = 8
 
 var state : CustomerState = CustomerState.IDLE
 var destination : Vector2
 var is_active := false
+var feedback : String
 
 
-func _ready():
-	order_random_burger()
+#func _ready():
+	#order_random_burger()
 
 
 func set_customer(new_customer: Customer):
@@ -30,7 +29,7 @@ func _physics_process(_delta):
 			if is_active:
 				state = CustomerState.ENTER
 		CustomerState.ENTER:
-			if position.x <= destination.x:
+			if position.x < destination.x:
 				position.x += speed
 			if position.x >= destination.x:
 				state = CustomerState.ORDER
@@ -38,7 +37,8 @@ func _physics_process(_delta):
 			if position.x <= destination.x:
 				position.x += speed
 		CustomerState.ORDER:
-			get_order()
+			if not order:
+				order_random_burger()
 
 
 func arrive(pos: Vector2):
@@ -46,6 +46,7 @@ func arrive(pos: Vector2):
 	destination = pos
 
 
+## Randomly generate an order based on what they like.
 func order_random_burger():
 	var count = randi_range(1, len(customer.favorites))
 	for i in range(count):
@@ -59,9 +60,13 @@ func leave(pos: Vector2):
 	destination = pos
 
 
-## Randomly generate an order based on what they like.
-func get_order():
-	pass
+func rate_order(rating: int):
+	if rating == 3:
+		feedback = 'So delicious! Thank you!'
+	elif rating == 1:
+		feedback = 'Not good.'
+	else:
+		feedback = 'Thanks!'
 
 
 func get_order_text():

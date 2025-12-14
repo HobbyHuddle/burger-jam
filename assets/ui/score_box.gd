@@ -15,4 +15,7 @@ func _on_game_level_score_updated(stats):
 	scores = stats
 	#show()
 	container.show()
-	
+
+
+func _on_game_level_level_reset():
+	container.hide()

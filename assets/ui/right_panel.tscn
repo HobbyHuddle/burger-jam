@@ -1,0 +1,47 @@
+[gd_scene load_steps=4 format=3 uid="uid://ceeh8rdblxcn6"]
+
+[ext_resource type="Script" uid="uid://uj2pxs4o5lpf" path="res://assets/ui/ingredient_station.gd" id="1_6n34o"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1n34j"]
+bg_color = Color(0.46011007, 0.025972497, 0.23919314, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_uex5r"]
+font_size = 32
+
+[node name="CookingBus" type="Control"]
+layout_mode = 3
+anchor_left = 0.7546875
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_vertical = 3
+script = ExtResource("1_6n34o")
+metadata/_edit_use_anchors_ = true
+
+[node name="BackPanel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 0.4000244
+offset_right = 313.40002
+offset_bottom = 722.0
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_1n34j")
+
+[node name="Layout" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="TimeMargin" type="MarginContainer" parent="Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TimeLabel" type="Label" parent="Layout/TimeMargin"]
+layout_mode = 2
+text = ":30"
+label_settings = SubResource("LabelSettings_uex5r")
+horizontal_alignment = 1
