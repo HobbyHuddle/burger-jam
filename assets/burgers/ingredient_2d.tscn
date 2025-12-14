@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://bp2anto7oyvs1"]
 
-[ext_resource type="Texture2D" uid="uid://dm0vqm645n7lh" path="res://tests/prototyping/PNG/Purple/texture_02.png" id="1_gpm7d"]
+[ext_resource type="Texture2D" uid="uid://cg6oxaamaieas" path="res://assets/burgers/textures/bun_bottom.png" id="1_gpm7d"]
 [ext_resource type="Script" uid="uid://bcil5e4l35wlp" path="res://assets/burgers/ingredient_2d.gd" id="1_q0qfg"]
 
 [node name="Ingredient2D" type="Sprite2D"]

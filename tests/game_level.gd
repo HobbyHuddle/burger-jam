@@ -1,19 +1,25 @@
 class_name GameLevel extends Node2D
 
 signal score_updated(stats : Dictionary)
-signal game_ended
 
+@export var customer_2d : PackedScene
 @export var ingredient_2d : PackedScene
 @export var ingredients_list : VBoxContainer
+@export var customer_queue : CustomerQueue
 @export var bun : Node2D
 @export var order_request : Label
 @export var burger : Array[Ingredient]
-@export var customers_list : Array[Customer2D]
+@export var customers_list : Array
+@export var spawn_point : Marker2D
 @export var marker : Marker2D
 @export var exit_marker : Marker2D
 @export var timer : Timer
 @export var time_label : Label
 @export var stack_height : int = 32
+@export var customer_count : int = 5
+
+@onready var audio : AudioStreamPlayer2D = $MusicPlayer
+@onready var sfx : SFXPlayer = $SFXPlayer
 
 var current_order : Array
 var current_customer : Customer2D
@@ -27,6 +33,8 @@ var is_last_order : bool = false
 func _ready():
 	for item in ingredients_list.find_children('*', 'IngredientButton', false):
 		item.ingredient_selected.connect(_on_ingredient_selected)
+	
+	customers_list = customer_queue.get_children()
 
 
 func _process(_delta):
@@ -44,7 +52,7 @@ func _physics_process(_delta):
 
 	if current_customer.position.x >= marker.position.x:
 		order_request.text = current_customer.order_text
-	check_order()
+	#check_order()
 
 	if order_complete:
 		update_score()
@@ -60,11 +68,10 @@ func update_score():
 	is_ordering = true
 	order_complete = false
 	for item in bun.get_children():
-		# favorites value * 2, dislikes -value * 2
-		if item.ingredient in current_customer.favorites:
+		if item.ingredient in current_customer.customer.favorites:
 			player_stats['bonus'] += (item.ingredient.value *2)
 			player_stats['correct'] += 1
-		elif item.ingredient in current_customer.dislikes:
+		elif item.ingredient in current_customer.customer.dislikes:
 			player_stats['penalty'] -= (item.ingredient.value *2)
 			player_stats['incorrect'] += 1
 		else:
@@ -99,6 +106,18 @@ func _on_ingredient_selected(item : Ingredient):
 	var food = ingredient_2d.instantiate()
 	food.init(item)
 	bun.add_child(food)
-	burger.append(item)
+	sfx.play_sfx(item.sfx)
+	if not 'bun' in item.name.to_lower():
+		burger.append(item)
 	food.position.y -= (stack_height *len(burger))
-	
+
+
+func _on_top_bun_prep_finished():
+	print_debug('Top bun finished!')
+	check_order()
+
+
+func _on_reset_burger():
+	burger = []
+	for item in bun.get_children():
+		item.queue_free()

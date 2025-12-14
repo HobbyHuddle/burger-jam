@@ -1,7 +1,13 @@
-[gd_resource type="Resource" script_class="Ingredient" load_steps=2 format=3 uid="uid://c78thyeacr7fl"]
+[gd_resource type="Resource" script_class="Ingredient" load_steps=4 format=3 uid="uid://c78thyeacr7fl"]
 
 [ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="1_mtbto"]
+[ext_resource type="Texture2D" uid="uid://diegf67ihq0wb" path="res://assets/burgers/textures/onions.png" id="2_hj3f4"]
+[ext_resource type="AudioStream" uid="uid://cl40soidt3ddu" path="res://assets/sound/SFX_Punchv3.wav" id="2_kh4qn"]
 
 [resource]
 script = ExtResource("1_mtbto")
+name = "Onions"
+texture = ExtResource("2_hj3f4")
+value = 25
+sfx = ExtResource("2_kh4qn")
 metadata/_custom_type_script = "uid://ha2cvtfxtyu8"

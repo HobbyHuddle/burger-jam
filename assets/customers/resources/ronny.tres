@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Customer" load_steps=9 format=3 uid="uid://d0mk40ca141jq"]
+
+[ext_resource type="Texture2D" uid="uid://n2sct6greuj6" path="res://assets/customers/man.png" id="1_1pciy"]
+[ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="1_qr2g1"]
+[ext_resource type="Script" uid="uid://bqrg6edptvypw" path="res://assets/customers/customer.gd" id="2_qa5wf"]
+[ext_resource type="Resource" uid="uid://d1xg7ix6nuaha" path="res://assets/burgers/resources/mustard.tres" id="3_a2uj8"]
+[ext_resource type="Resource" uid="uid://diavsoxvgb5ag" path="res://assets/burgers/resources/beef.tres" id="4_deau3"]
+[ext_resource type="Resource" uid="uid://cbdv1hvb8257q" path="res://assets/burgers/resources/pickle.tres" id="5_1pciy"]
+[ext_resource type="Resource" uid="uid://c78thyeacr7fl" path="res://assets/burgers/resources/onion.tres" id="6_ifk36"]
+[ext_resource type="Resource" uid="uid://dxpenxftk4fje" path="res://assets/burgers/resources/lettuce.tres" id="7_7vx26"]
+
+[resource]
+script = ExtResource("2_qa5wf")
+avatar = ExtResource("1_1pciy")
+name = "Ronny"
+favorites = Array[ExtResource("1_qr2g1")]([ExtResource("4_deau3"), ExtResource("5_1pciy"), ExtResource("6_ifk36"), ExtResource("7_7vx26")])
+dislikes = Array[ExtResource("1_qr2g1")]([ExtResource("3_a2uj8")])
+metadata/_custom_type_script = "uid://bqrg6edptvypw"

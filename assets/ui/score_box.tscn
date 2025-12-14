@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://ckcbm0nl5m2dh"]
+
+[ext_resource type="Script" uid="uid://dlq2ypiohd4di" path="res://assets/ui/score_box.gd" id="1_ea1ww"]
+[ext_resource type="PackedScene" uid="uid://cq1snh3ss6xre" path="res://assets/ui/score_row.tscn" id="2_8csbp"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_j35wf"]
+font_size = 24
+
+[node name="ScoreBox" type="VBoxContainer" node_paths=PackedStringArray("container", "rows")]
+script = ExtResource("1_ea1ww")
+container = NodePath("")
+rows = [NodePath("ScoreRow3"), NodePath("ScoreRow"), NodePath("ScoreRow2")]
+
+[node name="Heading" type="Label" parent="."]
+layout_mode = 2
+text = "Summary"
+label_settings = SubResource("LabelSettings_j35wf")
+horizontal_alignment = 1
+
+[node name="ScoreRow3" parent="." instance=ExtResource("2_8csbp")]
+layout_mode = 2
+row_name = "score"
+
+[node name="ScoreRow" parent="." instance=ExtResource("2_8csbp")]
+layout_mode = 2
+row_name = "bonus"
+
+[node name="ScoreRow2" parent="." instance=ExtResource("2_8csbp")]
+layout_mode = 2
+row_name = "penalty"

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b70u3r6m7i44m"
+path="res://.godot/imported/Quircky Shop.ogg-9b76fe49c39bfdfc217ed23fb7230ea6.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/sound/Quircky Shop.ogg"
+dest_files=["res://.godot/imported/Quircky Shop.ogg-9b76fe49c39bfdfc217ed23fb7230ea6.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

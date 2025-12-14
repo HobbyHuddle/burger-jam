@@ -1,7 +1,9 @@
-[gd_resource type="Resource" script_class="Ingredient" load_steps=2 format=3 uid="uid://df6hi7o1kjpu2"]
+[gd_resource type="Resource" script_class="Ingredient" load_steps=3 format=3 uid="uid://df6hi7o1kjpu2"]
 
 [ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="1_pm2c1"]
+[ext_resource type="AudioStream" uid="uid://cpx1c0paoolmf" path="res://assets/sound/SFX_Punchv5.wav" id="2_ui1fy"]
 
 [resource]
 script = ExtResource("1_pm2c1")
+sfx = ExtResource("2_ui1fy")
 metadata/_custom_type_script = "uid://ha2cvtfxtyu8"

@@ -1,9 +1,11 @@
-[gd_scene load_steps=3 format=3 uid="uid://dh0oyqphgxvdv"]
+[gd_scene load_steps=4 format=3 uid="uid://dh0oyqphgxvdv"]
 
+[ext_resource type="StyleBox" uid="uid://hfgf3qwk8v84" path="res://assets/ui/themes/btn_yellow.tres" id="1_58ooe"]
 [ext_resource type="Script" uid="uid://dy8ptd0ds2b6g" path="res://tests/ingredient_button.gd" id="1_jvcde"]
 [ext_resource type="PackedScene" uid="uid://bp2anto7oyvs1" path="res://assets/burgers/ingredient_2d.tscn" id="2_58ooe"]
 
 [node name="Ingredient" type="Button"]
+custom_minimum_size = Vector2(0, 35)
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -13,6 +15,7 @@ offset_bottom = 31.0
 grow_horizontal = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
+theme_override_styles/normal = ExtResource("1_58ooe")
 text = "Lettuce"
 script = ExtResource("1_jvcde")
 item = ExtResource("2_58ooe")

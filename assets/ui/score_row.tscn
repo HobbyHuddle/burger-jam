@@ -11,18 +11,31 @@ font_size = 18
 [node name="ScoreRow" type="HBoxContainer" node_paths=PackedStringArray("name_label", "value_label")]
 script = ExtResource("1_yp7xp")
 row_name = "Row Name"
-name_label = NodePath("Name")
-value_label = NodePath("Value")
+name_label = NodePath("MarginContainer/Name")
+value_label = NodePath("MarginContainer2/Value")
 
-[node name="Name" type="Label" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_right = 8
+
+[node name="Name" type="Label" parent="MarginContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Good Orders"
 label_settings = SubResource("LabelSettings_g1efi")
+horizontal_alignment = 1
 
-[node name="Value" type="Label" parent="."]
+[node name="MarginContainer2" type="MarginContainer" parent="."]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_right = 8
+
+[node name="Value" type="Label" parent="MarginContainer2"]
+layout_mode = 2
+size_flags_horizontal = 6
 text = "0"
 label_settings = SubResource("LabelSettings_a7r32")
-horizontal_alignment = 1

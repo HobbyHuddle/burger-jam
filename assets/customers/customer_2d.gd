@@ -1,8 +1,10 @@
 class_name Customer2D extends Sprite2D
 
 enum CustomerState { IDLE, ENTER, ORDER, EXIT }
-@export var favorites : Array[Ingredient]
-@export var dislikes : Array[Ingredient]
+
+@export var customer : Customer
+#@export var favorites : Array[Ingredient]
+#@export var dislikes : Array[Ingredient]
 @export var order : Array[Ingredient]
 @export var order_text : String
 @export var comments : Array[String]
@@ -15,6 +17,11 @@ var is_active := false
 
 func _ready():
 	order_random_burger()
+
+
+func set_customer(new_customer: Customer):
+	customer = new_customer
+	texture = customer.avatar
 
 
 func _physics_process(_delta):
@@ -32,8 +39,6 @@ func _physics_process(_delta):
 				position.x += speed
 		CustomerState.ORDER:
 			get_order()
-		#_:
-			#state = CustomerState.IDLE
 
 
 func arrive(pos: Vector2):
@@ -42,9 +47,9 @@ func arrive(pos: Vector2):
 
 
 func order_random_burger():
-	var count = randi_range(1, len(favorites))
+	var count = randi_range(1, len(customer.favorites))
 	for i in range(count):
-		var item = favorites.pick_random()
+		var item = customer.favorites.pick_random()
 		order.append(item)
 	get_order_text()
 
@@ -62,4 +67,4 @@ func get_order():
 func get_order_text():
 	order_text = ''
 	for item in order:
-		order_text += ', %s' % item.name
+		order_text += '%s\n' % item.name

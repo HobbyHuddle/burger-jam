@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://cuhpp62xriicd"]
+
+[ext_resource type="Texture2D" uid="uid://cfk31cv2a14ji" path="res://tests/prototyping/PNG/Purple/texture_13.png" id="1_fio66"]
+[ext_resource type="Script" uid="uid://barrtig30x7gk" path="res://assets/customers/customer_2d.gd" id="2_27wjk"]
+
+[node name="Customer2D" type="Sprite2D"]
+texture = ExtResource("1_fio66")
+script = ExtResource("2_27wjk")
