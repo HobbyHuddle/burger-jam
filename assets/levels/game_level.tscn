@@ -1,22 +1,131 @@
-[gd_scene load_steps=5 format=3 uid="uid://cmbkmcx7xaalw"]
+[gd_scene load_steps=19 format=3 uid="uid://cmbkmcx7xaalw"]
 
 [ext_resource type="Script" uid="uid://4yphe58gjq4" path="res://assets/levels/level_manager.gd" id="1_0vohp"]
-[ext_resource type="Texture2D" uid="uid://bnmv4h1fdox3" path="res://assets/levels/burger_background.png" id="2_h16uf"]
+[ext_resource type="Texture2D" uid="uid://bnmv4h1fdox3" path="res://assets/levels/textures/burger_background.png" id="2_h16uf"]
+[ext_resource type="Script" uid="uid://dvm6thlmy4p8u" path="res://assets/customers/customer_queue.gd" id="3_46gny"]
 [ext_resource type="Script" uid="uid://bngq5wst3yg4d" path="res://assets/shared/state_machine.gd" id="3_xoq4c"]
 [ext_resource type="Script" uid="uid://c7ggt4oov5lwo" path="res://assets/shared/states/queue_state.gd" id="4_bovn6"]
+[ext_resource type="PackedScene" uid="uid://cuhpp62xriicd" path="res://assets/customers/customer_2d.tscn" id="4_tm7ol"]
+[ext_resource type="Script" uid="uid://bqrg6edptvypw" path="res://assets/customers/customer.gd" id="5_kvmcv"]
+[ext_resource type="Resource" uid="uid://dmpq77h8ag6gm" path="res://assets/customers/resources/jamie.tres" id="6_r4vfy"]
+[ext_resource type="Resource" uid="uid://dhull2kd83ih8" path="res://assets/customers/resources/tammy.tres" id="7_kfedt"]
+[ext_resource type="Texture2D" uid="uid://d37g41q4titti" path="res://assets/levels/textures/serving_counter.png" id="8_kfedt"]
+[ext_resource type="Script" uid="uid://b8uj0toxgnysb" path="res://assets/shared/order_manager.gd" id="8_kvmcv"]
+[ext_resource type="Texture2D" uid="uid://df8jahrvrj5q0" path="res://assets/levels/textures/food_tray.png" id="9_l6d87"]
+[ext_resource type="Script" uid="uid://d3kvrw7j36nto" path="res://assets/shared/food_tray.gd" id="10_011wy"]
+[ext_resource type="PackedScene" uid="uid://bp2anto7oyvs1" path="res://assets/burgers/ingredient_2d.tscn" id="11_l2g2o"]
+[ext_resource type="PackedScene" uid="uid://cxnfdh05vi08q" path="res://assets/ui/ingredient_station.tscn" id="11_r4vfy"]
+[ext_resource type="Script" uid="uid://rostu6kkkequ" path="res://assets/ui/story_board.gd" id="14_bxmi8"]
+[ext_resource type="Resource" uid="uid://dx3e6wpa5qqsi" path="res://assets/shared/resources/story_welcome.tres" id="15_sr7vs"]
 
-[node name="GameLevel" type="Node2D" node_paths=PackedStringArray("state_machine")]
+[sub_resource type="LabelSettings" id="LabelSettings_011wy"]
+font_size = 20
+font_color = Color(0, 0.14483657, 0.3400764, 1)
+
+[node name="GameLevel" type="Node2D" node_paths=PackedStringArray("storyboard", "scoreboard", "state_machine", "spawn_point", "entry_point", "exit_point", "animator")]
 script = ExtResource("1_0vohp")
+storyboard = NodePath("UIOverlay/StoryBoard")
+scoreboard = NodePath("UIOverlay/CookingStation")
 state_machine = NodePath("GameState")
+spawn_point = NodePath("CustomerQueue/Spawn")
+entry_point = NodePath("CustomerQueue/Entry")
+exit_point = NodePath("CustomerQueue/Exit")
+animator = NodePath("AnimationPlayer")
 
 [node name="BurgerBackground" type="Sprite2D" parent="."]
-position = Vector2(638, 355)
+position = Vector2(640, 360)
 texture = ExtResource("2_h16uf")
 
-[node name="GameState" type="Node" parent="."]
-script = ExtResource("3_xoq4c")
+[node name="CustomerQueue" type="Node2D" parent="."]
+position = Vector2(-325, 338)
+script = ExtResource("3_46gny")
+customer_2d = ExtResource("4_tm7ol")
+customers = Array[ExtResource("5_kvmcv")]([ExtResource("6_r4vfy"), ExtResource("7_kfedt")])
 
-[node name="Dequeue" type="Node" parent="GameState"]
+[node name="Spawn" type="Marker2D" parent="CustomerQueue"]
+
+[node name="Entry" type="Marker2D" parent="CustomerQueue"]
+position = Vector2(874, 0)
+
+[node name="Exit" type="Marker2D" parent="CustomerQueue"]
+position = Vector2(1932, 0)
+
+[node name="LocationMarkers" type="Node" parent="."]
+
+[node name="ServingCounter" type="Sprite2D" parent="."]
+position = Vector2(641, 597)
+texture = ExtResource("8_kfedt")
+
+[node name="FoodTray" type="Sprite2D" parent="ServingCounter"]
+position = Vector2(-126.000015, -1.0000001)
+scale = Vector2(1.304, 1.2666667)
+texture = ExtResource("9_l6d87")
+script = ExtResource("10_011wy")
+ingredient_2d = ExtResource("11_l2g2o")
+
+[node name="OrderManager" type="Node2D" parent="." node_paths=PackedStringArray("food_tray")]
+script = ExtResource("8_kvmcv")
+food_tray = NodePath("../ServingCounter/FoodTray")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="GameState" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_xoq4c")
+initial_state = NodePath("Dequeue")
+is_active = false
+
+[node name="Dequeue" type="Node" parent="GameState" node_paths=PackedStringArray("queue", "destination")]
 script = ExtResource("4_bovn6")
+queue = NodePath("../../CustomerQueue")
+destination = NodePath("../../CustomerQueue/Entry")
 
 [node name="UIOverlay" type="CanvasLayer" parent="."]
+
+[node name="CookingStation" type="Control" parent="UIOverlay"]
+layout_mode = 3
+anchor_left = 0.78125
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="IngredientStation" parent="UIOverlay/CookingStation" instance=ExtResource("11_r4vfy")]
+layout_mode = 1
+
+[node name="Control2" type="Control" parent="UIOverlay"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="StoryBoard" type="Control" parent="UIOverlay" node_paths=PackedStringArray("label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("14_bxmi8")
+label = NodePath("FeedbackLabel")
+story = ExtResource("15_sr7vs")
+
+[node name="FeedbackLabel" type="Label" parent="UIOverlay/StoryBoard"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.44375
+anchor_right = 0.78225005
+anchor_bottom = 0.14038889
+offset_right = -1.2800293
+offset_bottom = -0.07999992
+grow_horizontal = 2
+text = "Game text here."
+label_settings = SubResource("LabelSettings_011wy")
+metadata/_edit_use_anchors_ = true
+
+[connection signal="ingredient_selected" from="UIOverlay/CookingStation/IngredientStation" to="OrderManager" method="_on_ingredient_station_ingredient_selected"]
+[connection signal="story_finished" from="UIOverlay/StoryBoard" to="." method="_on_story_board_story_finished"]
