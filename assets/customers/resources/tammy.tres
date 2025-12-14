@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Customer" load_steps=9 format=3 uid="uid://dhull2kd83ih8"]
+
+[ext_resource type="Texture2D" uid="uid://hvnmy25b14q" path="res://assets/customers/textures/woman_2.png" id="1_7n0lx"]
+[ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="1_fl0ld"]
+[ext_resource type="Script" uid="uid://bqrg6edptvypw" path="res://assets/customers/customer.gd" id="2_ckc18"]
+[ext_resource type="Resource" uid="uid://cbdv1hvb8257q" path="res://assets/burgers/resources/pickle.tres" id="3_tcwn4"]
+[ext_resource type="Resource" uid="uid://c78thyeacr7fl" path="res://assets/burgers/resources/onion.tres" id="4_guaty"]
+[ext_resource type="Resource" uid="uid://dxpenxftk4fje" path="res://assets/burgers/resources/lettuce.tres" id="5_jixa1"]
+[ext_resource type="Resource" uid="uid://dewdcuyqxu1r5" path="res://assets/burgers/resources/tomato.tres" id="6_cwnfl"]
+[ext_resource type="Resource" uid="uid://diavsoxvgb5ag" path="res://assets/burgers/resources/beef.tres" id="7_q8iwh"]
+
+[resource]
+script = ExtResource("2_ckc18")
+avatar = ExtResource("1_7n0lx")
+name = "Tammy"
+favorites = Array[ExtResource("1_fl0ld")]([ExtResource("6_cwnfl"), ExtResource("7_q8iwh")])
+dislikes = Array[ExtResource("1_fl0ld")]([ExtResource("3_tcwn4"), ExtResource("4_guaty"), ExtResource("5_jixa1")])
+patience = 3.0
+metadata/_custom_type_script = "uid://bqrg6edptvypw"

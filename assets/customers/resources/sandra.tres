@@ -12,4 +12,5 @@ script = ExtResource("2_gawup")
 avatar = ExtResource("1_0eqkh")
 favorites = Array[ExtResource("1_8nn35")]([ExtResource("4_syq6c"), ExtResource("5_jbglu")])
 dislikes = Array[ExtResource("1_8nn35")]([ExtResource("3_g4mtn")])
+patience = 4.0
 metadata/_custom_type_script = "uid://bqrg6edptvypw"

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bnmv4h1fdox3"
-path="res://.godot/imported/burger_background.png-5150b14482eb6217bcd243c94e2adb98.ctex"
+uid="uid://hvnmy25b14q"
+path="res://.godot/imported/woman_2.png-d06d96fd1b648e141000d3a96ce630d2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/levels/burger_background.png"
-dest_files=["res://.godot/imported/burger_background.png-5150b14482eb6217bcd243c94e2adb98.ctex"]
+source_file="res://assets/customers/textures/woman_2.png"
+dest_files=["res://.godot/imported/woman_2.png-d06d96fd1b648e141000d3a96ce630d2.ctex"]
 
 [params]
 

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Customer" load_steps=6 format=3 uid="uid://dmpq77h8ag6gm"]
+
+[ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="1_h1j78"]
+[ext_resource type="Texture2D" uid="uid://dhmseeu85xvo1" path="res://assets/customers/textures/man_3.png" id="1_iyqeb"]
+[ext_resource type="Script" uid="uid://bqrg6edptvypw" path="res://assets/customers/customer.gd" id="2_a7i6p"]
+[ext_resource type="Resource" uid="uid://dewdcuyqxu1r5" path="res://assets/burgers/resources/tomato.tres" id="3_c6i26"]
+[ext_resource type="Resource" uid="uid://cbdv1hvb8257q" path="res://assets/burgers/resources/pickle.tres" id="4_sc18t"]
+
+[resource]
+script = ExtResource("2_a7i6p")
+avatar = ExtResource("1_iyqeb")
+name = "Jamie"
+favorites = Array[ExtResource("1_h1j78")]([ExtResource("4_sc18t")])
+dislikes = Array[ExtResource("1_h1j78")]([ExtResource("3_c6i26")])
+patience = 8.0
+metadata/_custom_type_script = "uid://bqrg6edptvypw"
