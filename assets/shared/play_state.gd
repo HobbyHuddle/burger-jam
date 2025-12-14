@@ -1,6 +1,7 @@
 class_name PlayState extends Node
 
 @export var actor : Node2D
+var animator : AnimationPlayer
 
 
 func start():

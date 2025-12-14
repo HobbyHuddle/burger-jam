@@ -1,16 +1,20 @@
 class_name QueueState extends PlayState
 ## Go get something from a queue.
 
-@export var queue : Array[Customer2D]
+@export var queue : CustomerQueue
 @export var current: Customer2D
+@export var destination : Marker2D
 @export var order_state : PlayState
 
 
 func start():
-	current = queue.pop_front()
+	if not queue.queue:
+		push_error('Queue is empty and required.')
+	current = queue.current
 	current.is_active = true
 
 
 func physics_process(delta):
-	
+	if current.position.x < destination.position.x:
+		current.arrive(destination.position)
 	return null

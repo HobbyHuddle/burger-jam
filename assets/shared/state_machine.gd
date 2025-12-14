@@ -1,9 +1,11 @@
 class_name StateMachine extends Node
 
+@export var initial_state : PlayState
+@export var is_active : bool = true
+
 var actor : Node2D
-var states : Dictionary[String,Node2D]
+var states : Dictionary[String, PlayState]
 var current_state : PlayState
-var initial_state : PlayState
 
 
 func init(obj: Node2D, animation_player: AnimationPlayer):
