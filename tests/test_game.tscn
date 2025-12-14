@@ -1,9 +1,9 @@
-[gd_scene load_steps=26 format=3 uid="uid://cq8fn8sj861ne"]
+[gd_scene load_steps=31 format=3 uid="uid://cq8fn8sj861ne"]
 
 [ext_resource type="Script" uid="uid://d30sn8y65bqhm" path="res://tests/game_level.gd" id="1_6tqa2"]
 [ext_resource type="Texture2D" uid="uid://dhfkct1x4hx2n" path="res://tests/prototyping/PNG/Light/texture_07.png" id="2_kx1qd"]
 [ext_resource type="PackedScene" uid="uid://bp2anto7oyvs1" path="res://assets/burgers/ingredient_2d.tscn" id="2_oqtbb"]
-[ext_resource type="Texture2D" uid="uid://bnmv4h1fdox3" path="res://assets/levels/burger_background.png" id="3_a7r32"]
+[ext_resource type="Texture2D" uid="uid://bnmv4h1fdox3" path="res://assets/levels/textures/burger_background.png" id="3_a7r32"]
 [ext_resource type="PackedScene" uid="uid://cuhpp62xriicd" path="res://assets/customers/customer_2d.tscn" id="4_cw3ut"]
 [ext_resource type="Resource" uid="uid://dxpenxftk4fje" path="res://assets/burgers/resources/lettuce.tres" id="6_g1efi"]
 [ext_resource type="Resource" uid="uid://diavsoxvgb5ag" path="res://assets/burgers/resources/beef.tres" id="6_j35wf"]
@@ -12,14 +12,18 @@
 [ext_resource type="Resource" uid="uid://dewdcuyqxu1r5" path="res://assets/burgers/resources/tomato.tres" id="8_j35wf"]
 [ext_resource type="Resource" uid="uid://d0mk40ca141jq" path="res://assets/customers/resources/ronny.tres" id="9_wa4kb"]
 [ext_resource type="Resource" uid="uid://8c1qongc5a8c" path="res://assets/customers/resources/sandra.tres" id="10_sol30"]
+[ext_resource type="Resource" uid="uid://dhull2kd83ih8" path="res://assets/customers/resources/tammy.tres" id="11_200jn"]
 [ext_resource type="PackedScene" uid="uid://dh0oyqphgxvdv" path="res://assets/ui/ingredient_button.tscn" id="11_uex5r"]
+[ext_resource type="Resource" uid="uid://dmpq77h8ag6gm" path="res://assets/customers/resources/jamie.tres" id="12_6rw4b"]
 [ext_resource type="Resource" uid="uid://rsketakkks7g" path="res://assets/burgers/resources/bottom_bun.tres" id="12_cw3ut"]
+[ext_resource type="Resource" uid="uid://b0d32pu3s1isg" path="res://assets/customers/resources/renee.tres" id="13_mkmub"]
 [ext_resource type="Resource" uid="uid://cbdv1hvb8257q" path="res://assets/burgers/resources/pickle.tres" id="15_sol30"]
 [ext_resource type="Resource" uid="uid://c78thyeacr7fl" path="res://assets/burgers/resources/onion.tres" id="16_vvvob"]
 [ext_resource type="Resource" uid="uid://cmxlmjd3nttuw" path="res://assets/burgers/resources/bun_top.tres" id="17_vvvob"]
 [ext_resource type="PackedScene" uid="uid://ckcbm0nl5m2dh" path="res://assets/ui/score_box.tscn" id="18_sol30"]
 [ext_resource type="AudioStream" uid="uid://b70u3r6m7i44m" path="res://assets/sound/Quircky Shop.ogg" id="19_vfs0j"]
 [ext_resource type="Script" uid="uid://c4m0e30vteuwl" path="res://assets/shared/sfx_player.gd" id="19_vvvob"]
+[ext_resource type="StyleBox" uid="uid://d24qdp3yiwxq5" path="res://assets/ui/themes/btn_white.tres" id="24_6rw4b"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1n34j"]
 bg_color = Color(0.46011007, 0.025972497, 0.23919314, 1)
@@ -55,22 +59,28 @@ corner_radius_bottom_left = 10
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vfs0j"]
 bg_color = Color(0.11549999, 0.55, 0.49930838, 0.6745098)
 
-[node name="GameLevel" type="Node2D" node_paths=PackedStringArray("ingredients_list", "customer_queue", "bun", "order_request", "spawn_point", "marker", "exit_marker", "timer", "time_label")]
+[sub_resource type="LabelSettings" id="LabelSettings_vfs0j"]
+font_size = 18
+font_color = Color(0, 0, 0, 1)
+
+[node name="GameLevel" type="Node2D" node_paths=PackedStringArray("ingredients_list", "customer_queue", "bun", "order_request", "feedback_label", "spawn_point", "marker", "exit_marker", "timer", "time_label")]
 script = ExtResource("1_6tqa2")
 customer_2d = ExtResource("4_cw3ut")
 ingredient_2d = ExtResource("2_oqtbb")
-ingredients_list = NodePath("CanvasLayer/RightPanel/MarginContainer/IngredientsList")
+ingredients_list = NodePath("CanvasLayer/RightPanel/Layout/IngredientMargin/IngredientsList")
 customer_queue = NodePath("CustomerQueue")
 bun = NodePath("Bun")
-order_request = NodePath("CanvasLayer/MarginContainer2/RequestLabel")
-customers_list = [Object(Sprite2D,"_import_path":NodePath(""),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","visible":true,"modulate":Color(1, 1, 1, 1),"self_modulate":Color(1, 1, 1, 1),"show_behind_parent":false,"top_level":false,"clip_children":0,"light_mask":1,"visibility_layer":1,"z_index":0,"z_as_relative":true,"y_sort_enabled":false,"texture_filter":0,"texture_repeat":0,"material":null,"use_parent_material":false,"position":Vector2(0, 0),"rotation":0.0,"scale":Vector2(0.111328125, 0.16601563),"skew":0.0,"texture":Resource("res://tests/prototyping/PNG/Purple/texture_13.png"),"centered":true,"offset":Vector2(0, 0),"flip_h":false,"flip_v":false,"hframes":1,"vframes":1,"frame":0,"region_enabled":false,"region_rect":Rect2(0, 0, 0, 0),"region_filter_clip_enabled":false,"script":Resource("res://assets/customers/customer_2d.gd"),"customer":ExtResource("9_wa4kb"),"order":Array[Resource("res://assets/burgers/ingredient.gd")]([]),"order_text":"","comments":Array[String]([]),"speed":5.0)
+order_request = NodePath("CanvasLayer/OrderMargin/RequestLabel")
+feedback_label = NodePath("CanvasLayer/Story/Label")
+customers_list = [Object(Sprite2D,"_import_path":NodePath(""),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","visible":true,"modulate":Color(1, 1, 1, 1),"self_modulate":Color(1, 1, 1, 1),"show_behind_parent":false,"top_level":false,"clip_children":0,"light_mask":1,"visibility_layer":1,"z_index":0,"z_as_relative":true,"y_sort_enabled":false,"texture_filter":0,"texture_repeat":0,"material":null,"use_parent_material":false,"position":Vector2(0, 0),"rotation":0.0,"scale":Vector2(0.111328125, 0.16601563),"skew":0.0,"texture":Resource("res://tests/prototyping/PNG/Purple/texture_13.png"),"centered":true,"offset":Vector2(0, 0),"flip_h":false,"flip_v":false,"hframes":1,"vframes":1,"frame":0,"region_enabled":false,"region_rect":Rect2(0, 0, 0, 0),"region_filter_clip_enabled":false,"script":Resource("res://assets/customers/customer_2d.gd"),"customer":ExtResource("9_wa4kb"),"order":Array[Resource("res://assets/burgers/ingredient.gd")]([]),"order_text":"","comments":Array[String]([]),"speed":8.0)
 , null]
 spawn_point = NodePath("SpawnMarker")
 marker = NodePath("EntryMarker")
 exit_marker = NodePath("ExitMarker")
 timer = NodePath("Timer")
-time_label = NodePath("CanvasLayer/RightPanel/MarginContainer2/TimeLabel")
+time_label = NodePath("CanvasLayer/RightPanel/Layout/TimeMargin/TimeLabel")
 stack_height = 50
+metadata/_edit_horizontal_guides_ = [312.0]
 
 [node name="background" type="Sprite2D" parent="."]
 position = Vector2(639.5, 362)
@@ -90,36 +100,37 @@ ingredient = ExtResource("12_cw3ut")
 
 [node name="CustomerQueue" type="Node2D" parent="."]
 z_index = 1
-position = Vector2(-182, 271)
+position = Vector2(-182, 312)
 script = ExtResource("7_g1efi")
 customer_2d = ExtResource("4_cw3ut")
-customers = Array[ExtResource("8_4lc8n")]([ExtResource("9_wa4kb"), ExtResource("10_sol30")])
+customers = Array[ExtResource("8_4lc8n")]([ExtResource("9_wa4kb"), ExtResource("10_sol30"), ExtResource("11_200jn"), ExtResource("12_6rw4b"), ExtResource("13_mkmub")])
 
 [node name="SpawnMarker" type="Marker2D" parent="."]
-position = Vector2(-182, 271)
+position = Vector2(-182, 312)
 
 [node name="EntryMarker" type="Marker2D" parent="."]
-position = Vector2(602, 271)
+position = Vector2(602, 312)
 
 [node name="ExitMarker" type="Marker2D" parent="."]
-position = Vector2(2126, 271)
+position = Vector2(2126, 312)
 
 [node name="Timer" type="Timer" parent="."]
 wait_time = 20.0
 
+[node name="MusicPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("19_vfs0j")
+autoplay = true
+
+[node name="SFXPlayer" type="AudioStreamPlayer2D" parent="."]
+max_polyphony = 2
+script = ExtResource("19_vvvob")
+
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 layer = 0
 
-[node name="Panel" type="Panel" parent="CanvasLayer"]
-offset_left = 966.4
-offset_right = 1279.4
-offset_bottom = 722.0
-size_flags_vertical = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_1n34j")
-
-[node name="RightPanel" type="VBoxContainer" parent="CanvasLayer"]
-anchors_preset = -1
-anchor_left = 0.755
+[node name="RightPanel" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchor_left = 0.7546875
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 0
@@ -127,7 +138,24 @@ grow_vertical = 2
 size_flags_vertical = 3
 metadata/_edit_use_anchors_ = true
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/RightPanel"]
+[node name="BackPanel" type="Panel" parent="CanvasLayer/RightPanel"]
+layout_mode = 0
+offset_left = 0.4000244
+offset_right = 313.40002
+offset_bottom = 722.0
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_1n34j")
+
+[node name="Layout" type="VBoxContainer" parent="CanvasLayer/RightPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="IngredientMargin" type="MarginContainer" parent="CanvasLayer/RightPanel/Layout"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 15
@@ -135,57 +163,57 @@ theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="IngredientsList" type="VBoxContainer" parent="CanvasLayer/RightPanel/MarginContainer"]
+[node name="IngredientsList" type="VBoxContainer" parent="CanvasLayer/RightPanel/Layout/IngredientMargin"]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Ingredient" parent="CanvasLayer/RightPanel/MarginContainer/IngredientsList" instance=ExtResource("11_uex5r")]
+[node name="Ingredient" parent="CanvasLayer/RightPanel/Layout/IngredientMargin/IngredientsList" instance=ExtResource("11_uex5r")]
 layout_mode = 2
 item = ExtResource("6_g1efi")
 
-[node name="Ingredient2" parent="CanvasLayer/RightPanel/MarginContainer/IngredientsList" instance=ExtResource("11_uex5r")]
+[node name="Ingredient2" parent="CanvasLayer/RightPanel/Layout/IngredientMargin/IngredientsList" instance=ExtResource("11_uex5r")]
 layout_mode = 2
 text = "Tomato"
 item = ExtResource("8_j35wf")
 
-[node name="Ingredient3" parent="CanvasLayer/RightPanel/MarginContainer/IngredientsList" instance=ExtResource("11_uex5r")]
+[node name="Ingredient3" parent="CanvasLayer/RightPanel/Layout/IngredientMargin/IngredientsList" instance=ExtResource("11_uex5r")]
 layout_mode = 2
 text = "Beef Patty"
 item = ExtResource("6_j35wf")
 
-[node name="Ingredient4" parent="CanvasLayer/RightPanel/MarginContainer/IngredientsList" instance=ExtResource("11_uex5r")]
+[node name="Ingredient4" parent="CanvasLayer/RightPanel/Layout/IngredientMargin/IngredientsList" instance=ExtResource("11_uex5r")]
 layout_mode = 2
 text = "Pickles"
 item = ExtResource("15_sol30")
 
-[node name="Ingredient5" parent="CanvasLayer/RightPanel/MarginContainer/IngredientsList" instance=ExtResource("11_uex5r")]
+[node name="Ingredient5" parent="CanvasLayer/RightPanel/Layout/IngredientMargin/IngredientsList" instance=ExtResource("11_uex5r")]
 layout_mode = 2
 text = "Onions"
 item = ExtResource("16_vvvob")
 
-[node name="TopBun" parent="CanvasLayer/RightPanel/MarginContainer/IngredientsList" instance=ExtResource("11_uex5r")]
+[node name="TopBun" parent="CanvasLayer/RightPanel/Layout/IngredientMargin/IngredientsList" instance=ExtResource("11_uex5r")]
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_vvvob")
 text = "Top Bun"
 item = ExtResource("17_vvvob")
 is_top_bun = true
 
-[node name="Reset" type="Button" parent="CanvasLayer/RightPanel/MarginContainer"]
+[node name="Reset" type="Button" parent="CanvasLayer/RightPanel/Layout/IngredientMargin"]
 layout_mode = 2
 size_flags_vertical = 8
 text = "New Burger"
 
-[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/RightPanel"]
+[node name="TimeMargin" type="MarginContainer" parent="CanvasLayer/RightPanel/Layout"]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="TimeLabel" type="Label" parent="CanvasLayer/RightPanel/MarginContainer2"]
+[node name="TimeLabel" type="Label" parent="CanvasLayer/RightPanel/Layout/TimeMargin"]
 layout_mode = 2
 text = ":30"
 label_settings = SubResource("LabelSettings_uex5r")
 horizontal_alignment = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer"]
+[node name="ScoreMargin" type="MarginContainer" parent="CanvasLayer"]
 visible = false
 anchors_preset = -1
 anchor_left = 0.3075
@@ -202,40 +230,82 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 metadata/_edit_use_anchors_ = true
 
-[node name="Panel" type="Panel" parent="CanvasLayer/MarginContainer"]
+[node name="Panel" type="Panel" parent="CanvasLayer/ScoreMargin"]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_a7r32")
 
-[node name="ScoreBox" parent="CanvasLayer/MarginContainer" node_paths=PackedStringArray("container") instance=ExtResource("18_sol30")]
+[node name="ScoreBox" parent="CanvasLayer/ScoreMargin" node_paths=PackedStringArray("container") instance=ExtResource("18_sol30")]
 layout_mode = 2
 container = NodePath("..")
 
-[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer"]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/ScoreMargin"]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 25
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/ScoreMargin/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="QuitButton" type="Button" parent="CanvasLayer/ScoreMargin/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0, 0.10400642, 0.1298936, 1)
+theme_override_styles/normal = ExtResource("24_6rw4b")
+text = "Back to Start"
+
+[node name="NextButton" type="Button" parent="CanvasLayer/ScoreMargin/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0, 0.13897014, 0.2428382, 1)
+theme_override_styles/normal = ExtResource("24_6rw4b")
+text = "Next Day"
+
+[node name="OrderMargin" type="MarginContainer" parent="CanvasLayer"]
 anchors_preset = -1
 anchor_right = 0.186
-anchor_bottom = 0.4
+anchor_bottom = 0.23055555
 offset_right = -0.08000183
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 15
 metadata/_edit_use_anchors_ = true
 
-[node name="Panel" type="Panel" parent="CanvasLayer/MarginContainer2"]
+[node name="Panel" type="Panel" parent="CanvasLayer/OrderMargin"]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_vfs0j")
 
-[node name="RequestLabel" type="Label" parent="CanvasLayer/MarginContainer2"]
+[node name="RequestLabel" type="Label" parent="CanvasLayer/OrderMargin"]
 layout_mode = 2
 size_flags_vertical = 0
 text = "Order Request"
 
-[node name="MusicPlayer" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("19_vfs0j")
-autoplay = true
+[node name="Story" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchor_right = 0.7546875
+anchor_bottom = 1.0027778
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
 
-[node name="SFXPlayer" type="AudioStreamPlayer2D" parent="."]
-max_polyphony = 2
-script = ExtResource("19_vvvob")
+[node name="Label" type="Label" parent="CanvasLayer/Story"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.42339545
+anchor_right = 1.0
+anchor_bottom = 0.14003325
+offset_bottom = -0.104002
+grow_horizontal = 2
+text = "Hey there! Such a nice day for a burger!"
+label_settings = SubResource("LabelSettings_vfs0j")
+metadata/_edit_use_anchors_ = true
 
-[connection signal="score_updated" from="." to="CanvasLayer/MarginContainer/ScoreBox" method="_on_game_level_score_updated"]
-[connection signal="prep_finished" from="CanvasLayer/RightPanel/MarginContainer/IngredientsList/TopBun" to="." method="_on_top_bun_prep_finished"]
-[connection signal="pressed" from="CanvasLayer/RightPanel/MarginContainer/Reset" to="." method="_on_reset_burger"]
+[connection signal="level_reset" from="." to="CanvasLayer/ScoreMargin/ScoreBox" method="_on_game_level_level_reset"]
+[connection signal="score_updated" from="." to="CanvasLayer/ScoreMargin/ScoreBox" method="_on_game_level_score_updated"]
+[connection signal="prep_finished" from="CanvasLayer/RightPanel/Layout/IngredientMargin/IngredientsList/TopBun" to="." method="_on_top_bun_prep_finished"]
+[connection signal="pressed" from="CanvasLayer/RightPanel/Layout/IngredientMargin/Reset" to="." method="_on_reset_burger"]
+[connection signal="pressed" from="CanvasLayer/ScoreMargin/MarginContainer/HBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/ScoreMargin/MarginContainer/HBoxContainer/NextButton" to="." method="_on_next_button_pressed"]

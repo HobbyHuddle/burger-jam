@@ -6,12 +6,9 @@
 
 [node name="Ingredient" type="Button"]
 custom_minimum_size = Vector2(0, 35)
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -33.0
-offset_right = 33.0
-offset_bottom = 31.0
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 27.0
 grow_horizontal = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4

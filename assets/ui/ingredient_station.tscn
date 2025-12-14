@@ -1,0 +1,75 @@
+[gd_scene load_steps=10 format=3 uid="uid://cxnfdh05vi08q"]
+
+[ext_resource type="PackedScene" uid="uid://dh0oyqphgxvdv" path="res://assets/ui/ingredient_button.tscn" id="1_cpm8u"]
+[ext_resource type="Script" uid="uid://uj2pxs4o5lpf" path="res://assets/ui/ingredient_station.gd" id="1_oypoh"]
+[ext_resource type="Resource" uid="uid://dxpenxftk4fje" path="res://assets/burgers/resources/lettuce.tres" id="2_oypoh"]
+[ext_resource type="Resource" uid="uid://dewdcuyqxu1r5" path="res://assets/burgers/resources/tomato.tres" id="3_refoq"]
+[ext_resource type="Resource" uid="uid://diavsoxvgb5ag" path="res://assets/burgers/resources/beef.tres" id="4_dix6o"]
+[ext_resource type="Resource" uid="uid://cbdv1hvb8257q" path="res://assets/burgers/resources/pickle.tres" id="5_pwjf6"]
+[ext_resource type="Resource" uid="uid://c78thyeacr7fl" path="res://assets/burgers/resources/onion.tres" id="6_kei6h"]
+[ext_resource type="Resource" uid="uid://cmxlmjd3nttuw" path="res://assets/burgers/resources/bun_top.tres" id="7_xayex"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vvvob"]
+bg_color = Color(0.33369365, 0.007389857, 0.14719388, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9851472, 0.5828596, 0, 1)
+border_blend = true
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="IngredientStation" type="MarginContainer"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 280.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+script = ExtResource("1_oypoh")
+
+[node name="Layout" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Ingredient" parent="Layout" instance=ExtResource("1_cpm8u")]
+layout_mode = 2
+item = ExtResource("2_oypoh")
+
+[node name="Ingredient2" parent="Layout" instance=ExtResource("1_cpm8u")]
+layout_mode = 2
+text = "Tomato"
+item = ExtResource("3_refoq")
+
+[node name="Ingredient3" parent="Layout" instance=ExtResource("1_cpm8u")]
+layout_mode = 2
+text = "Beef Patty"
+item = ExtResource("4_dix6o")
+
+[node name="Ingredient4" parent="Layout" instance=ExtResource("1_cpm8u")]
+layout_mode = 2
+text = "Pickles"
+item = ExtResource("5_pwjf6")
+
+[node name="Ingredient5" parent="Layout" instance=ExtResource("1_cpm8u")]
+layout_mode = 2
+text = "Onions"
+item = ExtResource("6_kei6h")
+
+[node name="TopBun" parent="Layout" instance=ExtResource("1_cpm8u")]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_vvvob")
+text = "Top Bun"
+item = ExtResource("7_xayex")
+is_top_bun = true
+
+[node name="Reset" type="Button" parent="Layout"]
+layout_mode = 2
+size_flags_vertical = 8
+text = "New Burger"
