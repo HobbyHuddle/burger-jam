@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bcil5e4l35wlp" path="res://assets/burgers/ingredient_2d.gd" id="1_q0qfg"]
 
 [node name="Ingredient2D" type="Sprite2D"]
+scale = Vector2(0.4, 0.4)
 texture = ExtResource("1_gpm7d")
 region_rect = Rect2(256, 512, 512, 32)
 script = ExtResource("1_q0qfg")

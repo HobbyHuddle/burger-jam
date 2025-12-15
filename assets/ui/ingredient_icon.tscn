@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://c5hc7bp0e0a2k"]
 
-[ext_resource type="Texture2D" uid="uid://dud3t8rivwqna" path="res://assets/items/icons/IconBread.png" id="1_sc7se"]
+[ext_resource type="Texture2D" uid="uid://dud3t8rivwqna" path="res://assets/items/food_icons/IconBread.png" id="1_sc7se"]
 
 [node name="IngredientIcon" type="TextureRect"]
 custom_minimum_size = Vector2(40, 40)

@@ -1,16 +1,19 @@
-[gd_resource type="Resource" script_class="Customer" load_steps=6 format=3 uid="uid://dmpq77h8ag6gm"]
+[gd_resource type="Resource" script_class="Customer" load_steps=8 format=3 uid="uid://dmpq77h8ag6gm"]
 
 [ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="1_h1j78"]
 [ext_resource type="Texture2D" uid="uid://dhmseeu85xvo1" path="res://assets/customers/textures/man_3.png" id="1_iyqeb"]
 [ext_resource type="Script" uid="uid://bqrg6edptvypw" path="res://assets/customers/customer.gd" id="2_a7i6p"]
-[ext_resource type="Resource" uid="uid://dewdcuyqxu1r5" path="res://assets/burgers/resources/tomato.tres" id="3_c6i26"]
-[ext_resource type="Resource" uid="uid://cbdv1hvb8257q" path="res://assets/burgers/resources/pickle.tres" id="4_sc18t"]
+[ext_resource type="Script" uid="uid://1hfxuyo1gtf6" path="res://assets/burgers/burger.gd" id="2_sc18t"]
+[ext_resource type="Resource" uid="uid://c3pu04w48h3jr" path="res://assets/burgers/menu/tasty_burger.tres" id="3_bv6pi"]
+[ext_resource type="Resource" uid="uid://dxpenxftk4fje" path="res://assets/burgers/ingredients/lettuce.tres" id="5_sc18t"]
+[ext_resource type="Resource" uid="uid://cbdv1hvb8257q" path="res://assets/burgers/ingredients/pickle.tres" id="6_iaak6"]
 
 [resource]
 script = ExtResource("2_a7i6p")
 avatar = ExtResource("1_iyqeb")
 name = "Jamie"
-favorites = Array[ExtResource("1_h1j78")]([ExtResource("4_sc18t")])
-dislikes = Array[ExtResource("1_h1j78")]([ExtResource("3_c6i26")])
+burgers = Array[ExtResource("2_sc18t")]([ExtResource("3_bv6pi")])
+favorites = Array[ExtResource("1_h1j78")]([ExtResource("6_iaak6")])
+dislikes = Array[ExtResource("1_h1j78")]([ExtResource("5_sc18t")])
 patience = 6.0
 metadata/_custom_type_script = "uid://bqrg6edptvypw"

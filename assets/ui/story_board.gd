@@ -2,6 +2,7 @@ class_name StoryBoard extends Control
 
 signal story_finished
 
+@export var narrator : Sprite2D
 @export var label : Label
 @export var story : Story
 @export var is_active : bool = true
@@ -14,6 +15,8 @@ func _ready():
 	queue = story.text
 	current = queue.pop_front()
 	label.text = current
+	narrator.show()
+
 
 func _process(_delta):
 	label.text = current
@@ -39,9 +42,17 @@ func next():
 
 
 func reset_story():
+	hide_narrator()
 	story_finished.emit()
 	queue = story.text
 
 
 func _on_order_rating_received(rating: String):
 	current = rating
+
+
+func hide_narrator():
+	var tween = create_tween()
+	tween.tween_property(narrator, 'modulate:a', 0, 1)
+	tween.tween_callback(narrator.hide)
+	tween.tween_property(narrator, 'modulate:a', 1, 0.1)

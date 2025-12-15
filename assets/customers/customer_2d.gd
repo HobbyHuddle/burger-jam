@@ -68,6 +68,9 @@ func rate_order(rating: int):
 
 
 func get_order_text():
+	var request = customer.openers.pick_random() % customer.burgers.pick_random().name
 	order_text = ''
 	for item in order:
 		order_text += '%s\n' % item.name
+	request += order_text
+	order_text = request

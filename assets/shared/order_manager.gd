@@ -22,7 +22,7 @@ func check_order():
 	customer.order.sort_custom(func (a,b): return a.name.naturalnocasecmp_to(b.name) < 0)
 	ingredients.sort_custom(func (a,b): return a.name.naturalnocasecmp_to(b.name) < 0)
 	if customer.order == ingredients:
-		customer.rate_order(3)
+		customer.rate_order(2)
 
 
 func clean_up():
@@ -47,13 +47,15 @@ func get_score():
 
 
 func _on_ingredient_station_ingredient_selected(ingredient: Ingredient):
+	print_debug('Added ', ingredient.name)
 	food_tray.add(ingredient)
 	ingredients.append(ingredient)
+	await get_tree().create_timer(0.2).timeout
 
 
 func _on_order_complete():
 	await get_tree().create_timer(order_delay).timeout
-	check_order()
+	#check_order()
 	get_score()
 	clean_up()
 	rating_received.emit(customer.feedback)

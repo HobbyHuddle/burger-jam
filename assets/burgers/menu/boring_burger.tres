@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Burger" load_steps=6 format=3 uid="uid://7p8dwn5biijm"]
+
+[ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="1_mou3t"]
+[ext_resource type="Resource" uid="uid://diavsoxvgb5ag" path="res://assets/burgers/ingredients/beef.tres" id="2_87v4o"]
+[ext_resource type="Script" uid="uid://1hfxuyo1gtf6" path="res://assets/burgers/burger.gd" id="2_nbtj8"]
+[ext_resource type="Resource" uid="uid://dewdcuyqxu1r5" path="res://assets/burgers/ingredients/tomato.tres" id="3_yf17m"]
+[ext_resource type="Resource" uid="uid://dxpenxftk4fje" path="res://assets/burgers/ingredients/lettuce.tres" id="4_frs2b"]
+
+[resource]
+script = ExtResource("2_nbtj8")
+name = "Boring"
+ingredients = Array[ExtResource("1_mou3t")]([ExtResource("2_87v4o"), ExtResource("3_yf17m"), ExtResource("4_frs2b")])
+metadata/_custom_type_script = "uid://1hfxuyo1gtf6"

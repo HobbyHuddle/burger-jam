@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Ingredient" load_steps=5 format=3 uid="uid://cbdv1hvb8257q"]
+
+[ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="1_dy0j7"]
+[ext_resource type="Texture2D" uid="uid://6d2an88dbape" path="res://assets/items/food_icons/IconGherkin.png" id="1_wfbgu"]
+[ext_resource type="Texture2D" uid="uid://d3734jlf34rou" path="res://assets/burgers/textures/pickles.png" id="2_hwtai"]
+[ext_resource type="AudioStream" uid="uid://dxkygwaepqtl3" path="res://assets/sound/SFX_Punchv1.wav" id="2_seh2m"]
+
+[resource]
+script = ExtResource("1_dy0j7")
+texture = ExtResource("2_hwtai")
+name = "Pickles"
+icon = ExtResource("1_wfbgu")
+value = 25
+sfx = ExtResource("2_seh2m")
+metadata/_custom_type_script = "uid://ha2cvtfxtyu8"

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Ingredient" load_steps=5 format=3 uid="uid://dewdcuyqxu1r5"]
+
+[ext_resource type="Texture2D" uid="uid://cow4l2ta6recr" path="res://assets/items/food_icons/IconTomato.png" id="1_cerxu"]
+[ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="1_fgj44"]
+[ext_resource type="Texture2D" uid="uid://bao6jnql1seek" path="res://assets/burgers/textures/tomatoes.png" id="2_5suei"]
+[ext_resource type="AudioStream" uid="uid://cl40soidt3ddu" path="res://assets/sound/SFX_Punchv3.wav" id="2_gito1"]
+
+[resource]
+script = ExtResource("1_fgj44")
+texture = ExtResource("2_5suei")
+name = "Tomatoes"
+icon = ExtResource("1_cerxu")
+value = 25
+sfx = ExtResource("2_gito1")
+metadata/_custom_type_script = "uid://ha2cvtfxtyu8"

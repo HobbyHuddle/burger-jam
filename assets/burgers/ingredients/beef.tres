@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Ingredient" load_steps=5 format=3 uid="uid://diavsoxvgb5ag"]
+
+[ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="1_qewwi"]
+[ext_resource type="Texture2D" uid="uid://xwpiqpodnq5c" path="res://assets/items/food_icons/IconVeggie.png" id="1_rneau"]
+[ext_resource type="Texture2D" uid="uid://braefolx84uad" path="res://assets/burgers/textures/beef_patty.png" id="2_j3yuo"]
+[ext_resource type="AudioStream" uid="uid://cpx1c0paoolmf" path="res://assets/sound/SFX_Punchv5.wav" id="2_ltaci"]
+
+[resource]
+script = ExtResource("1_qewwi")
+texture = ExtResource("2_j3yuo")
+name = "Beef Patty"
+icon = ExtResource("1_rneau")
+value = 25
+sfx = ExtResource("2_ltaci")
+metadata/_custom_type_script = "uid://ha2cvtfxtyu8"

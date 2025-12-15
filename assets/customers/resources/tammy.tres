@@ -1,19 +1,22 @@
-[gd_resource type="Resource" script_class="Customer" load_steps=9 format=3 uid="uid://dhull2kd83ih8"]
+[gd_resource type="Resource" script_class="Customer" load_steps=11 format=3 uid="uid://dhull2kd83ih8"]
 
 [ext_resource type="Texture2D" uid="uid://hvnmy25b14q" path="res://assets/customers/textures/woman_2.png" id="1_7n0lx"]
 [ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="1_fl0ld"]
 [ext_resource type="Script" uid="uid://bqrg6edptvypw" path="res://assets/customers/customer.gd" id="2_ckc18"]
-[ext_resource type="Resource" uid="uid://cbdv1hvb8257q" path="res://assets/burgers/resources/pickle.tres" id="3_tcwn4"]
-[ext_resource type="Resource" uid="uid://c78thyeacr7fl" path="res://assets/burgers/resources/onion.tres" id="4_guaty"]
-[ext_resource type="Resource" uid="uid://dxpenxftk4fje" path="res://assets/burgers/resources/lettuce.tres" id="5_jixa1"]
-[ext_resource type="Resource" uid="uid://dewdcuyqxu1r5" path="res://assets/burgers/resources/tomato.tres" id="6_cwnfl"]
-[ext_resource type="Resource" uid="uid://diavsoxvgb5ag" path="res://assets/burgers/resources/beef.tres" id="7_q8iwh"]
+[ext_resource type="Script" uid="uid://1hfxuyo1gtf6" path="res://assets/burgers/burger.gd" id="2_guaty"]
+[ext_resource type="Resource" uid="uid://7p8dwn5biijm" path="res://assets/burgers/menu/boring_burger.tres" id="3_jixa1"]
+[ext_resource type="Resource" uid="uid://cbdv1hvb8257q" path="res://assets/burgers/ingredients/pickle.tres" id="5_cwnfl"]
+[ext_resource type="Resource" uid="uid://c78thyeacr7fl" path="res://assets/burgers/ingredients/onion.tres" id="6_q8iwh"]
+[ext_resource type="Resource" uid="uid://dxpenxftk4fje" path="res://assets/burgers/ingredients/lettuce.tres" id="7_feixe"]
+[ext_resource type="Resource" uid="uid://dewdcuyqxu1r5" path="res://assets/burgers/ingredients/tomato.tres" id="8_y6qcc"]
+[ext_resource type="Resource" uid="uid://diavsoxvgb5ag" path="res://assets/burgers/ingredients/beef.tres" id="9_olyjf"]
 
 [resource]
 script = ExtResource("2_ckc18")
 avatar = ExtResource("1_7n0lx")
 name = "Tammy"
-favorites = Array[ExtResource("1_fl0ld")]([ExtResource("6_cwnfl"), ExtResource("7_q8iwh")])
-dislikes = Array[ExtResource("1_fl0ld")]([ExtResource("3_tcwn4"), ExtResource("4_guaty"), ExtResource("5_jixa1")])
+burgers = Array[ExtResource("2_guaty")]([ExtResource("3_jixa1")])
+favorites = Array[ExtResource("1_fl0ld")]([ExtResource("8_y6qcc"), ExtResource("9_olyjf")])
+dislikes = Array[ExtResource("1_fl0ld")]([ExtResource("5_cwnfl"), ExtResource("6_q8iwh"), ExtResource("7_feixe")])
 patience = 4.0
 metadata/_custom_type_script = "uid://bqrg6edptvypw"
