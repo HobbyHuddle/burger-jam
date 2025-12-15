@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3 uid="uid://cmbkmcx7xaalw"]
+[gd_scene load_steps=35 format=3 uid="uid://cmbkmcx7xaalw"]
 
 [ext_resource type="Script" uid="uid://4yphe58gjq4" path="res://assets/levels/level_manager.gd" id="1_0vohp"]
 [ext_resource type="Texture2D" uid="uid://bnmv4h1fdox3" path="res://assets/levels/textures/burger_background.png" id="2_h16uf"]
@@ -48,6 +48,11 @@ font_size = 24
 font_color = Color(1, 0.92156863, 0, 1)
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_rn4as"]
+font_size = 54
+outline_size = 10
+outline_color = Color(0.029506557, 0.029506557, 0.029506557, 1)
 
 [node name="GameLevel" type="Node2D" node_paths=PackedStringArray("storyboard", "scoreboard", "state_machine", "ui", "spawn_point", "entry_point", "exit_point", "animator")]
 script = ExtResource("1_0vohp")
@@ -111,10 +116,11 @@ order_state = NodePath("../OrderFood")
 finished_state = NodePath("../Finished")
 destination = NodePath("../../CustomerQueue/Entry")
 
-[node name="OrderFood" type="Node" parent="GameState" node_paths=PackedStringArray("served_state", "timer", "story", "food_shield")]
+[node name="OrderFood" type="Node" parent="GameState" node_paths=PackedStringArray("served_state", "timer", "timer_label", "story", "food_shield")]
 script = ExtResource("15_4rqga")
 served_state = NodePath("../ServedState")
 timer = NodePath("OrderTimer")
+timer_label = NodePath("../../UIOverlay/Control/TimerLabel")
 story = NodePath("../../UIOverlay/StoryBoard")
 food_shield = NodePath("../../UIOverlay/CookingStation/FoodShield")
 
@@ -259,6 +265,26 @@ ingredients = Array[ExtResource("19_l1u1g")]([ExtResource("20_x4fn7"), ExtResour
 layout_mode = 2
 menu_item_name = "Real Burger"
 ingredients = Array[ExtResource("19_l1u1g")]([ExtResource("20_x4fn7"), ExtResource("21_d4ss2"), ExtResource("22_dmf85"), ExtResource("23_x4fn7"), ExtResource("24_dmf85"), ExtResource("25_4rqga")])
+
+[node name="Control" type="MarginContainer" parent="UIOverlay"]
+anchors_preset = -1
+anchor_left = 0.7932188
+anchor_top = 0.47200003
+anchor_right = 1.0
+anchor_bottom = 0.5988333
+offset_left = -0.32006836
+offset_top = 0.15997314
+offset_bottom = -0.16000366
+grow_horizontal = 0
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="TimerLabel" type="Label" parent="UIOverlay/Control"]
+layout_mode = 2
+size_flags_vertical = 1
+text = ":30"
+label_settings = SubResource("LabelSettings_rn4as")
+horizontal_alignment = 1
 
 [connection signal="level_reset" from="." to="CustomerQueue" method="_on_game_level_reset"]
 [connection signal="level_reset" from="." to="UIOverlay/Score/ScoreBox" method="_on_game_level_level_reset"]
