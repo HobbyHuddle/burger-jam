@@ -8,6 +8,8 @@ signal score_updated(scores: Dictionary[String, int])
 ## Burger preparation tray display.
 @export var food_tray : FoodTray
 @export var feedback : Label
+@export var menu : Control
+@export var order_delay : float = 0.25
 
 var ingredients : Array[Ingredient]
 var current_order : Array[Ingredient]
@@ -21,7 +23,6 @@ func check_order():
 	ingredients.sort_custom(func (a,b): return a.name.naturalnocasecmp_to(b.name) < 0)
 	if customer.order == ingredients:
 		customer.rate_order(3)
-		customer.feedback = 'Great!'
 
 
 func clean_up():
@@ -30,15 +31,19 @@ func clean_up():
 	
 
 func get_score():
+	var points = 0
 	for ingredient in ingredients:
 		if ingredient in customer.customer.favorites:
 			score['bonus'] += (ingredient.value *2)
 			score['correct'] += 1
+			points += 1
 		elif ingredient in customer.customer.dislikes:
 			score['penalty'] -= (ingredient.value *2)
 			score['incorrect'] += 1
+			points -= 1
 		else:
 			score['score'] += ingredient.value
+	customer.rate_order(points)
 
 
 func _on_ingredient_station_ingredient_selected(ingredient: Ingredient):
@@ -47,7 +52,7 @@ func _on_ingredient_station_ingredient_selected(ingredient: Ingredient):
 
 
 func _on_order_complete():
-	await get_tree().create_timer(0.25).timeout
+	await get_tree().create_timer(order_delay).timeout
 	check_order()
 	get_score()
 	clean_up()

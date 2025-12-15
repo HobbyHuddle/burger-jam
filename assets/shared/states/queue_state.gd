@@ -8,7 +8,7 @@ class_name QueueState extends PlayState
 
 func start():
 	if not queue.queue:
-		push_error('Queue is empty and required.')
+		push_warning('Queue is empty.')
 	if queue.current:
 		customer = queue.current
 		customer.is_active = true

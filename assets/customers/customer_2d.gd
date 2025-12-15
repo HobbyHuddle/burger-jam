@@ -15,10 +15,6 @@ var feedback : String
 var is_ordering : bool = false
 
 
-#func _ready():
-	#order_random_burger()
-
-
 func set_customer(new_customer: Customer):
 	customer = new_customer
 	texture = customer.avatar
@@ -63,9 +59,9 @@ func leave(pos: Vector2):
 
 
 func rate_order(rating: int):
-	if rating == 3:
+	if rating >= 2:
 		feedback = 'So delicious! Thank you!'
-	elif rating == 1:
+	elif rating < 1:
 		feedback = 'Not good.'
 	else:
 		feedback = 'Thanks!'

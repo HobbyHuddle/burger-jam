@@ -49,11 +49,12 @@ font_color = Color(1, 0.92156863, 0, 1)
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
-[node name="GameLevel" type="Node2D" node_paths=PackedStringArray("storyboard", "scoreboard", "state_machine", "spawn_point", "entry_point", "exit_point", "animator")]
+[node name="GameLevel" type="Node2D" node_paths=PackedStringArray("storyboard", "scoreboard", "state_machine", "ui", "spawn_point", "entry_point", "exit_point", "animator")]
 script = ExtResource("1_0vohp")
 storyboard = NodePath("UIOverlay/StoryBoard")
 scoreboard = NodePath("UIOverlay/Score/ScoreBox")
 state_machine = NodePath("GameState")
+ui = NodePath("UIOverlay")
 spawn_point = NodePath("CustomerQueue/Spawn")
 entry_point = NodePath("CustomerQueue/Entry")
 exit_point = NodePath("CustomerQueue/Exit")
@@ -93,7 +94,7 @@ ingredient_2d = ExtResource("11_l2g2o")
 [node name="OrderManager" type="Node2D" parent="." node_paths=PackedStringArray("food_tray", "feedback")]
 script = ExtResource("8_kvmcv")
 food_tray = NodePath("../ServingCounter/FoodTray")
-feedback = NodePath("../UIOverlay/StoryBoard/FeedbackLabel")
+feedback = NodePath("../UIOverlay/StoryBoard/Text")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 
@@ -110,10 +111,12 @@ order_state = NodePath("../OrderFood")
 finished_state = NodePath("../Finished")
 destination = NodePath("../../CustomerQueue/Entry")
 
-[node name="OrderFood" type="Node" parent="GameState" node_paths=PackedStringArray("served_state", "timer")]
+[node name="OrderFood" type="Node" parent="GameState" node_paths=PackedStringArray("served_state", "timer", "story", "food_shield")]
 script = ExtResource("15_4rqga")
 served_state = NodePath("../ServedState")
 timer = NodePath("OrderTimer")
+story = NodePath("../../UIOverlay/StoryBoard")
+food_shield = NodePath("../../UIOverlay/CookingStation/FoodShield")
 
 [node name="OrderTimer" type="Timer" parent="GameState/OrderFood"]
 
@@ -127,6 +130,34 @@ destination = NodePath("../../CustomerQueue/Exit")
 script = ExtResource("17_y6vsi")
 
 [node name="UIOverlay" type="CanvasLayer" parent="."]
+
+[node name="StoryBoard" type="Control" parent="UIOverlay" node_paths=PackedStringArray("label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("14_bxmi8")
+label = NodePath("Text")
+story = ExtResource("15_sr7vs")
+
+[node name="Text" type="Label" parent="UIOverlay/StoryBoard"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2625
+anchor_top = 0.0055555557
+anchor_right = 0.78200006
+anchor_bottom = 0.13979939
+offset_right = 0.039916992
+offset_bottom = 0.34444427
+grow_horizontal = 2
+text = "Game text here."
+label_settings = SubResource("LabelSettings_011wy")
+horizontal_alignment = 1
+autowrap_mode = 3
+metadata/_edit_use_anchors_ = true
 
 [node name="CookingStation" type="Control" parent="UIOverlay"]
 layout_mode = 3
@@ -142,6 +173,11 @@ metadata/_edit_use_anchors_ = true
 
 [node name="IngredientStation" parent="UIOverlay/CookingStation" instance=ExtResource("11_r4vfy")]
 layout_mode = 1
+
+[node name="FoodShield" type="Control" parent="UIOverlay/CookingStation"]
+anchors_preset = 0
+offset_right = 280.0
+offset_bottom = 338.0
 
 [node name="Score" type="Control" parent="UIOverlay"]
 visible = false
@@ -179,34 +215,6 @@ container = NodePath("..")
 [node name="MarginContainer" parent="UIOverlay/Score/ScoreBox" instance=ExtResource("20_rn4as")]
 layout_mode = 2
 size_flags_vertical = 8
-
-[node name="StoryBoard" type="Control" parent="UIOverlay" node_paths=PackedStringArray("label")]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 1
-script = ExtResource("14_bxmi8")
-label = NodePath("FeedbackLabel")
-story = ExtResource("15_sr7vs")
-
-[node name="FeedbackLabel" type="Label" parent="UIOverlay/StoryBoard"]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.2625
-anchor_top = 0.0055555557
-anchor_right = 0.78200006
-anchor_bottom = 0.13979939
-offset_right = 0.039916992
-offset_bottom = 0.34444427
-grow_horizontal = 2
-text = "Game text here."
-label_settings = SubResource("LabelSettings_011wy")
-horizontal_alignment = 1
-autowrap_mode = 3
-metadata/_edit_use_anchors_ = true
 
 [node name="MenuContainer" type="PanelContainer" parent="UIOverlay"]
 anchors_preset = -1
@@ -252,13 +260,16 @@ menu_item_name = "Real Burger"
 ingredients = Array[ExtResource("19_l1u1g")]([ExtResource("20_x4fn7"), ExtResource("21_d4ss2"), ExtResource("22_dmf85"), ExtResource("23_x4fn7"), ExtResource("24_dmf85"), ExtResource("25_4rqga")])
 
 [connection signal="level_reset" from="." to="CustomerQueue" method="_on_game_level_reset"]
+[connection signal="level_reset" from="." to="UIOverlay/Score/ScoreBox" method="_on_game_level_level_reset"]
 [connection signal="customer_waiting" from="CustomerQueue" to="OrderManager" method="_on_customer_queued"]
 [connection signal="rating_received" from="OrderManager" to="UIOverlay/StoryBoard" method="_on_order_rating_received"]
 [connection signal="score_updated" from="OrderManager" to="UIOverlay/Score/ScoreBox" method="_on_game_level_score_updated"]
 [connection signal="served" from="OrderManager" to="." method="_on_order_manager_served"]
 [connection signal="game_ended" from="GameState" to="OrderManager" method="_on_game_state_game_ended"]
+[connection signal="story_finished" from="UIOverlay/StoryBoard" to="." method="_on_story_board_story_finished"]
 [connection signal="ingredient_selected" from="UIOverlay/CookingStation/IngredientStation" to="OrderManager" method="_on_ingredient_station_ingredient_selected"]
 [connection signal="order_complete" from="UIOverlay/CookingStation/IngredientStation" to="OrderManager" method="_on_order_complete"]
-[connection signal="story_finished" from="UIOverlay/StoryBoard" to="." method="_on_story_board_story_finished"]
+[connection signal="pressed" from="UIOverlay/Score/ScoreBox/MarginContainer/HBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="UIOverlay/Score/ScoreBox/MarginContainer/HBoxContainer/NextButton" to="." method="_on_next_button_pressed"]
 
 [editable path="UIOverlay/Score/ScoreBox/MarginContainer"]

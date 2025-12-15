@@ -4,10 +4,10 @@ signal story_finished
 
 @export var label : Label
 @export var story : Story
+@export var is_active : bool = true
 
 var queue : Array[String]
 var current : String
-var is_active : bool = false
 
 
 func _ready():
@@ -21,9 +21,10 @@ func _process(_delta):
 
 func _unhandled_input(event):
 	if event is InputEventMouse:
-		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and is_active:
 			if not queue:
-				hide()
+				#hide()
+				is_active = false
 				reset_story()
 			else:
 				next()

@@ -5,6 +5,7 @@ signal level_reset
 @export var storyboard : StoryBoard
 @export var scoreboard : Control
 @export var state_machine : StateMachine
+@export var ui : CanvasLayer
 
 @export_category('Restaurant Options')
 @export var spawn_point : Marker2D
@@ -57,8 +58,11 @@ func _on_quit_button_pressed():
 
 func _on_next_button_pressed():
 	level_reset.emit()
-	storyboard.reset_story()
-	scoreboard.reset()
+	#ui.hide()
 	var tween = create_tween()
-	tween.tween_property(self, 'modulate', 0, 1)
-	tween.tween_property(self, 'modulate', 1, 1)
+	tween.tween_property(self, 'modulate', Color(0,0,0), 1)
+	tween.tween_callback(ui.hide)
+	storyboard.reset_story()
+	tween.tween_property(self, 'modulate', Color(1,1,1), 1)
+	tween.tween_callback(ui.show)
+	#ui.show()
