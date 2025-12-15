@@ -15,5 +15,5 @@ avatar = ExtResource("1_7n0lx")
 name = "Tammy"
 favorites = Array[ExtResource("1_fl0ld")]([ExtResource("6_cwnfl"), ExtResource("7_q8iwh")])
 dislikes = Array[ExtResource("1_fl0ld")]([ExtResource("3_tcwn4"), ExtResource("4_guaty"), ExtResource("5_jixa1")])
-patience = 3.0
+patience = 4.0
 metadata/_custom_type_script = "uid://bqrg6edptvypw"

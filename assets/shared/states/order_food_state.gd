@@ -4,6 +4,8 @@ class_name OrderFood extends PlayState
 @export var timer : Timer
 @export var story : StoryBoard
 @export var food_shield : Control
+var is_time_up := false
+
 
 func start():
 	super()
@@ -13,6 +15,10 @@ func start():
 
 func end():
 	food_shield.show()
+	if is_time_up:
+		is_time_up = false
+		customer.rate_order(0)
+		story.current = customer.feedback
 
 
 func physics_process(_delta: float) -> PlayState:
@@ -20,5 +26,6 @@ func physics_process(_delta: float) -> PlayState:
 		story.current = customer.order_text
 	if timer.time_left < 0.2:
 		timer.stop()
+		is_time_up = true
 		return served_state
 	return null

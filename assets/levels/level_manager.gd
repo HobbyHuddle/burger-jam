@@ -58,11 +58,11 @@ func _on_quit_button_pressed():
 
 func _on_next_button_pressed():
 	level_reset.emit()
-	#ui.hide()
 	var tween = create_tween()
 	tween.tween_property(self, 'modulate', Color(0,0,0), 1)
 	tween.tween_callback(ui.hide)
 	storyboard.reset_story()
 	tween.tween_property(self, 'modulate', Color(1,1,1), 1)
 	tween.tween_callback(ui.show)
-	#ui.show()
+	await get_tree().create_timer(0.5).timeout
+	state_machine.transition(state_machine.initial_state)

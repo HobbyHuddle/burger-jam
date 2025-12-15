@@ -3,10 +3,13 @@ class_name ServedState extends PlayState
 @export var queue_state : PlayState
 @export var finished_state : PlayState
 @export var destination : Marker2D
+@export var order_mgr : OrderManager
 
 
 func start():
 	super()
+	order_mgr.clean_up()
+	order_mgr.rating_received.emit(customer.feedback)
 
 
 func end():

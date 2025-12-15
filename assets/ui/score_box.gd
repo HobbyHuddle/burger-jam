@@ -3,6 +3,7 @@ class_name ScoreBox extends VBoxContainer
 @export var container : Control
 @export var rows : Array[HBoxContainer]
 var scores : Dictionary
+var tween : Tween
 
 
 func _process(_delta):
@@ -13,7 +14,9 @@ func _process(_delta):
 
 func _on_game_level_score_updated(stats):
 	scores = stats
-	container.show()
+	tween = create_tween()
+	tween.tween_callback(container.show).set_delay(1)
+	#container.show()
 
 
 func _on_game_level_level_reset():

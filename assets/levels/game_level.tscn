@@ -120,11 +120,12 @@ food_shield = NodePath("../../UIOverlay/CookingStation/FoodShield")
 
 [node name="OrderTimer" type="Timer" parent="GameState/OrderFood"]
 
-[node name="ServedState" type="Node" parent="GameState" node_paths=PackedStringArray("queue_state", "finished_state", "destination")]
+[node name="ServedState" type="Node" parent="GameState" node_paths=PackedStringArray("queue_state", "finished_state", "destination", "order_mgr")]
 script = ExtResource("16_6idxs")
 queue_state = NodePath("../Dequeue")
 finished_state = NodePath("../Finished")
 destination = NodePath("../../CustomerQueue/Exit")
+order_mgr = NodePath("../../OrderManager")
 
 [node name="Finished" type="Node" parent="GameState"]
 script = ExtResource("17_y6vsi")
