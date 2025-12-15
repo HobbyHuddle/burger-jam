@@ -1,0 +1,28 @@
+[gd_scene load_steps=2 format=3 uid="uid://dbo8lhdc54egc"]
+
+[ext_resource type="StyleBox" uid="uid://d24qdp3yiwxq5" path="res://assets/ui/themes/btn_white.tres" id="1_ej5wn"]
+
+[node name="MarginContainer" type="MarginContainer"]
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 25
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="QuitButton" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0, 0.10400642, 0.1298936, 1)
+theme_override_styles/normal = ExtResource("1_ej5wn")
+text = "Back to Start"
+
+[node name="NextButton" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0, 0.13897014, 0.2428382, 1)
+theme_override_styles/normal = ExtResource("1_ej5wn")
+text = "Next Day"

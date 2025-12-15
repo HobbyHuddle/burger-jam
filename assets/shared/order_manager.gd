@@ -1,16 +1,63 @@
 class_name OrderManager extends Node2D
 ## Receives orders and checks that they're correct.
 
+signal served
+signal rating_received(rating: String)
+signal score_updated(scores: Dictionary[String, int])
+
 ## Burger preparation tray display.
-@export var food_tray : Node2D
+@export var food_tray : FoodTray
+@export var feedback : Label
+
 var ingredients : Array[Ingredient]
-var current_order : Array
+var current_order : Array[Ingredient]
+var customer : Customer2D
+var score : Dictionary[String, int] = {'bonus': 0, 'penalty': 0, 'correct': 0, 'incorrect': 0, 'score': 0}
 
 
-func reset_order():
-	pass
+## Compares the customer requests to the burger served.
+func check_order():
+	customer.order.sort_custom(func (a,b): return a.name.naturalnocasecmp_to(b.name) < 0)
+	ingredients.sort_custom(func (a,b): return a.name.naturalnocasecmp_to(b.name) < 0)
+	if customer.order == ingredients:
+		customer.rate_order(3)
+		customer.feedback = 'Great!'
+
+
+func clean_up():
+	food_tray.clean()
+	ingredients.clear()
+	
+
+func get_score():
+	for ingredient in ingredients:
+		if ingredient in customer.customer.favorites:
+			score['bonus'] += (ingredient.value *2)
+			score['correct'] += 1
+		elif ingredient in customer.customer.dislikes:
+			score['penalty'] -= (ingredient.value *2)
+			score['incorrect'] += 1
+		else:
+			score['score'] += ingredient.value
 
 
 func _on_ingredient_station_ingredient_selected(ingredient: Ingredient):
-	ingredients.append(ingredient)
 	food_tray.add(ingredient)
+	ingredients.append(ingredient)
+
+
+func _on_order_complete():
+	await get_tree().create_timer(0.25).timeout
+	check_order()
+	get_score()
+	clean_up()
+	rating_received.emit(customer.feedback)
+	served.emit()
+
+
+func _on_customer_queued(current_customer: Customer2D):
+	customer = current_customer
+
+
+func _on_game_state_game_ended():
+	score_updated.emit(score)

@@ -2,6 +2,7 @@ class_name IngredientButton extends Button
 
 signal ingredient_selected(item : Ingredient)
 signal prep_finished
+signal burger_served
 
 
 @export var item : Ingredient
@@ -15,5 +16,6 @@ func _process(_delta):
 
 func _on_pressed():
 	if is_top_bun:
-		prep_finished.emit()
+		prep_finished.emit()  # TODO: Deprecate, replaced by below
+		burger_served.emit()  # TODO: Refactor name ^
 	ingredient_selected.emit(item)

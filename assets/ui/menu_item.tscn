@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://b3x88g5r6vg0i"]
+
+[ext_resource type="Script" uid="uid://bc5wop2x1v1f" path="res://assets/ui/menu_item.gd" id="1_oyg24"]
+[ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="2_w0rg8"]
+[ext_resource type="Resource" uid="uid://diavsoxvgb5ag" path="res://assets/burgers/resources/beef.tres" id="3_8moew"]
+[ext_resource type="PackedScene" uid="uid://c5hc7bp0e0a2k" path="res://assets/ui/ingredient_icon.tscn" id="4_8moew"]
+
+[node name="MenuItem" type="HBoxContainer" node_paths=PackedStringArray("row")]
+size_flags_vertical = 8
+script = ExtResource("1_oyg24")
+icon_2d = ExtResource("4_8moew")
+row = NodePath("IngredientsRows")
+ingredients = Array[ExtResource("2_w0rg8")]([ExtResource("3_8moew")])
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Boring Burger"
+
+[node name="IngredientsRows" type="GridContainer" parent="."]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 5

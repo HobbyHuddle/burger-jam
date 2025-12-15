@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_i4a40")
-text = Array[String](["Good day! Yeah, its time for another burger!", "Are you new? Well I'm not!", "I come here all the time, so I'm sure you'll easily remember my favorite burger!", "Coming here really makes my day, so it's nice when someone remember my favorite foods!", "Anyway, let me have ..."])
+text = Array[String](["Hey, whats up! Yeah, its time for another burger!", "Wait ...are you new? Well I'm not!", "I come here all the time, so I'm sure you'll easily remember my favorite burger!", "Coming here really makes my day, so it's nice when someone remembers my favorites!", "Anyway, let me have ..."])
 metadata/_custom_type_script = "uid://c8uind4fnpw8s"

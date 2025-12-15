@@ -73,3 +73,5 @@ is_top_bun = true
 layout_mode = 2
 size_flags_vertical = 8
 text = "New Burger"
+
+[connection signal="burger_served" from="Layout/TopBun" to="." method="_on_top_bun_burger_served"]

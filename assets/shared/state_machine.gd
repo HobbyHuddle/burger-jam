@@ -1,6 +1,11 @@
 class_name StateMachine extends Node
 
+signal game_ended
+
+
 @export var initial_state : PlayState
+@export var served_state : PlayState
+@export var queue : CustomerQueue
 @export var is_active : bool = true
 
 var actor : Node2D
@@ -8,11 +13,11 @@ var states : Dictionary[String, PlayState]
 var current_state : PlayState
 
 
-func init(obj: Node2D, animation_player: AnimationPlayer):
+func init(obj: Node2D, _animation_player: AnimationPlayer):
 	actor = obj
 	for state in find_children('*', 'PlayState', true):
 		state.actor = actor
-		state.animator = animation_player
+		state.queue = queue
 		states[state.name] = state
 	transition(initial_state)
 
@@ -44,4 +49,6 @@ func transition(new_state: PlayState):
 	if current_state:
 		current_state.end()
 	current_state = new_state
+	if current_state is FinishedState:
+		game_ended.emit()
 	current_state.start()

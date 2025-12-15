@@ -1,6 +1,6 @@
 class_name ScoreBox extends VBoxContainer
 
-@export var container : MarginContainer
+@export var container : Control
 @export var rows : Array[HBoxContainer]
 var scores : Dictionary
 
@@ -13,9 +13,9 @@ func _process(_delta):
 
 func _on_game_level_score_updated(stats):
 	scores = stats
-	#show()
 	container.show()
 
 
 func _on_game_level_level_reset():
+	scores = {}
 	container.hide()

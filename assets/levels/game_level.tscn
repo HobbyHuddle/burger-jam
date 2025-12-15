@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://cmbkmcx7xaalw"]
+[gd_scene load_steps=34 format=3 uid="uid://cmbkmcx7xaalw"]
 
 [ext_resource type="Script" uid="uid://4yphe58gjq4" path="res://assets/levels/level_manager.gd" id="1_0vohp"]
 [ext_resource type="Texture2D" uid="uid://bnmv4h1fdox3" path="res://assets/levels/textures/burger_background.png" id="2_h16uf"]
@@ -16,16 +16,43 @@
 [ext_resource type="PackedScene" uid="uid://bp2anto7oyvs1" path="res://assets/burgers/ingredient_2d.tscn" id="11_l2g2o"]
 [ext_resource type="PackedScene" uid="uid://cxnfdh05vi08q" path="res://assets/ui/ingredient_station.tscn" id="11_r4vfy"]
 [ext_resource type="Script" uid="uid://rostu6kkkequ" path="res://assets/ui/story_board.gd" id="14_bxmi8"]
+[ext_resource type="Script" uid="uid://cafn6k5wi2g1h" path="res://assets/shared/states/order_food_state.gd" id="15_4rqga"]
 [ext_resource type="Resource" uid="uid://dx3e6wpa5qqsi" path="res://assets/shared/resources/story_welcome.tres" id="15_sr7vs"]
+[ext_resource type="Script" uid="uid://bgi6l24x6tgol" path="res://assets/shared/states/served_state.gd" id="16_6idxs"]
+[ext_resource type="Script" uid="uid://bhriyo3mkvhpw" path="res://assets/shared/states/finished_state.gd" id="17_y6vsi"]
+[ext_resource type="PackedScene" uid="uid://b3x88g5r6vg0i" path="res://assets/ui/menu_item.tscn" id="18_h4hq0"]
+[ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="19_l1u1g"]
+[ext_resource type="PackedScene" uid="uid://ckcbm0nl5m2dh" path="res://assets/ui/score_box.tscn" id="19_noakb"]
+[ext_resource type="PackedScene" uid="uid://dbo8lhdc54egc" path="res://assets/ui/play_options.tscn" id="20_rn4as"]
+[ext_resource type="Resource" uid="uid://diavsoxvgb5ag" path="res://assets/burgers/resources/beef.tres" id="20_x4fn7"]
+[ext_resource type="Resource" uid="uid://dxpenxftk4fje" path="res://assets/burgers/resources/lettuce.tres" id="21_d4ss2"]
+[ext_resource type="Resource" uid="uid://dewdcuyqxu1r5" path="res://assets/burgers/resources/tomato.tres" id="22_dmf85"]
+[ext_resource type="Resource" uid="uid://igld6q1pv008" path="res://assets/burgers/resources/cheese.tres" id="23_x4fn7"]
+[ext_resource type="Resource" uid="uid://cbdv1hvb8257q" path="res://assets/burgers/resources/pickle.tres" id="24_dmf85"]
+[ext_resource type="Resource" uid="uid://c78thyeacr7fl" path="res://assets/burgers/resources/onion.tres" id="25_4rqga"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_011wy"]
 font_size = 20
 font_color = Color(0, 0.14483657, 0.3400764, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dmf85"]
+bg_color = Color(0.12960076, 0.0310195, 0.4751091, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.2509804, 0.29803923, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4rqga"]
+font_size = 24
+font_color = Color(1, 0.92156863, 0, 1)
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
 [node name="GameLevel" type="Node2D" node_paths=PackedStringArray("storyboard", "scoreboard", "state_machine", "spawn_point", "entry_point", "exit_point", "animator")]
 script = ExtResource("1_0vohp")
 storyboard = NodePath("UIOverlay/StoryBoard")
-scoreboard = NodePath("UIOverlay/CookingStation")
+scoreboard = NodePath("UIOverlay/Score/ScoreBox")
 state_machine = NodePath("GameState")
 spawn_point = NodePath("CustomerQueue/Spawn")
 entry_point = NodePath("CustomerQueue/Entry")
@@ -57,27 +84,47 @@ position = Vector2(641, 597)
 texture = ExtResource("8_kfedt")
 
 [node name="FoodTray" type="Sprite2D" parent="ServingCounter"]
-position = Vector2(-126.000015, -1.0000001)
+position = Vector2(-25, -1.0000001)
 scale = Vector2(1.304, 1.2666667)
 texture = ExtResource("9_l6d87")
 script = ExtResource("10_011wy")
 ingredient_2d = ExtResource("11_l2g2o")
 
-[node name="OrderManager" type="Node2D" parent="." node_paths=PackedStringArray("food_tray")]
+[node name="OrderManager" type="Node2D" parent="." node_paths=PackedStringArray("food_tray", "feedback")]
 script = ExtResource("8_kvmcv")
 food_tray = NodePath("../ServingCounter/FoodTray")
+feedback = NodePath("../UIOverlay/StoryBoard/FeedbackLabel")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 
-[node name="GameState" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+[node name="GameState" type="Node" parent="." node_paths=PackedStringArray("initial_state", "served_state", "queue")]
 script = ExtResource("3_xoq4c")
 initial_state = NodePath("Dequeue")
+served_state = NodePath("ServedState")
+queue = NodePath("../CustomerQueue")
 is_active = false
 
-[node name="Dequeue" type="Node" parent="GameState" node_paths=PackedStringArray("queue", "destination")]
+[node name="Dequeue" type="Node" parent="GameState" node_paths=PackedStringArray("order_state", "finished_state", "destination")]
 script = ExtResource("4_bovn6")
-queue = NodePath("../../CustomerQueue")
+order_state = NodePath("../OrderFood")
+finished_state = NodePath("../Finished")
 destination = NodePath("../../CustomerQueue/Entry")
+
+[node name="OrderFood" type="Node" parent="GameState" node_paths=PackedStringArray("served_state", "timer")]
+script = ExtResource("15_4rqga")
+served_state = NodePath("../ServedState")
+timer = NodePath("OrderTimer")
+
+[node name="OrderTimer" type="Timer" parent="GameState/OrderFood"]
+
+[node name="ServedState" type="Node" parent="GameState" node_paths=PackedStringArray("queue_state", "finished_state", "destination")]
+script = ExtResource("16_6idxs")
+queue_state = NodePath("../Dequeue")
+finished_state = NodePath("../Finished")
+destination = NodePath("../../CustomerQueue/Exit")
+
+[node name="Finished" type="Node" parent="GameState"]
+script = ExtResource("17_y6vsi")
 
 [node name="UIOverlay" type="CanvasLayer" parent="."]
 
@@ -96,11 +143,42 @@ metadata/_edit_use_anchors_ = true
 [node name="IngredientStation" parent="UIOverlay/CookingStation" instance=ExtResource("11_r4vfy")]
 layout_mode = 1
 
-[node name="Control2" type="Control" parent="UIOverlay"]
+[node name="Score" type="Control" parent="UIOverlay"]
+visible = false
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchor_left = 0.30009374
+anchor_top = 0.1578889
+anchor_right = 0.70190626
+anchor_bottom = 0.69611114
+offset_left = -0.11999512
+offset_top = 0.31999207
+offset_right = -0.44000244
+offset_bottom = -0.2000122
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="UIOverlay/Score"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScoreBox" parent="UIOverlay/Score" node_paths=PackedStringArray("container") instance=ExtResource("19_noakb")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+container = NodePath("..")
+
+[node name="MarginContainer" parent="UIOverlay/Score/ScoreBox" instance=ExtResource("20_rn4as")]
+layout_mode = 2
+size_flags_vertical = 8
 
 [node name="StoryBoard" type="Control" parent="UIOverlay" node_paths=PackedStringArray("label")]
 layout_mode = 3
@@ -117,15 +195,70 @@ story = ExtResource("15_sr7vs")
 [node name="FeedbackLabel" type="Label" parent="UIOverlay/StoryBoard"]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.44375
-anchor_right = 0.78225005
-anchor_bottom = 0.14038889
-offset_right = -1.2800293
-offset_bottom = -0.07999992
+anchor_left = 0.2625
+anchor_top = 0.0055555557
+anchor_right = 0.78200006
+anchor_bottom = 0.13979939
+offset_right = 0.039916992
+offset_bottom = 0.34444427
 grow_horizontal = 2
 text = "Game text here."
 label_settings = SubResource("LabelSettings_011wy")
+horizontal_alignment = 1
+autowrap_mode = 3
 metadata/_edit_use_anchors_ = true
 
+[node name="MenuContainer" type="PanelContainer" parent="UIOverlay"]
+anchors_preset = -1
+anchor_right = 0.24250002
+anchor_bottom = 0.43361112
+offset_left = 12.0
+offset_top = 15.0
+offset_right = 11.599976
+offset_bottom = 14.799988
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_dmf85")
+metadata/_edit_use_anchors_ = true
+
+[node name="Title" type="Label" parent="UIOverlay/MenuContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Burger Menu"
+label_settings = SubResource("LabelSettings_4rqga")
+horizontal_alignment = 1
+
+[node name="BurgerMenu" type="VBoxContainer" parent="UIOverlay/MenuContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="MenuItem" parent="UIOverlay/MenuContainer/BurgerMenu" instance=ExtResource("18_h4hq0")]
+layout_mode = 2
+menu_item_name = "Boring Burger"
+ingredients = Array[ExtResource("19_l1u1g")]([ExtResource("20_x4fn7"), ExtResource("21_d4ss2"), ExtResource("22_dmf85")])
+
+[node name="MenuItem2" parent="UIOverlay/MenuContainer/BurgerMenu" instance=ExtResource("18_h4hq0")]
+layout_mode = 2
+menu_item_name = "Cheese Burger"
+ingredients = Array[ExtResource("19_l1u1g")]([ExtResource("20_x4fn7"), ExtResource("21_d4ss2"), ExtResource("22_dmf85"), ExtResource("23_x4fn7")])
+
+[node name="MenuItem3" parent="UIOverlay/MenuContainer/BurgerMenu" instance=ExtResource("18_h4hq0")]
+layout_mode = 2
+menu_item_name = "Sour Burger"
+ingredients = Array[ExtResource("19_l1u1g")]([ExtResource("20_x4fn7"), ExtResource("21_d4ss2"), ExtResource("22_dmf85"), ExtResource("23_x4fn7"), ExtResource("24_dmf85")])
+
+[node name="MenuItem4" parent="UIOverlay/MenuContainer/BurgerMenu" instance=ExtResource("18_h4hq0")]
+layout_mode = 2
+menu_item_name = "Real Burger"
+ingredients = Array[ExtResource("19_l1u1g")]([ExtResource("20_x4fn7"), ExtResource("21_d4ss2"), ExtResource("22_dmf85"), ExtResource("23_x4fn7"), ExtResource("24_dmf85"), ExtResource("25_4rqga")])
+
+[connection signal="level_reset" from="." to="CustomerQueue" method="_on_game_level_reset"]
+[connection signal="customer_waiting" from="CustomerQueue" to="OrderManager" method="_on_customer_queued"]
+[connection signal="rating_received" from="OrderManager" to="UIOverlay/StoryBoard" method="_on_order_rating_received"]
+[connection signal="score_updated" from="OrderManager" to="UIOverlay/Score/ScoreBox" method="_on_game_level_score_updated"]
+[connection signal="served" from="OrderManager" to="." method="_on_order_manager_served"]
+[connection signal="game_ended" from="GameState" to="OrderManager" method="_on_game_state_game_ended"]
 [connection signal="ingredient_selected" from="UIOverlay/CookingStation/IngredientStation" to="OrderManager" method="_on_ingredient_station_ingredient_selected"]
+[connection signal="order_complete" from="UIOverlay/CookingStation/IngredientStation" to="OrderManager" method="_on_order_complete"]
 [connection signal="story_finished" from="UIOverlay/StoryBoard" to="." method="_on_story_board_story_finished"]
+
+[editable path="UIOverlay/Score/ScoreBox/MarginContainer"]

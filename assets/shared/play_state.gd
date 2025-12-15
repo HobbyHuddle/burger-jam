@@ -1,11 +1,14 @@
 class_name PlayState extends Node
 
-@export var actor : Node2D
+var actor : Node2D
 var animator : AnimationPlayer
+var queue : CustomerQueue
+var customer : Customer2D
 
 
 func start():
-	pass
+	if queue:
+		customer = queue.current
 
 
 func end():

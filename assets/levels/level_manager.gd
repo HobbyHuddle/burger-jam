@@ -1,5 +1,7 @@
 class_name LevelManager extends Node2D
 
+signal level_reset
+
 @export var storyboard : StoryBoard
 @export var scoreboard : Control
 @export var state_machine : StateMachine
@@ -14,6 +16,7 @@ class_name LevelManager extends Node2D
 
 func _ready():
 	state_machine.init(self, animator)
+	state_machine.game_ended.connect(_on_game_end)
 
 
 func _process(delta: float):
@@ -38,3 +41,24 @@ func _unhandled_input(event: InputEvent):
 func _on_story_board_story_finished():
 	story_active = false
 	state_machine.is_active = true
+
+
+func _on_order_manager_served():
+	state_machine.transition(state_machine.served_state)
+
+
+func _on_game_end():
+	print_debug('Game ending...')
+
+
+func _on_quit_button_pressed():
+	get_tree().change_scene_to_file("res://assets/levels/title_scene.tscn")
+
+
+func _on_next_button_pressed():
+	level_reset.emit()
+	storyboard.reset_story()
+	scoreboard.reset()
+	var tween = create_tween()
+	tween.tween_property(self, 'modulate', 0, 1)
+	tween.tween_property(self, 'modulate', 1, 1)

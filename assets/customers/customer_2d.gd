@@ -12,6 +12,7 @@ var state : CustomerState = CustomerState.IDLE
 var destination : Vector2
 var is_active := false
 var feedback : String
+var is_ordering : bool = false
 
 
 #func _ready():
@@ -48,6 +49,7 @@ func arrive(pos: Vector2):
 
 ## Randomly generate an order based on what they like.
 func order_random_burger():
+	is_ordering = true
 	var count = randi_range(1, len(customer.favorites))
 	for i in range(count):
 		var item = customer.favorites.pick_random()

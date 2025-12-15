@@ -307,5 +307,3 @@ metadata/_edit_use_anchors_ = true
 [connection signal="score_updated" from="." to="CanvasLayer/ScoreMargin/ScoreBox" method="_on_game_level_score_updated"]
 [connection signal="prep_finished" from="CanvasLayer/RightPanel/Layout/IngredientMargin/IngredientsList/TopBun" to="." method="_on_top_bun_prep_finished"]
 [connection signal="pressed" from="CanvasLayer/RightPanel/Layout/IngredientMargin/Reset" to="." method="_on_reset_burger"]
-[connection signal="pressed" from="CanvasLayer/ScoreMargin/MarginContainer/HBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/ScoreMargin/MarginContainer/HBoxContainer/NextButton" to="." method="_on_next_button_pressed"]

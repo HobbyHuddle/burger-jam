@@ -1,6 +1,6 @@
 class_name CustomerQueue extends Node2D
 
-signal customer_waiting
+signal customer_waiting(current_customer: Customer2D)
 
 @export var customer_2d : PackedScene
 @export var customers : Array[Customer]
@@ -35,4 +35,11 @@ func reset(pos: Vector2 = Vector2.ZERO):
 
 
 func dequeue():
-	return queue.pop_front()
+	current = queue.pop_front()
+	customer_waiting.emit(current)
+	return current
+
+
+func _on_game_level_reset():
+	build_queue()
+	current = dequeue()
