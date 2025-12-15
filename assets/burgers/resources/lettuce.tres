@@ -1,13 +1,15 @@
-[gd_resource type="Resource" script_class="Ingredient" load_steps=4 format=3 uid="uid://dxpenxftk4fje"]
+[gd_resource type="Resource" script_class="Ingredient" load_steps=5 format=3 uid="uid://dxpenxftk4fje"]
 
+[ext_resource type="Texture2D" uid="uid://bvjtlivxge1n7" path="res://assets/items/icons/IconLettuce.png" id="1_cfmso"]
 [ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="1_g8vv6"]
 [ext_resource type="Texture2D" uid="uid://1v712n1cnpq6" path="res://assets/burgers/textures/lettuce.png" id="2_3nvht"]
 [ext_resource type="AudioStream" uid="uid://cl40soidt3ddu" path="res://assets/sound/SFX_Punchv3.wav" id="2_gy200"]
 
 [resource]
 script = ExtResource("1_g8vv6")
-name = "Lettuce"
 texture = ExtResource("2_3nvht")
+name = "Lettuce"
+icon = ExtResource("1_cfmso")
 value = 25
 sfx = ExtResource("2_gy200")
 metadata/_custom_type_script = "uid://ha2cvtfxtyu8"
