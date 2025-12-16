@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Ingredient" load_steps=5 format=3 uid="uid://crha02kxlrhi"]
+
+[ext_resource type="Texture2D" uid="uid://bii5mnetsvad7" path="res://assets/items/food_icons/IconBoatBBQ.png" id="1_lefxl"]
+[ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="2_gaui3"]
+[ext_resource type="AudioStream" uid="uid://buqtc3x4sdbqx" path="res://assets/sound/squeeze_bottle.wav" id="3_wiexn"]
+[ext_resource type="Texture2D" uid="uid://bkqoyyl5vplh" path="res://assets/burgers/textures/steak_sauce.png" id="4_7qqoe"]
+
+[resource]
+script = ExtResource("2_gaui3")
+texture = ExtResource("4_7qqoe")
+name = "BBQ Sauce"
+icon = ExtResource("1_lefxl")
+value = 12
+sfx = ExtResource("3_wiexn")
+metadata/_custom_type_script = "uid://ha2cvtfxtyu8"

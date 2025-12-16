@@ -1,10 +1,15 @@
-[gd_resource type="Resource" script_class="Ingredient" load_steps=3 format=3 uid="uid://tq2i57onbv2p"]
+[gd_resource type="Resource" script_class="Ingredient" load_steps=5 format=3 uid="uid://tq2i57onbv2p"]
 
+[ext_resource type="Texture2D" uid="uid://bifsboaumhj4v" path="res://assets/items/food_icons/IconTofu.png" id="1_284r1"]
 [ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="1_ir8s3"]
-[ext_resource type="Texture2D" uid="uid://k4xispvxc4v5" path="res://tests/prototyping/PNG/Light/texture_01.png" id="2_h3ka5"]
+[ext_resource type="AudioStream" uid="uid://buqtc3x4sdbqx" path="res://assets/sound/squeeze_bottle.wav" id="3_eefun"]
+[ext_resource type="Texture2D" uid="uid://tgon66f4cctt" path="res://assets/burgers/textures/mayo.png" id="4_f4mmt"]
 
 [resource]
 script = ExtResource("1_ir8s3")
-name = "Majo"
-texture = ExtResource("2_h3ka5")
+texture = ExtResource("4_f4mmt")
+name = "Mayo"
+icon = ExtResource("1_284r1")
+value = 12
+sfx = ExtResource("3_eefun")
 metadata/_custom_type_script = "uid://ha2cvtfxtyu8"

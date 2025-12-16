@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Burger" load_steps=9 format=3 uid="uid://wi6n0yfd6xfv"]
+[gd_resource type="Resource" script_class="Burger" load_steps=8 format=3 uid="uid://wi6n0yfd6xfv"]
 
 [ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="1_daxmn"]
 [ext_resource type="Script" uid="uid://1hfxuyo1gtf6" path="res://assets/burgers/burger.gd" id="2_o3emc"]
@@ -7,10 +7,9 @@
 [ext_resource type="Resource" uid="uid://dxpenxftk4fje" path="res://assets/burgers/ingredients/lettuce.tres" id="4_d713r"]
 [ext_resource type="Resource" uid="uid://dewdcuyqxu1r5" path="res://assets/burgers/ingredients/tomato.tres" id="5_aroit"]
 [ext_resource type="Resource" uid="uid://c78thyeacr7fl" path="res://assets/burgers/ingredients/onion.tres" id="6_7v2wk"]
-[ext_resource type="Resource" uid="uid://cbdv1hvb8257q" path="res://assets/burgers/ingredients/pickle.tres" id="7_uwbjv"]
 
 [resource]
 script = ExtResource("2_o3emc")
 name = "Real Burger"
-ingredients = Array[ExtResource("1_daxmn")]([ExtResource("2_qwrvh"), ExtResource("3_mnsg2"), ExtResource("4_d713r"), ExtResource("5_aroit"), ExtResource("6_7v2wk"), ExtResource("7_uwbjv")])
+ingredients = Array[ExtResource("1_daxmn")]([ExtResource("2_qwrvh"), ExtResource("3_mnsg2"), ExtResource("4_d713r"), ExtResource("5_aroit"), ExtResource("6_7v2wk")])
 metadata/_custom_type_script = "uid://1hfxuyo1gtf6"

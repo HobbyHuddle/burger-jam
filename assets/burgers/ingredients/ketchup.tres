@@ -1,7 +1,15 @@
-[gd_resource type="Resource" script_class="Ingredient" load_steps=2 format=3 uid="uid://bqkuabpwnnw7c"]
+[gd_resource type="Resource" script_class="Ingredient" load_steps=5 format=3 uid="uid://bqkuabpwnnw7c"]
 
 [ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="1_1npqa"]
+[ext_resource type="Texture2D" uid="uid://k8v3rk7sedss" path="res://assets/items/food_icons/IconBoatKetchup.png" id="1_cn35u"]
+[ext_resource type="AudioStream" uid="uid://buqtc3x4sdbqx" path="res://assets/sound/squeeze_bottle.wav" id="3_16k44"]
+[ext_resource type="Texture2D" uid="uid://b8lfo8uhwvj62" path="res://assets/burgers/textures/ketchup.png" id="4_i4ruk"]
 
 [resource]
 script = ExtResource("1_1npqa")
+texture = ExtResource("4_i4ruk")
+name = "Ketchup"
+icon = ExtResource("1_cn35u")
+value = 12
+sfx = ExtResource("3_16k44")
 metadata/_custom_type_script = "uid://ha2cvtfxtyu8"

@@ -1,20 +1,22 @@
-[gd_resource type="Resource" script_class="Customer" load_steps=9 format=3 uid="uid://8c1qongc5a8c"]
+[gd_resource type="Resource" script_class="Customer" load_steps=11 format=3 uid="uid://8c1qongc5a8c"]
 
 [ext_resource type="Texture2D" uid="uid://dqm5ngdl6t3ed" path="res://assets/customers/woman.png" id="1_0eqkh"]
 [ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="1_8nn35"]
 [ext_resource type="Script" uid="uid://bqrg6edptvypw" path="res://assets/customers/customer.gd" id="2_gawup"]
 [ext_resource type="Script" uid="uid://1hfxuyo1gtf6" path="res://assets/burgers/burger.gd" id="2_syq6c"]
 [ext_resource type="Resource" uid="uid://wi6n0yfd6xfv" path="res://assets/burgers/menu/real_burger.tres" id="3_jbglu"]
+[ext_resource type="Resource" uid="uid://c3pu04w48h3jr" path="res://assets/burgers/menu/tasty_burger.tres" id="4_26f8q"]
 [ext_resource type="Resource" uid="uid://d1xg7ix6nuaha" path="res://assets/burgers/ingredients/mustard.tres" id="5_syq6c"]
-[ext_resource type="Resource" uid="uid://dewdcuyqxu1r5" path="res://assets/burgers/ingredients/tomato.tres" id="6_v5oge"]
-[ext_resource type="Resource" uid="uid://diavsoxvgb5ag" path="res://assets/burgers/ingredients/beef.tres" id="7_boytd"]
+[ext_resource type="Resource" uid="uid://tq2i57onbv2p" path="res://assets/burgers/ingredients/mayo.tres" id="7_v5oge"]
+[ext_resource type="Resource" uid="uid://b81xnpwoe2unh" path="res://assets/burgers/ingredients/bacon.tres" id="8_boytd"]
+[ext_resource type="Resource" uid="uid://crha02kxlrhi" path="res://assets/burgers/ingredients/bbq_sauce.tres" id="9_6bn4b"]
 
 [resource]
 script = ExtResource("2_gawup")
 avatar = ExtResource("1_0eqkh")
 name = "Sandra"
-burgers = Array[ExtResource("2_syq6c")]([ExtResource("3_jbglu")])
-favorites = Array[ExtResource("1_8nn35")]([ExtResource("6_v5oge"), ExtResource("7_boytd")])
-dislikes = Array[ExtResource("1_8nn35")]([ExtResource("5_syq6c")])
-patience = 5.0
+burgers = Array[ExtResource("2_syq6c")]([ExtResource("3_jbglu"), ExtResource("4_26f8q")])
+favorites = Array[ExtResource("1_8nn35")]([ExtResource("9_6bn4b")])
+dislikes = Array[ExtResource("1_8nn35")]([ExtResource("5_syq6c"), ExtResource("7_v5oge"), ExtResource("8_boytd")])
+patience = 20.0
 metadata/_custom_type_script = "uid://bqrg6edptvypw"

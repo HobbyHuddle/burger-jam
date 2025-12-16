@@ -1,20 +1,22 @@
-[gd_resource type="Resource" script_class="Customer" load_steps=9 format=3 uid="uid://d0mk40ca141jq"]
+[gd_resource type="Resource" script_class="Customer" load_steps=11 format=3 uid="uid://d0mk40ca141jq"]
 
 [ext_resource type="Texture2D" uid="uid://n2sct6greuj6" path="res://assets/customers/man.png" id="1_1pciy"]
 [ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="1_qr2g1"]
 [ext_resource type="Script" uid="uid://1hfxuyo1gtf6" path="res://assets/burgers/burger.gd" id="2_deau3"]
 [ext_resource type="Script" uid="uid://bqrg6edptvypw" path="res://assets/customers/customer.gd" id="2_qa5wf"]
 [ext_resource type="Resource" uid="uid://7p8dwn5biijm" path="res://assets/burgers/menu/boring_burger.tres" id="3_g5tfa"]
+[ext_resource type="Resource" uid="uid://c578m66fja18h" path="res://assets/burgers/menu/non_burger.tres" id="4_deau3"]
 [ext_resource type="Resource" uid="uid://d1xg7ix6nuaha" path="res://assets/burgers/ingredients/mustard.tres" id="5_ifk36"]
-[ext_resource type="Resource" uid="uid://diavsoxvgb5ag" path="res://assets/burgers/ingredients/beef.tres" id="6_7vx26"]
+[ext_resource type="Resource" uid="uid://tq2i57onbv2p" path="res://assets/burgers/ingredients/mayo.tres" id="7_g5tfa"]
+[ext_resource type="Resource" uid="uid://bqkuabpwnnw7c" path="res://assets/burgers/ingredients/ketchup.tres" id="8_ifk36"]
 [ext_resource type="Resource" uid="uid://c78thyeacr7fl" path="res://assets/burgers/ingredients/onion.tres" id="8_mxkp1"]
 
 [resource]
 script = ExtResource("2_qa5wf")
 avatar = ExtResource("1_1pciy")
 name = "Ronny"
-burgers = Array[ExtResource("2_deau3")]([ExtResource("3_g5tfa")])
-favorites = Array[ExtResource("1_qr2g1")]([ExtResource("6_7vx26"), ExtResource("8_mxkp1")])
-dislikes = Array[ExtResource("1_qr2g1")]([ExtResource("5_ifk36")])
-patience = 5.0
+burgers = Array[ExtResource("2_deau3")]([ExtResource("3_g5tfa"), ExtResource("4_deau3")])
+favorites = Array[ExtResource("1_qr2g1")]([ExtResource("8_mxkp1")])
+dislikes = Array[ExtResource("1_qr2g1")]([ExtResource("5_ifk36"), ExtResource("7_g5tfa"), ExtResource("8_ifk36")])
+patience = 20.0
 metadata/_custom_type_script = "uid://bqrg6edptvypw"

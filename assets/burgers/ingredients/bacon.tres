@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Ingredient" load_steps=5 format=3 uid="uid://b81xnpwoe2unh"]
+
+[ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="1_rwhl6"]
+[ext_resource type="Texture2D" uid="uid://preixfwxxog1" path="res://assets/items/food_icons/IconDeliBacon.png" id="1_s6jxe"]
+[ext_resource type="AudioStream" uid="uid://cl40soidt3ddu" path="res://assets/sound/SFX_Punchv3.wav" id="3_5b2xk"]
+[ext_resource type="Texture2D" uid="uid://d2frlunydl873" path="res://assets/burgers/textures/bacon.png" id="4_k4c58"]
+
+[resource]
+script = ExtResource("1_rwhl6")
+texture = ExtResource("4_k4c58")
+name = "Bacon"
+icon = ExtResource("1_s6jxe")
+value = 30
+sfx = ExtResource("3_5b2xk")
+metadata/_custom_type_script = "uid://ha2cvtfxtyu8"
