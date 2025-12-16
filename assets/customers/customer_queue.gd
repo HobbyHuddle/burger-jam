@@ -4,13 +4,15 @@ signal customer_waiting(current_customer: Customer2D)
 
 @export var customer_2d : PackedScene
 @export var customers : Array[Customer]
+@export var customer_min : int = 3
+@export var customer_max : int = 8
 var queue : Array
 var current : Customer2D
+var customer_count : int 
 
 
 func _ready():
-	if not customers:
-		push_error('No customers have been defined in CustomerQueue.')
+	customer_count = randi_range(customer_min, customer_max)
 	build_queue()
 	current = dequeue()
 
@@ -18,10 +20,12 @@ func _ready():
 func build_queue():
 	clear()
 	for customer in customers:
-		var c = customer_2d.instantiate()
-		c.set_customer(customer)
-		add_child(c)
-		queue.append(c)
+		if not len(queue) > customer_count:
+			var c = customer_2d.instantiate()
+			c.set_customer(customer)
+			add_child(c)
+			queue.append(c)
+	queue.shuffle()
 
 
 func clear():

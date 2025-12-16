@@ -1,8 +1,23 @@
-[gd_scene load_steps=3 format=3 uid="uid://cuhpp62xriicd"]
+[gd_scene load_steps=8 format=3 uid="uid://cuhpp62xriicd"]
 
 [ext_resource type="Texture2D" uid="uid://cfk31cv2a14ji" path="res://tests/prototyping/PNG/Purple/texture_13.png" id="1_fio66"]
 [ext_resource type="Script" uid="uid://barrtig30x7gk" path="res://assets/customers/customer_2d.gd" id="2_27wjk"]
+[ext_resource type="Script" uid="uid://q1l2xoot0hqr" path="res://assets/customers/customer_sfx.gd" id="3_34gem"]
+[ext_resource type="AudioStream" uid="uid://cmcivsuecnn0h" path="res://assets/sound/SFX_AnimeBoyAaaahEnthusiastic1.wav" id="4_27wjk"]
+[ext_resource type="AudioStream" uid="uid://s22db0tewmwv" path="res://assets/sound/SFX_AnimeBoyCrying3.wav" id="5_w1pfh"]
+[ext_resource type="AudioStream" uid="uid://c33ak0tvl3up5" path="res://assets/sound/SFX_AnimeBoyAaahBoredTired2.wav" id="6_j8nh7"]
+[ext_resource type="AudioStream" uid="uid://cj37dsy6vgaci" path="res://assets/sound/SFX_AnimeBoyAhSurpriseCurious.wav" id="7_8flhe"]
 
 [node name="Customer2D" type="Sprite2D"]
 texture = ExtResource("1_fio66")
 script = ExtResource("2_27wjk")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("3_34gem")
+sounds = Dictionary[String, AudioStream]({
+"angry": ExtResource("6_j8nh7"),
+"disappointed": ExtResource("5_w1pfh"),
+"happy": ExtResource("4_27wjk"),
+"surprised": ExtResource("7_8flhe")
+})
