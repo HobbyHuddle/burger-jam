@@ -1,4 +1,4 @@
-[gd_scene load_steps=49 format=3 uid="uid://cmbkmcx7xaalw"]
+[gd_scene load_steps=61 format=3 uid="uid://cmbkmcx7xaalw"]
 
 [ext_resource type="Script" uid="uid://4yphe58gjq4" path="res://assets/levels/level_manager.gd" id="1_0vohp"]
 [ext_resource type="Texture2D" uid="uid://bnmv4h1fdox3" path="res://assets/levels/textures/burger_background.png" id="2_h16uf"]
@@ -16,8 +16,11 @@
 [ext_resource type="Texture2D" uid="uid://df8jahrvrj5q0" path="res://assets/levels/textures/food_tray.png" id="9_l6d87"]
 [ext_resource type="Script" uid="uid://d3kvrw7j36nto" path="res://assets/shared/food_tray.gd" id="10_011wy"]
 [ext_resource type="Resource" uid="uid://8c1qongc5a8c" path="res://assets/customers/resources/sandra.tres" id="10_x1qc3"]
+[ext_resource type="Resource" uid="uid://d0odl2y4wucve" path="res://assets/customers/resources/phillip.tres" id="11_hpep4"]
 [ext_resource type="PackedScene" uid="uid://bp2anto7oyvs1" path="res://assets/burgers/ingredient_2d.tscn" id="11_l2g2o"]
 [ext_resource type="PackedScene" uid="uid://cxnfdh05vi08q" path="res://assets/ui/ingredient_station.tscn" id="11_r4vfy"]
+[ext_resource type="Resource" uid="uid://dn7vv6qgx1x6" path="res://assets/customers/resources/anna.tres" id="12_opma6"]
+[ext_resource type="Resource" uid="uid://degx2sp8prcpo" path="res://assets/customers/resources/george.tres" id="13_4eu7o"]
 [ext_resource type="Script" uid="uid://rostu6kkkequ" path="res://assets/ui/story_board.gd" id="14_bxmi8"]
 [ext_resource type="Script" uid="uid://cafn6k5wi2g1h" path="res://assets/shared/states/order_food_state.gd" id="15_4rqga"]
 [ext_resource type="Resource" uid="uid://dx3e6wpa5qqsi" path="res://assets/shared/resources/story_welcome.tres" id="15_sr7vs"]
@@ -42,13 +45,26 @@
 [ext_resource type="Resource" uid="uid://c0yxywq0svwuw" path="res://assets/burgers/menu/cheese_burger.tres" id="28_ybnjh"]
 [ext_resource type="Resource" uid="uid://c3pu04w48h3jr" path="res://assets/burgers/menu/tasty_burger.tres" id="29_pk4t3"]
 [ext_resource type="Resource" uid="uid://wi6n0yfd6xfv" path="res://assets/burgers/menu/real_burger.tres" id="30_jrih3"]
+[ext_resource type="Resource" uid="uid://crha02kxlrhi" path="res://assets/burgers/ingredients/bbq_sauce.tres" id="31_5ffpv"]
 [ext_resource type="AudioStream" uid="uid://b70u3r6m7i44m" path="res://assets/sound/Quircky Shop.ogg" id="31_gm80f"]
 [ext_resource type="Script" uid="uid://c4m0e30vteuwl" path="res://assets/shared/sfx_player.gd" id="31_i2k42"]
+[ext_resource type="Resource" uid="uid://tq2i57onbv2p" path="res://assets/burgers/ingredients/mayo.tres" id="32_4nk3p"]
+[ext_resource type="Resource" uid="uid://bqkuabpwnnw7c" path="res://assets/burgers/ingredients/ketchup.tres" id="33_u2o3d"]
+[ext_resource type="Resource" uid="uid://b81xnpwoe2unh" path="res://assets/burgers/ingredients/bacon.tres" id="34_bxmhs"]
+[ext_resource type="Script" uid="uid://ilim8mhtcaqm" path="res://assets/levels/burger_menu.gd" id="41_opma6"]
+[ext_resource type="Script" uid="uid://d16v4tmy8v41w" path="res://assets/levels/special_event.gd" id="42_4nk3p"]
+[ext_resource type="Resource" uid="uid://2xa4gmi1iqvy" path="res://assets/burgers/menu/savory_burger.tres" id="47_2hdqn"]
+[ext_resource type="Resource" uid="uid://c578m66fja18h" path="res://assets/burgers/menu/non_burger.tres" id="48_4mc07"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_011wy"]
 font = ExtResource("23_jrih3")
 font_size = 20
 font_color = Color(0, 0.14483657, 0.3400764, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5ffpv"]
+font = ExtResource("23_jrih3")
+font_size = 32
+font_color = Color(0.7058824, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dmf85"]
 bg_color = Color(0.12960076, 0.0310195, 0.4751091, 1)
@@ -89,7 +105,7 @@ texture = ExtResource("2_h16uf")
 position = Vector2(-325, 338)
 script = ExtResource("3_46gny")
 customer_2d = ExtResource("4_tm7ol")
-customers = Array[ExtResource("5_kvmcv")]([ExtResource("6_r4vfy"), ExtResource("7_kfedt"), ExtResource("8_jrih3"), ExtResource("9_8bcvu"), ExtResource("10_x1qc3")])
+customers = Array[ExtResource("5_kvmcv")]([ExtResource("6_r4vfy"), ExtResource("7_kfedt"), ExtResource("8_jrih3"), ExtResource("9_8bcvu"), ExtResource("10_x1qc3"), ExtResource("11_hpep4"), ExtResource("12_opma6"), ExtResource("13_4eu7o")])
 
 [node name="Spawn" type="Marker2D" parent="CustomerQueue"]
 
@@ -148,7 +164,11 @@ menu = Dictionary[String, ExtResource("19_l1u1g")]({
 "4": ExtResource("25_4rqga"),
 "5": ExtResource("23_x4fn7"),
 "6": ExtResource("26_a5y2y"),
-"B": ExtResource("27_f10ff")
+"7": ExtResource("31_5ffpv"),
+"8": ExtResource("32_4nk3p"),
+"9": ExtResource("33_u2o3d"),
+"B": ExtResource("27_f10ff"),
+"E": ExtResource("34_bxmhs")
 })
 station = NodePath("../../UIOverlay/CookingStation/IngredientStation")
 
@@ -202,6 +222,47 @@ texture = ExtResource("23_pk4t3")
 script = ExtResource("24_jrih3")
 customer = ExtResource("10_x1qc3")
 metadata/_custom_type_script = "uid://barrtig30x7gk"
+
+[node name="SpecialEvent" type="Control" parent="UIOverlay/StoryBoard" node_paths=PackedStringArray("label", "image", "locations", "timer")]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+script = ExtResource("42_4nk3p")
+label = NodePath("Label")
+image = NodePath("TextureRect")
+locations = [NodePath("Location1"), NodePath("Location2")]
+timer = NodePath("EventTimer")
+messages = Dictionary[String, Array]({
+"bonus": ["Nice!", "Well done!", "FIRE!"],
+"penalty": ["Boooo!", "Oh no ...", "Gross"]
+})
+
+[node name="Label" type="Label" parent="UIOverlay/StoryBoard/SpecialEvent"]
+visible = false
+layout_mode = 0
+offset_left = 784.99994
+offset_top = 202.0
+offset_right = 1014.99994
+offset_bottom = 276.0
+rotation = 0.43633232
+text = "Event Message"
+label_settings = SubResource("LabelSettings_5ffpv")
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="UIOverlay/StoryBoard/SpecialEvent"]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Location1" type="Marker2D" parent="UIOverlay/StoryBoard/SpecialEvent"]
+position = Vector2(318, 394)
+
+[node name="Location2" type="Marker2D" parent="UIOverlay/StoryBoard/SpecialEvent"]
+position = Vector2(889, 166)
+
+[node name="EventTimer" type="Timer" parent="UIOverlay/StoryBoard/SpecialEvent"]
 
 [node name="CookingStation" type="Control" parent="UIOverlay"]
 layout_mode = 3
@@ -263,7 +324,7 @@ size_flags_vertical = 8
 [node name="MenuContainer" type="PanelContainer" parent="UIOverlay"]
 anchors_preset = -1
 anchor_right = 0.24250002
-anchor_bottom = 0.43361112
+anchor_bottom = 0.44333336
 offset_left = 12.0
 offset_top = 15.0
 offset_right = 11.599976
@@ -282,6 +343,8 @@ horizontal_alignment = 1
 [node name="BurgerMenu" type="VBoxContainer" parent="UIOverlay/MenuContainer"]
 layout_mode = 2
 size_flags_vertical = 8
+script = ExtResource("41_opma6")
+menu_item_2d = ExtResource("18_h4hq0")
 
 [node name="MenuItem" parent="UIOverlay/MenuContainer/BurgerMenu" instance=ExtResource("18_h4hq0")]
 layout_mode = 2
@@ -303,22 +366,28 @@ layout_mode = 2
 menu_item_name = "Real Burger"
 burger = ExtResource("30_jrih3")
 
+[node name="MenuItem5" parent="UIOverlay/MenuContainer/BurgerMenu" instance=ExtResource("18_h4hq0")]
+layout_mode = 2
+menu_item_name = "Savory"
+burger = ExtResource("47_2hdqn")
+
+[node name="MenuItem6" parent="UIOverlay/MenuContainer/BurgerMenu" instance=ExtResource("18_h4hq0")]
+layout_mode = 2
+menu_item_name = "Not a Burger"
+burger = ExtResource("48_4mc07")
+
 [node name="Control" type="MarginContainer" parent="UIOverlay"]
 anchors_preset = -1
-anchor_left = 0.7932188
-anchor_top = 0.47200003
-anchor_right = 1.0
-anchor_bottom = 0.5988333
-offset_left = -0.32006836
-offset_top = 176.15997
-offset_bottom = 175.84
-grow_horizontal = 0
-grow_vertical = 2
-metadata/_edit_use_anchors_ = true
+anchor_top = 0.82100004
+anchor_bottom = 0.82100004
+offset_left = 1.0
+offset_top = -72.120056
+offset_right = 266.0
+offset_bottom = 71.879944
+grow_vertical = 0
 
 [node name="TimerLabel" type="Label" parent="UIOverlay/Control"]
 layout_mode = 2
-size_flags_vertical = 1
 text = ":30"
 label_settings = SubResource("LabelSettings_rn4as")
 horizontal_alignment = 1
@@ -335,14 +404,18 @@ script = ExtResource("31_i2k42")
 [connection signal="level_reset" from="." to="CustomerQueue" method="_on_game_level_reset"]
 [connection signal="level_reset" from="." to="UIOverlay/Score/ScoreBox" method="_on_game_level_level_reset"]
 [connection signal="customer_waiting" from="CustomerQueue" to="OrderManager" method="_on_customer_queued"]
+[connection signal="bonus_scored" from="OrderManager" to="UIOverlay/StoryBoard/SpecialEvent" method="_on_order_manager_bonus_scored"]
+[connection signal="penalty_scored" from="OrderManager" to="UIOverlay/StoryBoard/SpecialEvent" method="_on_order_manager_penalty_scored"]
 [connection signal="rating_received" from="OrderManager" to="UIOverlay/StoryBoard" method="_on_order_rating_received"]
 [connection signal="score_updated" from="OrderManager" to="UIOverlay/Score/ScoreBox" method="_on_game_level_score_updated"]
 [connection signal="served" from="OrderManager" to="." method="_on_order_manager_served"]
 [connection signal="game_ended" from="GameState" to="OrderManager" method="_on_game_state_game_ended"]
 [connection signal="ingredient_added" from="GameState/OrderFood" to="OrderManager" method="_on_ingredient_station_ingredient_selected"]
 [connection signal="story_finished" from="UIOverlay/StoryBoard" to="." method="_on_story_board_story_finished"]
+[connection signal="timeout" from="UIOverlay/StoryBoard/SpecialEvent/EventTimer" to="UIOverlay/StoryBoard/SpecialEvent" method="_on_event_timer_timeout"]
 [connection signal="ingredient_selected" from="UIOverlay/CookingStation/IngredientStation" to="OrderManager" method="_on_ingredient_station_ingredient_selected"]
 [connection signal="order_complete" from="UIOverlay/CookingStation/IngredientStation" to="OrderManager" method="_on_order_complete"]
+[connection signal="reset_burger" from="UIOverlay/CookingStation/IngredientStation" to="OrderManager" method="_on_reset_burger"]
 [connection signal="pressed" from="UIOverlay/Score/ScoreBox/MarginContainer/HBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
 [connection signal="pressed" from="UIOverlay/Score/ScoreBox/MarginContainer/HBoxContainer/NextButton" to="." method="_on_next_button_pressed"]
 

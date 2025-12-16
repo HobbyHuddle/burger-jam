@@ -57,6 +57,10 @@ func input(event: InputEvent) -> PlayState:
 			ingredient_added.emit(menu.get('7'))
 		if Input.is_key_pressed(KEY_8):
 			ingredient_added.emit(menu.get('8'))
+		if Input.is_key_pressed(KEY_9):
+			ingredient_added.emit(menu.get('9'))
+		if Input.is_key_pressed(KEY_E):
+			ingredient_added.emit(menu.get('E'))
 		#if Input.is_key_pressed(KEY_B):
 			#ingredient_added.emit(menu.get('B'))
 			#station.order_complete.emit()

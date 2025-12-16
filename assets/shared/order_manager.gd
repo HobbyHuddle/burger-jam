@@ -4,6 +4,8 @@ class_name OrderManager extends Node2D
 signal served
 signal rating_received(rating: String)
 signal score_updated(scores: Dictionary[String, int])
+signal bonus_scored
+signal penalty_scored
 
 ## Burger preparation tray display.
 @export var food_tray : FoodTray
@@ -12,7 +14,7 @@ signal score_updated(scores: Dictionary[String, int])
 @export var order_delay : float = 0.25
 
 var ingredients : Array[Ingredient]
-var current_order : Array[Ingredient]
+var current_burger : Burger
 var customer : Customer2D
 var score : Dictionary[String, int] = {'bonus': 0, 'penalty': 0, 'correct': 0, 'incorrect': 0, 'score': 0}
 
@@ -32,18 +34,32 @@ func clean_up():
 
 func get_score():
 	var points = 0
+	current_burger = customer.burger
+	if is_burger():
+		points += 1
+	else:
+		points -= 1
 	for ingredient in ingredients:
 		if ingredient in customer.customer.favorites:
 			score['bonus'] += (ingredient.value *2)
 			score['correct'] += 1
 			points += 1
+			bonus_scored.emit()
 		elif ingredient in customer.customer.dislikes:
 			score['penalty'] -= (ingredient.value *2)
 			score['incorrect'] += 1
 			points -= 1
+			penalty_scored.emit()
 		else:
 			score['score'] += ingredient.value
 	customer.rate_order(points)
+
+
+## Checks that the order contains all the ingredients of the burger ordered.
+func is_burger():
+	if current_burger:
+		return current_burger.ingredients.all(func(item): return item in ingredients)
+	return true
 
 
 func _on_ingredient_station_ingredient_selected(ingredient: Ingredient):
@@ -68,3 +84,7 @@ func _on_customer_queued(current_customer: Customer2D):
 
 func _on_game_state_game_ended():
 	score_updated.emit(score)
+
+
+func _on_reset_burger():
+	clean_up()
