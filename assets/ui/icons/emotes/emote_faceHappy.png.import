@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://588jnjxowlwb"
-path="res://.godot/imported/emote_faceSad.png-e158cf33a29ba2a85de478d9943ebd69.ctex"
+uid="uid://bgdjhcxfkwfxo"
+path="res://.godot/imported/emote_faceHappy.png-ba4464f36e73f6dc78d030fb5eaf15bf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/icons/emote_faceSad.png"
-dest_files=["res://.godot/imported/emote_faceSad.png-e158cf33a29ba2a85de478d9943ebd69.ctex"]
+source_file="res://assets/ui/icons/emotes/emote_faceHappy.png"
+dest_files=["res://.godot/imported/emote_faceHappy.png-ba4464f36e73f6dc78d030fb5eaf15bf.ctex"]
 
 [params]
 

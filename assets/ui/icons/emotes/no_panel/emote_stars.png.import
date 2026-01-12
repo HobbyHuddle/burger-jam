@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dqpasxgenu66n"
-path="res://.godot/imported/emote_exclamations.png-bcc6d8d25a9f954af72d6a1ac33da625.ctex"
+uid="uid://c5oe0fwolvuls"
+path="res://.godot/imported/emote_stars.png-ec9487bb32896a3acefbf3f9d20ddf1c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/icons/emote_exclamations.png"
-dest_files=["res://.godot/imported/emote_exclamations.png-bcc6d8d25a9f954af72d6a1ac33da625.ctex"]
+source_file="res://assets/ui/icons/emotes/no_panel/emote_stars.png"
+dest_files=["res://.godot/imported/emote_stars.png-ec9487bb32896a3acefbf3f9d20ddf1c.ctex"]
 
 [params]
 

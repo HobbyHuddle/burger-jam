@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://clr1ei10n2bjw"
-path="res://.godot/imported/emote_heartBroken.png-c9733dd5b132570c86f09283eef4b086.ctex"
+uid="uid://dtjbcmn7svoyf"
+path="res://.godot/imported/emote_laugh.png-ec13712bb800c43c51c3e658fe605ec1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/icons/emote_heartBroken.png"
-dest_files=["res://.godot/imported/emote_heartBroken.png-c9733dd5b132570c86f09283eef4b086.ctex"]
+source_file="res://assets/ui/icons/emotes/no_panel/emote_laugh.png"
+dest_files=["res://.godot/imported/emote_laugh.png-ec13712bb800c43c51c3e658fe605ec1.ctex"]
 
 [params]
 
