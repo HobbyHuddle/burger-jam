@@ -8,8 +8,9 @@ class_name ServedState extends PlayState
 
 func start():
 	super()
-	order_mgr.get_score()
-	order_mgr.clean_up()
+	order_mgr._on_order_complete()
+	#order_mgr.get_score()
+	#order_mgr.clean_up()
 	order_mgr.rating_received.emit(customer.feedback)
 
 

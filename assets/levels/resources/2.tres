@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="Level" load_steps=20 format=3 uid="uid://cd1rfp78vbeh8"]
+
+[ext_resource type="Script" uid="uid://bqrg6edptvypw" path="res://assets/customers/customer.gd" id="1_8b83r"]
+[ext_resource type="Resource" uid="uid://dhull2kd83ih8" path="res://assets/customers/resources/tammy.tres" id="2_1kpmg"]
+[ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="2_haqr5"]
+[ext_resource type="Resource" uid="uid://b0d32pu3s1isg" path="res://assets/customers/resources/renee.tres" id="3_i10da"]
+[ext_resource type="Script" uid="uid://1hfxuyo1gtf6" path="res://assets/burgers/burger.gd" id="3_jeohq"]
+[ext_resource type="Resource" uid="uid://diavsoxvgb5ag" path="res://assets/burgers/ingredients/beef.tres" id="3_kaxmn"]
+[ext_resource type="Script" uid="uid://dcplriiu2tn36" path="res://assets/levels/level.gd" id="4_apkw6"]
+[ext_resource type="Resource" uid="uid://tq2i57onbv2p" path="res://assets/burgers/ingredients/mayo.tres" id="4_dnopm"]
+[ext_resource type="Resource" uid="uid://d0mk40ca141jq" path="res://assets/customers/resources/ronny.tres" id="4_nxvu1"]
+[ext_resource type="Resource" uid="uid://c78thyeacr7fl" path="res://assets/burgers/ingredients/onion.tres" id="5_qjkwq"]
+[ext_resource type="Resource" uid="uid://degx2sp8prcpo" path="res://assets/customers/resources/george.tres" id="5_wkd6y"]
+[ext_resource type="Resource" uid="uid://igld6q1pv008" path="res://assets/burgers/ingredients/cheese.tres" id="6_0etr6"]
+[ext_resource type="Resource" uid="uid://dmpq77h8ag6gm" path="res://assets/customers/resources/jamie.tres" id="6_ga5en"]
+[ext_resource type="Resource" uid="uid://dewdcuyqxu1r5" path="res://assets/burgers/ingredients/tomato.tres" id="7_6by0m"]
+[ext_resource type="Resource" uid="uid://cmxlmjd3nttuw" path="res://assets/burgers/ingredients/bun_top.tres" id="8_1kpmg"]
+[ext_resource type="Resource" uid="uid://7p8dwn5biijm" path="res://assets/burgers/menu/boring_burger.tres" id="10_i10da"]
+[ext_resource type="Resource" uid="uid://c0yxywq0svwuw" path="res://assets/burgers/menu/cheese_burger.tres" id="11_nxvu1"]
+[ext_resource type="Resource" uid="uid://c578m66fja18h" path="res://assets/burgers/menu/non_burger.tres" id="12_wkd6y"]
+[ext_resource type="Resource" uid="uid://c7wigdlnlxpie" path="res://assets/shared/resources/story_day_2.tres" id="14_ga5en"]
+
+[resource]
+script = ExtResource("4_apkw6")
+name = "2"
+story = ExtResource("14_ga5en")
+menu = Array[ExtResource("3_jeohq")]([ExtResource("10_i10da"), ExtResource("11_nxvu1"), ExtResource("12_wkd6y")])
+ingredients = Array[ExtResource("2_haqr5")]([ExtResource("3_kaxmn"), ExtResource("4_dnopm"), ExtResource("5_qjkwq"), ExtResource("6_0etr6"), ExtResource("7_6by0m"), ExtResource("8_1kpmg")])
+customers = Array[ExtResource("1_8b83r")]([ExtResource("2_1kpmg"), ExtResource("3_i10da"), ExtResource("4_nxvu1"), ExtResource("5_wkd6y"), ExtResource("6_ga5en")])
+max_patience = 25.0
+metadata/_custom_type_script = "uid://dcplriiu2tn36"

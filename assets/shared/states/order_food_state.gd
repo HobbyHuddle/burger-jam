@@ -11,6 +11,8 @@ signal ingredient_added(ingredient: Ingredient)
 @export var station : IngredientStation
 var is_time_up := false
 var is_finished := false
+var keylock := false
+var elapsed : float
 
 
 func start():
@@ -30,7 +32,12 @@ func end():
 	timer_label.label_settings.font_color = Color(Color.WHITE)
 
 
-func physics_process(_delta: float) -> PlayState:
+func physics_process(delta: float) -> PlayState:
+	elapsed += delta
+	if keylock and elapsed >= 0.2:
+		keylock = false
+		elapsed = 0
+		
 	timer_label.text = ':%02d' % timer.time_left
 	if customer.order:
 		story.current = customer.order_text
@@ -49,81 +56,83 @@ func physics_process(_delta: float) -> PlayState:
 
 
 func input(event: InputEvent) -> PlayState:
-	if event is InputEventKey:
-		if Input.is_key_pressed(KEY_0):
+	if event is InputEventKey and not keylock:
+		keylock = true
+		#elapsed = 0
+		if Input.is_physical_key_pressed(KEY_0):
 			ingredient_added.emit(menu_key_map.get('0'))
-		if Input.is_key_pressed(KEY_1):
+		if Input.is_physical_key_pressed(KEY_1):
 			ingredient_added.emit(menu_key_map.get('1'))
-		if Input.is_key_pressed(KEY_2):
+		if Input.is_physical_key_pressed(KEY_2):
 			ingredient_added.emit(menu_key_map.get('2'))
-		if Input.is_key_pressed(KEY_3):
+		if Input.is_physical_key_pressed(KEY_3):
 			ingredient_added.emit(menu_key_map.get('3'))
-		if Input.is_key_pressed(KEY_4):
+		if Input.is_physical_key_pressed(KEY_4):
 			ingredient_added.emit(menu_key_map.get('4'))
-		if Input.is_key_pressed(KEY_5):
+		if Input.is_physical_key_pressed(KEY_5):
 			ingredient_added.emit(menu_key_map.get('5'))
-		if Input.is_key_pressed(KEY_6):
+		if Input.is_physical_key_pressed(KEY_6):
 			ingredient_added.emit(menu_key_map.get('6'))
-		if Input.is_key_pressed(KEY_7):
+		if Input.is_physical_key_pressed(KEY_7):
 			ingredient_added.emit(menu_key_map.get('7'))
-		if Input.is_key_pressed(KEY_8):
+		if Input.is_physical_key_pressed(KEY_8):
 			ingredient_added.emit(menu_key_map.get('8'))
-		if Input.is_key_pressed(KEY_9):
+		if Input.is_physical_key_pressed(KEY_9):
 			ingredient_added.emit(menu_key_map.get('9'))
-		if Input.is_key_pressed(KEY_A):
+		if Input.is_physical_key_pressed(KEY_A):
 			ingredient_added.emit(menu_key_map.get('a'))
-		if Input.is_key_pressed(KEY_B):
+		if Input.is_physical_key_pressed(KEY_B):
 			ingredient_added.emit(menu_key_map.get('b'))
-		if Input.is_key_pressed(KEY_C):
+		if Input.is_physical_key_pressed(KEY_C):
 			ingredient_added.emit(menu_key_map.get('c'))
-		if Input.is_key_pressed(KEY_D):
+		if Input.is_physical_key_pressed(KEY_D):
 			ingredient_added.emit(menu_key_map.get('d'))
-		if Input.is_key_pressed(KEY_E):
+		if Input.is_physical_key_pressed(KEY_E):
 			ingredient_added.emit(menu_key_map.get('e'))
-		if Input.is_key_pressed(KEY_F):
+		if Input.is_physical_key_pressed(KEY_F):
 			ingredient_added.emit(menu_key_map.get('f'))
-		if Input.is_key_pressed(KEY_G):
+		if Input.is_physical_key_pressed(KEY_G):
 			ingredient_added.emit(menu_key_map.get('g'))
-		if Input.is_key_pressed(KEY_H):
+		if Input.is_physical_key_pressed(KEY_H):
 			ingredient_added.emit(menu_key_map.get('h'))
-		if Input.is_key_pressed(KEY_I):
+		if Input.is_physical_key_pressed(KEY_I):
 			ingredient_added.emit(menu_key_map.get('i'))
-		if Input.is_key_pressed(KEY_J):
+		if Input.is_physical_key_pressed(KEY_J):
 			ingredient_added.emit(menu_key_map.get('j'))
-		if Input.is_key_pressed(KEY_K):
+		if Input.is_physical_key_pressed(KEY_K):
 			ingredient_added.emit(menu_key_map.get('k'))
-		if Input.is_key_pressed(KEY_L):
+		if Input.is_physical_key_pressed(KEY_L):
 			ingredient_added.emit(menu_key_map.get('l'))
-		if Input.is_key_pressed(KEY_M):
+		if Input.is_physical_key_pressed(KEY_M):
 			ingredient_added.emit(menu_key_map.get('m'))
-		if Input.is_key_pressed(KEY_N):
+		if Input.is_physical_key_pressed(KEY_N):
 			ingredient_added.emit(menu_key_map.get('n'))
-		if Input.is_key_pressed(KEY_O):
+		if Input.is_physical_key_pressed(KEY_O):
 			ingredient_added.emit(menu_key_map.get('o'))
-		if Input.is_key_pressed(KEY_P):
+		if Input.is_physical_key_pressed(KEY_P):
 			ingredient_added.emit(menu_key_map.get('p'))
-		if Input.is_key_pressed(KEY_Q):
+		if Input.is_physical_key_pressed(KEY_Q):
 			ingredient_added.emit(menu_key_map.get('q'))
-		if Input.is_key_pressed(KEY_R):
+		if Input.is_physical_key_pressed(KEY_R):
 			ingredient_added.emit(menu_key_map.get('r'))
-		if Input.is_key_pressed(KEY_S):
+		if Input.is_physical_key_pressed(KEY_S):
 			ingredient_added.emit(menu_key_map.get('s'))
-		if Input.is_key_pressed(KEY_T):
+		if Input.is_physical_key_pressed(KEY_T):
 			ingredient_added.emit(menu_key_map.get('t'))
-		if Input.is_key_pressed(KEY_U):
+		if Input.is_physical_key_pressed(KEY_U):
 			ingredient_added.emit(menu_key_map.get('u'))
-		if Input.is_key_pressed(KEY_V):
+		if Input.is_physical_key_pressed(KEY_V):
 			ingredient_added.emit(menu_key_map.get('v'))
-		if Input.is_key_pressed(KEY_W):
+		if Input.is_physical_key_pressed(KEY_W):
 			ingredient_added.emit(menu_key_map.get('w'))
-		if Input.is_key_pressed(KEY_X):
+		if Input.is_physical_key_pressed(KEY_X):
 			ingredient_added.emit(menu_key_map.get('x'))
-		if Input.is_key_pressed(KEY_Y):
+		if Input.is_physical_key_pressed(KEY_Y):
 			ingredient_added.emit(menu_key_map.get('y'))
-		if Input.is_key_pressed(KEY_Z):
+		if Input.is_physical_key_pressed(KEY_Z):
 			ingredient_added.emit(menu_key_map.get('z'))
 		if not is_finished: 
-			if Input.is_key_pressed(KEY_SPACE):
+			if Input.is_physical_key_pressed(KEY_SPACE):
 				is_finished = true
 				ingredient_added.emit(menu_key_map.get('space'))
 	return null

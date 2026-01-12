@@ -75,7 +75,7 @@ func _on_order_complete():
 	get_score()
 	clean_up()
 	rating_received.emit(customer.feedback)
-	served.emit()
+	#served.emit()
 
 
 func _on_customer_queued(current_customer: Customer2D):

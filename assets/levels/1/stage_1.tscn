@@ -169,6 +169,7 @@ order_mgr = NodePath("../../OrderManager")
 
 [node name="Finished" type="Node" parent="GameState"]
 script = ExtResource("18_m2et3")
+next_level = "uid://cd1rfp78vbeh8"
 
 [node name="UIOverlay" type="CanvasLayer" parent="."]
 
@@ -373,6 +374,7 @@ script = ExtResource("44_lkr5q")
 
 [connection signal="level_reset" from="." to="CustomerQueue" method="_on_game_level_reset"]
 [connection signal="level_reset" from="." to="UIOverlay/Score/ScoreBox" method="_on_game_level_level_reset"]
+[connection signal="tree_entered" from="." to="." method="_on_tree_entered"]
 [connection signal="customer_waiting" from="CustomerQueue" to="OrderManager" method="_on_customer_queued"]
 [connection signal="bonus_scored" from="OrderManager" to="UIOverlay/StoryBoard/SpecialEvent" method="_on_order_manager_bonus_scored"]
 [connection signal="penalty_scored" from="OrderManager" to="UIOverlay/StoryBoard/SpecialEvent" method="_on_order_manager_penalty_scored"]

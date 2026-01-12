@@ -53,6 +53,8 @@ func _on_order_manager_served():
 
 func _on_game_end():
 	print_debug('Game ending...')
+	game_data.score = scoreboard.scores.get('score')
+	game_data.save()
 
 
 func _on_quit_button_pressed():
@@ -68,4 +70,15 @@ func _on_next_button_pressed():
 	tween.tween_property(self, 'modulate', Color(1,1,1), 1)
 	tween.tween_callback(ui.show)
 	await get_tree().create_timer(0.5).timeout
+	#get_tree().reload_current_scene()
 	state_machine.transition(state_machine.initial_state)
+
+
+func reset():
+	level = game_data.level
+	storyboard.story = game_data.level.story
+	# reset: customer queue, ingredients, menu
+
+
+func _on_tree_entered():
+	storyboard.story = level.story

@@ -7,12 +7,8 @@ class_name BurgerMenuContainer extends VBoxContainer
 @export var menu_max : int = 6
 
 
-func _process(delta):
-	if not inventory: 
-		var game : GameSave = GameSettings.get_current_game()
-		if game:
-			inventory = game.level.menu
-			post()
+func _ready():
+	post()
 
 
 func post():
