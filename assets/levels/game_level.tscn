@@ -1,4 +1,4 @@
-[gd_scene load_steps=61 format=3 uid="uid://cmbkmcx7xaalw"]
+[gd_scene load_steps=63 format=3 uid="uid://cmbkmcx7xaalw"]
 
 [ext_resource type="Script" uid="uid://4yphe58gjq4" path="res://assets/levels/level_manager.gd" id="1_0vohp"]
 [ext_resource type="Texture2D" uid="uid://bnmv4h1fdox3" path="res://assets/levels/textures/burger_background.png" id="2_h16uf"]
@@ -53,6 +53,7 @@
 [ext_resource type="Resource" uid="uid://b81xnpwoe2unh" path="res://assets/burgers/ingredients/bacon.tres" id="34_bxmhs"]
 [ext_resource type="Script" uid="uid://ilim8mhtcaqm" path="res://assets/levels/burger_menu.gd" id="41_opma6"]
 [ext_resource type="Script" uid="uid://d16v4tmy8v41w" path="res://assets/levels/special_event.gd" id="42_4nk3p"]
+[ext_resource type="StyleBox" uid="uid://hfgf3qwk8v84" path="res://assets/ui/themes/btn_yellow.tres" id="46_u2o3d"]
 [ext_resource type="Resource" uid="uid://2xa4gmi1iqvy" path="res://assets/burgers/menu/savory_burger.tres" id="47_2hdqn"]
 [ext_resource type="Resource" uid="uid://c578m66fja18h" path="res://assets/burgers/menu/non_burger.tres" id="48_4mc07"]
 
@@ -65,6 +66,22 @@ font_color = Color(0, 0.14483657, 0.3400764, 1)
 font = ExtResource("23_jrih3")
 font_size = 32
 font_color = Color(0.7058824, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bxmhs"]
+bg_color = Color(0.5735087, 0.012559214, 0.21410346, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.99, 0.84793496, 0.58410007, 1)
+border_blend = true
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+shadow_color = Color(0, 0, 0, 0.25490198)
+shadow_size = 10
+shadow_offset = Vector2(3, 3)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dmf85"]
 bg_color = Color(0.12960076, 0.0310195, 0.4751091, 1)
@@ -306,6 +323,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bxmhs")
 
 [node name="ScoreBox" parent="UIOverlay/Score" node_paths=PackedStringArray("container") instance=ExtResource("19_noakb")]
 layout_mode = 1
@@ -320,6 +338,17 @@ container = NodePath("..")
 [node name="MarginContainer" parent="UIOverlay/Score/ScoreBox" instance=ExtResource("20_rn4as")]
 layout_mode = 2
 size_flags_vertical = 8
+
+[node name="QuitButton" parent="UIOverlay/Score/ScoreBox/MarginContainer/HBoxContainer" index="0"]
+custom_minimum_size = Vector2(0, 50)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("23_jrih3")
+theme_override_styles/normal = ExtResource("46_u2o3d")
+expand_icon = true
+
+[node name="NextButton" parent="UIOverlay/Score/ScoreBox/MarginContainer/HBoxContainer" index="1"]
+custom_minimum_size = Vector2(0, 50)
+theme_override_fonts/font = ExtResource("23_jrih3")
 
 [node name="MenuContainer" type="PanelContainer" parent="UIOverlay"]
 anchors_preset = -1

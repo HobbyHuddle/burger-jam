@@ -18,5 +18,5 @@ name = "Ronny"
 burgers = Array[ExtResource("2_deau3")]([ExtResource("3_g5tfa"), ExtResource("4_deau3")])
 favorites = Array[ExtResource("1_qr2g1")]([ExtResource("8_mxkp1")])
 dislikes = Array[ExtResource("1_qr2g1")]([ExtResource("5_ifk36"), ExtResource("7_g5tfa"), ExtResource("8_ifk36")])
-patience = 20.0
+patience = 15.0
 metadata/_custom_type_script = "uid://bqrg6edptvypw"

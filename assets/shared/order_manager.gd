@@ -36,14 +36,14 @@ func get_score():
 	var points = 0
 	current_burger = customer.burger
 	if is_burger():
-		points += 1
+		points += 2
 	else:
 		points -= 1
 	for ingredient in ingredients:
 		if ingredient in customer.customer.favorites:
 			score['bonus'] += (ingredient.value *2)
 			score['correct'] += 1
-			points += 1
+			points += 2
 			bonus_scored.emit()
 		elif ingredient in customer.customer.dislikes:
 			score['penalty'] -= (ingredient.value *2)

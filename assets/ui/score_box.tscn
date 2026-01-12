@@ -1,19 +1,23 @@
-[gd_scene load_steps=4 format=3 uid="uid://ckcbm0nl5m2dh"]
+[gd_scene load_steps=5 format=3 uid="uid://ckcbm0nl5m2dh"]
 
 [ext_resource type="Script" uid="uid://dlq2ypiohd4di" path="res://assets/ui/score_box.gd" id="1_ea1ww"]
 [ext_resource type="PackedScene" uid="uid://cq1snh3ss6xre" path="res://assets/ui/score_row.tscn" id="2_8csbp"]
+[ext_resource type="FontFile" uid="uid://naiyyvqn0252" path="res://assets/ui/fonts/Cute Dino.ttf" id="2_t2lsk"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_j35wf"]
-font_size = 24
+font = ExtResource("2_t2lsk")
+font_size = 42
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
 
-[node name="ScoreBox" type="VBoxContainer" node_paths=PackedStringArray("container", "rows")]
+[node name="ScoreBox" type="VBoxContainer" node_paths=PackedStringArray("rows")]
 script = ExtResource("1_ea1ww")
-container = NodePath("")
 rows = [NodePath("ScoreRow3"), NodePath("ScoreRow"), NodePath("ScoreRow2")]
 
 [node name="Heading" type="Label" parent="."]
 layout_mode = 2
-text = "Summary"
+text = "Summary
+"
 label_settings = SubResource("LabelSettings_j35wf")
 horizontal_alignment = 1
 

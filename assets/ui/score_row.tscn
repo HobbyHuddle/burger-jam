@@ -1,12 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://cq1snh3ss6xre"]
+[gd_scene load_steps=3 format=3 uid="uid://cq1snh3ss6xre"]
 
 [ext_resource type="Script" uid="uid://bd2yve3n3aoga" path="res://assets/ui/score_row.gd" id="1_yp7xp"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_g1efi"]
-font_size = 18
-
-[sub_resource type="LabelSettings" id="LabelSettings_a7r32"]
-font_size = 18
+[ext_resource type="LabelSettings" uid="uid://bdyi32pepqfbi" path="res://assets/ui/themes/label_menu_text.tres" id="2_ptstg"]
 
 [node name="ScoreRow" type="HBoxContainer" node_paths=PackedStringArray("name_label", "value_label")]
 script = ExtResource("1_yp7xp")
@@ -24,7 +19,7 @@ theme_override_constants/margin_right = 8
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Good Orders"
-label_settings = SubResource("LabelSettings_g1efi")
+label_settings = ExtResource("2_ptstg")
 horizontal_alignment = 1
 
 [node name="MarginContainer2" type="MarginContainer" parent="."]
@@ -38,4 +33,4 @@ theme_override_constants/margin_right = 8
 layout_mode = 2
 size_flags_horizontal = 6
 text = "0"
-label_settings = SubResource("LabelSettings_a7r32")
+label_settings = ExtResource("2_ptstg")

@@ -24,12 +24,15 @@ func end():
 		is_time_up = false
 		customer.rate_order(0)
 		story.current = customer.feedback
+	timer_label.label_settings.font_color = Color(Color.WHITE)
 
 
 func physics_process(_delta: float) -> PlayState:
 	timer_label.text = ':%02d' % timer.time_left
 	if customer.order:
 		story.current = customer.order_text
+	if timer.time_left < 6.0:
+		timer_label.label_settings.font_color = Color(Color.RED)
 	if timer.time_left < 0.2:
 		timer.stop()
 		is_time_up = true
@@ -61,10 +64,4 @@ func input(event: InputEvent) -> PlayState:
 			ingredient_added.emit(menu.get('9'))
 		if Input.is_key_pressed(KEY_E):
 			ingredient_added.emit(menu.get('E'))
-		#if Input.is_key_pressed(KEY_B):
-			#ingredient_added.emit(menu.get('B'))
-			#station.order_complete.emit()
-		#if Input.is_key_pressed(KEY_R):
-			#ingredient_added.emit(menu.get('R'))
 	return null
-		

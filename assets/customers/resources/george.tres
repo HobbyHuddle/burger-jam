@@ -18,5 +18,5 @@ name = "George"
 burgers = Array[ExtResource("1_hh38h")]([ExtResource("3_ejoq5"), ExtResource("4_h2hhm")])
 favorites = Array[ExtResource("2_7fwmr")]([ExtResource("8_v3avd"), ExtResource("9_iplwf")])
 dislikes = Array[ExtResource("2_7fwmr")]([ExtResource("6_jijrb"), ExtResource("7_8mfbp")])
-patience = 20.0
+patience = 22.0
 metadata/_custom_type_script = "uid://bqrg6edptvypw"
