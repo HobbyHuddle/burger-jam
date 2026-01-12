@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://s68lh6lnvmvh"]
+
+[ext_resource type="Texture2D" uid="uid://bbgoof4k5uw4d" path="res://assets/ui/icons/keyboard_ctrl.png" id="1_7rcqp"]
+
+[node name="Reset" type="Button"]
+custom_minimum_size = Vector2(0, 50)
+offset_left = 15.0
+offset_top = 15.0
+offset_right = 1265.0
+offset_bottom = 65.0
+size_flags_vertical = 8
+text = "New Burger"
+icon = ExtResource("1_7rcqp")
+expand_icon = true

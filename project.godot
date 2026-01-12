@@ -17,6 +17,11 @@ run/main_scene="uid://uj6gn16xkl61"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GameMenuSettings="*res://assets/shared/game_menu_settings.gd"
+KitchenRegistry="*res://assets/shared/kitchen_registry.gd"
+
 [display]
 
 window/size/viewport_width=1280
@@ -27,3 +32,4 @@ window/stretch/mode="viewport"
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true

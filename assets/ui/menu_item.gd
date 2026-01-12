@@ -9,6 +9,7 @@ class_name MenuItem extends HBoxContainer
 
 
 func _ready():
+	menu_item_name = burger.name
 	label.text = menu_item_name
 	for item in burger.ingredients:
 		var food_icon : TextureRect = icon_2d.instantiate()

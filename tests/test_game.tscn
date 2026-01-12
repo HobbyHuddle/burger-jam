@@ -13,7 +13,7 @@
 [ext_resource type="Resource" uid="uid://d0mk40ca141jq" path="res://assets/customers/resources/ronny.tres" id="9_wa4kb"]
 [ext_resource type="Resource" uid="uid://8c1qongc5a8c" path="res://assets/customers/resources/sandra.tres" id="10_sol30"]
 [ext_resource type="Resource" uid="uid://dhull2kd83ih8" path="res://assets/customers/resources/tammy.tres" id="11_200jn"]
-[ext_resource type="PackedScene" uid="uid://dh0oyqphgxvdv" path="res://assets/ui/ingredient_button.tscn" id="11_uex5r"]
+[ext_resource type="PackedScene" uid="uid://dh0oyqphgxvdv" path="res://assets/ui/buttons/ingredient_button.tscn" id="11_uex5r"]
 [ext_resource type="Resource" uid="uid://dmpq77h8ag6gm" path="res://assets/customers/resources/jamie.tres" id="12_6rw4b"]
 [ext_resource type="Resource" uid="uid://rsketakkks7g" path="res://assets/burgers/ingredients/bottom_bun.tres" id="12_cw3ut"]
 [ext_resource type="Resource" uid="uid://b0d32pu3s1isg" path="res://assets/customers/resources/renee.tres" id="13_mkmub"]

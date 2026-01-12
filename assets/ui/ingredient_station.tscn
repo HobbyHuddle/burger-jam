@@ -1,46 +1,52 @@
-[gd_scene load_steps=28 format=3 uid="uid://cxnfdh05vi08q"]
+[gd_scene load_steps=12 format=3 uid="uid://cxnfdh05vi08q"]
 
-[ext_resource type="PackedScene" uid="uid://dh0oyqphgxvdv" path="res://assets/ui/ingredient_button.tscn" id="1_cpm8u"]
 [ext_resource type="Script" uid="uid://uj2pxs4o5lpf" path="res://assets/ui/ingredient_station.gd" id="1_oypoh"]
-[ext_resource type="Resource" uid="uid://dxpenxftk4fje" path="res://assets/burgers/ingredients/lettuce.tres" id="2_oypoh"]
-[ext_resource type="Resource" uid="uid://dewdcuyqxu1r5" path="res://assets/burgers/ingredients/tomato.tres" id="3_refoq"]
+[ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="2_mfm4m"]
 [ext_resource type="Resource" uid="uid://diavsoxvgb5ag" path="res://assets/burgers/ingredients/beef.tres" id="4_dix6o"]
-[ext_resource type="Texture2D" uid="uid://dgwf3eomnhrfk" path="res://assets/ui/icons/keyboard_1.png" id="4_yvo34"]
-[ext_resource type="Resource" uid="uid://cbdv1hvb8257q" path="res://assets/burgers/ingredients/pickle.tres" id="5_pwjf6"]
-[ext_resource type="Texture2D" uid="uid://7gmta2qdrxwp" path="res://assets/ui/icons/keyboard_2.png" id="6_b7xhc"]
 [ext_resource type="Resource" uid="uid://c78thyeacr7fl" path="res://assets/burgers/ingredients/onion.tres" id="6_kei6h"]
 [ext_resource type="Resource" uid="uid://cmxlmjd3nttuw" path="res://assets/burgers/ingredients/bun_top.tres" id="7_xayex"]
-[ext_resource type="Texture2D" uid="uid://bvyfyk7tew2pi" path="res://assets/ui/icons/keyboard_3.png" id="8_abfh2"]
 [ext_resource type="Resource" uid="uid://igld6q1pv008" path="res://assets/burgers/ingredients/cheese.tres" id="8_refoq"]
-[ext_resource type="Resource" uid="uid://d1xg7ix6nuaha" path="res://assets/burgers/ingredients/mustard.tres" id="9_dix6o"]
-[ext_resource type="Texture2D" uid="uid://ir0s4kj72y1h" path="res://assets/ui/icons/keyboard_4.png" id="10_83yvj"]
-[ext_resource type="Texture2D" uid="uid://cm6yjsjc2ewvx" path="res://assets/ui/icons/keyboard_5.png" id="12_m63lc"]
-[ext_resource type="Texture2D" uid="uid://chny1r2g2sa6w" path="res://assets/ui/icons/keyboard_6.png" id="14_hvkcu"]
-[ext_resource type="Texture2D" uid="uid://bmcgkl31gl7fp" path="res://assets/ui/icons/keyboard_7.png" id="16_mubyv"]
-[ext_resource type="Texture2D" uid="uid://bqoshwnqt2lvv" path="res://assets/ui/icons/keyboard_b.png" id="16_r47df"]
-[ext_resource type="Resource" uid="uid://crha02kxlrhi" path="res://assets/burgers/ingredients/bbq_sauce.tres" id="17_nedvl"]
-[ext_resource type="Texture2D" uid="uid://d4kjk0o0pwkg" path="res://assets/ui/icons/keyboard_8.png" id="18_mfm4m"]
-[ext_resource type="Texture2D" uid="uid://cior0h1eh6sc" path="res://assets/ui/icons/keyboard_r.png" id="18_mubyv"]
+[ext_resource type="PackedScene" uid="uid://s68lh6lnvmvh" path="res://assets/ui/buttons/reset_button.tscn" id="10_dix6o"]
 [ext_resource type="Resource" uid="uid://tq2i57onbv2p" path="res://assets/burgers/ingredients/mayo.tres" id="19_sv1h3"]
-[ext_resource type="Texture2D" uid="uid://cwvlhxnjrmya6" path="res://assets/ui/icons/keyboard_9.png" id="20_1puuy"]
-[ext_resource type="Resource" uid="uid://bqkuabpwnnw7c" path="res://assets/burgers/ingredients/ketchup.tres" id="21_wjjwv"]
-[ext_resource type="Texture2D" uid="uid://b5wngfgkmlcg7" path="res://assets/ui/icons/keyboard_e.png" id="22_nedvl"]
-[ext_resource type="Resource" uid="uid://b81xnpwoe2unh" path="res://assets/burgers/ingredients/bacon.tres" id="23_mfm4m"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vvvob"]
-bg_color = Color(0.33369365, 0.007389857, 0.14719388, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.9851472, 0.5828596, 0, 1)
-border_blend = true
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oypoh"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
 
-[node name="IngredientStation" type="MarginContainer"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_refoq"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1728327, 0.17283267, 0.17283267, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dix6o"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.56897306, 0.56897265, 0.5689727, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="IngredientStation" type="MarginContainer" node_paths=PackedStringArray("list", "reset_btn")]
+y_sort_enabled = true
 anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 280.0
@@ -51,94 +57,19 @@ theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 script = ExtResource("1_oypoh")
+ingredients = Array[ExtResource("2_mfm4m")]([ExtResource("4_dix6o"), ExtResource("19_sv1h3"), ExtResource("8_refoq"), ExtResource("6_kei6h"), ExtResource("7_xayex")])
+list = NodePath("Layout")
+reset_btn = NodePath("Reset")
 
 [node name="Layout" type="VBoxContainer" parent="."]
+y_sort_enabled = true
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Ingredient" parent="Layout" instance=ExtResource("1_cpm8u")]
+[node name="Reset" parent="." instance=ExtResource("10_dix6o")]
 layout_mode = 2
-item = ExtResource("2_oypoh")
+theme_override_styles/normal = SubResource("StyleBoxFlat_oypoh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_refoq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dix6o")
 
-[node name="Ingredient2" parent="Layout" instance=ExtResource("1_cpm8u")]
-layout_mode = 2
-text = "Tomato"
-icon = ExtResource("4_yvo34")
-item = ExtResource("3_refoq")
-
-[node name="Ingredient3" parent="Layout" instance=ExtResource("1_cpm8u")]
-layout_mode = 2
-text = "Beef Patty"
-icon = ExtResource("6_b7xhc")
-item = ExtResource("4_dix6o")
-
-[node name="Ingredient4" parent="Layout" instance=ExtResource("1_cpm8u")]
-layout_mode = 2
-text = "Pickles"
-icon = ExtResource("8_abfh2")
-item = ExtResource("5_pwjf6")
-
-[node name="Ingredient5" parent="Layout" instance=ExtResource("1_cpm8u")]
-layout_mode = 2
-text = "Onions"
-icon = ExtResource("10_83yvj")
-item = ExtResource("6_kei6h")
-
-[node name="Ingredient6" parent="Layout" instance=ExtResource("1_cpm8u")]
-layout_mode = 2
-text = "Cheese"
-icon = ExtResource("12_m63lc")
-item = ExtResource("8_refoq")
-
-[node name="Ingredient7" parent="Layout" instance=ExtResource("1_cpm8u")]
-layout_mode = 2
-text = "Mustard
-"
-icon = ExtResource("14_hvkcu")
-item = ExtResource("9_dix6o")
-
-[node name="Ingredient8" parent="Layout" instance=ExtResource("1_cpm8u")]
-layout_mode = 2
-text = "BBQ Sauce
-"
-icon = ExtResource("16_mubyv")
-item = ExtResource("17_nedvl")
-
-[node name="Ingredient9" parent="Layout" instance=ExtResource("1_cpm8u")]
-layout_mode = 2
-text = "Mayo
-"
-icon = ExtResource("18_mfm4m")
-item = ExtResource("19_sv1h3")
-
-[node name="Ingredient10" parent="Layout" instance=ExtResource("1_cpm8u")]
-layout_mode = 2
-text = "Ketchup
-"
-icon = ExtResource("20_1puuy")
-item = ExtResource("21_wjjwv")
-
-[node name="Ingredient11" parent="Layout" instance=ExtResource("1_cpm8u")]
-layout_mode = 2
-text = "Bacon
-"
-icon = ExtResource("22_nedvl")
-item = ExtResource("23_mfm4m")
-
-[node name="TopBun" parent="Layout" instance=ExtResource("1_cpm8u")]
-layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_vvvob")
-text = "Top Bun"
-icon = ExtResource("16_r47df")
-item = ExtResource("7_xayex")
-is_top_bun = true
-
-[node name="Reset" type="Button" parent="Layout"]
-layout_mode = 2
-size_flags_vertical = 8
-text = "New Burger"
-icon = ExtResource("18_mubyv")
-expand_icon = true
-
-[connection signal="burger_served" from="Layout/TopBun" to="." method="_on_top_bun_burger_served"]
-[connection signal="pressed" from="Layout/Reset" to="." method="_on_reset_pressed"]
+[connection signal="pressed" from="Reset" to="." method="_on_reset_pressed"]

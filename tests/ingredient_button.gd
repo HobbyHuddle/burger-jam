@@ -4,7 +4,6 @@ signal ingredient_selected(item : Ingredient)
 signal prep_finished
 signal burger_served
 
-
 @export var item : Ingredient
 @export var is_top_bun : bool
 

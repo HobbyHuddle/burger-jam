@@ -5,13 +5,27 @@ signal order_complete
 signal reset_burger
 
 @export var ingredients : Array[Ingredient]
+@export var list : Container
+@export var reset_btn : Button
 
 var active_ingredient : Ingredient
 
 
 func _ready():
-	for btn in find_children('*', 'IngredientButton', true):
+	for item in ingredients:
+		var btn = IngredientStation.add(item)
+		if 'top' in item.name.to_lower():
+			btn.is_top_bun = true
 		btn.ingredient_selected.connect(_on_ingredient_selected)
+		list.add_child(btn)
+	reset_btn.reparent(list)
+
+
+static func add(ingredient) -> IngredientButton:
+	var button: IngredientButton = KitchenRegistry.ingredient_btn.instantiate()
+	button.item = ingredient
+	button.icon = GameMenuSettings.get_key_icon(ingredient)
+	return button
 
 
 func _on_ingredient_selected(ingredient: Ingredient):
