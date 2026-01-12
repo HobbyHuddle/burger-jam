@@ -1,4 +1,4 @@
-class_name BurgerMenu extends VBoxContainer
+class_name BurgerMenuContainer extends VBoxContainer
 
 @export var menu_item_2d : PackedScene
 @export var inventory : Array[Burger]
@@ -7,8 +7,12 @@ class_name BurgerMenu extends VBoxContainer
 @export var menu_max : int = 6
 
 
-func _ready():
-	post()
+func _process(delta):
+	if not inventory: 
+		var game : GameSave = GameSettings.get_current_game()
+		if game:
+			inventory = game.level.menu
+			post()
 
 
 func post():

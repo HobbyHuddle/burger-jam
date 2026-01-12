@@ -1,57 +1,48 @@
-[gd_scene load_steps=51 format=3 uid="uid://bhd83bj01f4m4"]
+[gd_scene load_steps=42 format=3 uid="uid://bhd83bj01f4m4"]
 
-[ext_resource type="Script" uid="uid://4yphe58gjq4" path="res://assets/levels/level_manager.gd" id="1_o5hv6"]
-[ext_resource type="Texture2D" uid="uid://bnmv4h1fdox3" path="res://assets/levels/textures/burger_background.png" id="2_tuaqn"]
-[ext_resource type="Script" uid="uid://dvm6thlmy4p8u" path="res://assets/customers/customer_queue.gd" id="3_saok2"]
-[ext_resource type="PackedScene" uid="uid://cuhpp62xriicd" path="res://assets/customers/customer_2d.tscn" id="4_cosyv"]
-[ext_resource type="Script" uid="uid://bqrg6edptvypw" path="res://assets/customers/customer.gd" id="5_cyjli"]
-[ext_resource type="Resource" uid="uid://dhull2kd83ih8" path="res://assets/customers/resources/tammy.tres" id="7_lvfoq"]
-[ext_resource type="Resource" uid="uid://b0d32pu3s1isg" path="res://assets/customers/resources/renee.tres" id="8_mlf5d"]
-[ext_resource type="Resource" uid="uid://d0mk40ca141jq" path="res://assets/customers/resources/ronny.tres" id="9_ngsl2"]
-[ext_resource type="Resource" uid="uid://8c1qongc5a8c" path="res://assets/customers/resources/sandra.tres" id="10_wct3v"]
-[ext_resource type="Texture2D" uid="uid://d37g41q4titti" path="res://assets/levels/textures/serving_counter.png" id="14_a1p58"]
-[ext_resource type="Texture2D" uid="uid://df8jahrvrj5q0" path="res://assets/levels/textures/food_tray.png" id="15_7ledl"]
-[ext_resource type="Script" uid="uid://d3kvrw7j36nto" path="res://assets/shared/food_tray.gd" id="16_337og"]
-[ext_resource type="PackedScene" uid="uid://bp2anto7oyvs1" path="res://assets/burgers/ingredient_2d.tscn" id="17_4sxp7"]
-[ext_resource type="Script" uid="uid://b8uj0toxgnysb" path="res://assets/shared/order_manager.gd" id="18_ejthf"]
-[ext_resource type="Script" uid="uid://bngq5wst3yg4d" path="res://assets/shared/state_machine.gd" id="19_5ovjd"]
-[ext_resource type="Script" uid="uid://c7ggt4oov5lwo" path="res://assets/shared/states/queue_state.gd" id="20_cyhcv"]
-[ext_resource type="Script" uid="uid://cafn6k5wi2g1h" path="res://assets/shared/states/order_food_state.gd" id="21_8xv1v"]
-[ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="22_cfocn"]
-[ext_resource type="Resource" uid="uid://dewdcuyqxu1r5" path="res://assets/burgers/ingredients/tomato.tres" id="24_u4uf5"]
-[ext_resource type="Resource" uid="uid://diavsoxvgb5ag" path="res://assets/burgers/ingredients/beef.tres" id="25_sfsom"]
-[ext_resource type="Resource" uid="uid://cbdv1hvb8257q" path="res://assets/burgers/ingredients/pickle.tres" id="26_ac610"]
-[ext_resource type="Resource" uid="uid://c78thyeacr7fl" path="res://assets/burgers/ingredients/onion.tres" id="27_4jbvk"]
-[ext_resource type="Resource" uid="uid://igld6q1pv008" path="res://assets/burgers/ingredients/cheese.tres" id="28_dj3gv"]
-[ext_resource type="Resource" uid="uid://tq2i57onbv2p" path="res://assets/burgers/ingredients/mayo.tres" id="31_6h0on"]
-[ext_resource type="Resource" uid="uid://cmxlmjd3nttuw" path="res://assets/burgers/ingredients/bun_top.tres" id="33_bueka"]
-[ext_resource type="Script" uid="uid://bgi6l24x6tgol" path="res://assets/shared/states/served_state.gd" id="35_xhu14"]
-[ext_resource type="Script" uid="uid://bhriyo3mkvhpw" path="res://assets/shared/states/finished_state.gd" id="36_t1dih"]
-[ext_resource type="Script" uid="uid://rostu6kkkequ" path="res://assets/ui/story_board.gd" id="37_vkuut"]
-[ext_resource type="Resource" uid="uid://dx3e6wpa5qqsi" path="res://assets/shared/resources/story_welcome.tres" id="38_tknfa"]
-[ext_resource type="FontFile" uid="uid://naiyyvqn0252" path="res://assets/ui/fonts/Cute Dino.ttf" id="39_samdi"]
-[ext_resource type="Texture2D" uid="uid://dqm5ngdl6t3ed" path="res://assets/customers/woman.png" id="40_yip38"]
-[ext_resource type="Script" uid="uid://barrtig30x7gk" path="res://assets/customers/customer_2d.gd" id="41_j6fhk"]
-[ext_resource type="Script" uid="uid://d16v4tmy8v41w" path="res://assets/levels/special_event.gd" id="42_5smmi"]
-[ext_resource type="PackedScene" uid="uid://cxnfdh05vi08q" path="res://assets/ui/ingredient_station.tscn" id="43_qsh64"]
-[ext_resource type="PackedScene" uid="uid://ckcbm0nl5m2dh" path="res://assets/ui/score_box.tscn" id="44_1q6l0"]
-[ext_resource type="PackedScene" uid="uid://dbo8lhdc54egc" path="res://assets/ui/play_options.tscn" id="45_njom5"]
-[ext_resource type="StyleBox" uid="uid://hfgf3qwk8v84" path="res://assets/ui/themes/btn_yellow.tres" id="46_ndqfh"]
-[ext_resource type="Script" uid="uid://ilim8mhtcaqm" path="res://assets/levels/burger_menu.gd" id="47_cyudm"]
-[ext_resource type="PackedScene" uid="uid://b3x88g5r6vg0i" path="res://assets/ui/menu_item.tscn" id="48_gnehx"]
-[ext_resource type="Resource" uid="uid://7p8dwn5biijm" path="res://assets/burgers/menu/boring_burger.tres" id="49_odwsf"]
-[ext_resource type="Script" uid="uid://1hfxuyo1gtf6" path="res://assets/burgers/burger.gd" id="49_tuaqn"]
-[ext_resource type="Resource" uid="uid://c0yxywq0svwuw" path="res://assets/burgers/menu/cheese_burger.tres" id="50_61w7b"]
-[ext_resource type="AudioStream" uid="uid://b70u3r6m7i44m" path="res://assets/sound/Quircky Shop.ogg" id="55_liy3a"]
-[ext_resource type="Script" uid="uid://c4m0e30vteuwl" path="res://assets/shared/sfx_player.gd" id="56_t0qne"]
+[ext_resource type="Script" uid="uid://4yphe58gjq4" path="res://assets/levels/level_manager.gd" id="1_ryf5a"]
+[ext_resource type="Texture2D" uid="uid://bnmv4h1fdox3" path="res://assets/levels/textures/burger_background.png" id="2_wy4re"]
+[ext_resource type="Script" uid="uid://dvm6thlmy4p8u" path="res://assets/customers/customer_queue.gd" id="3_1ebvd"]
+[ext_resource type="PackedScene" uid="uid://cuhpp62xriicd" path="res://assets/customers/customer_2d.tscn" id="4_alkwh"]
+[ext_resource type="Script" uid="uid://bqrg6edptvypw" path="res://assets/customers/customer.gd" id="5_2upyo"]
+[ext_resource type="Resource" uid="uid://dhull2kd83ih8" path="res://assets/customers/resources/tammy.tres" id="6_v73bg"]
+[ext_resource type="Resource" uid="uid://b0d32pu3s1isg" path="res://assets/customers/resources/renee.tres" id="7_x3gs2"]
+[ext_resource type="Resource" uid="uid://d0mk40ca141jq" path="res://assets/customers/resources/ronny.tres" id="8_xm4em"]
+[ext_resource type="Texture2D" uid="uid://d37g41q4titti" path="res://assets/levels/textures/serving_counter.png" id="9_rnnqm"]
+[ext_resource type="Texture2D" uid="uid://df8jahrvrj5q0" path="res://assets/levels/textures/food_tray.png" id="10_3g77f"]
+[ext_resource type="Script" uid="uid://d3kvrw7j36nto" path="res://assets/shared/food_tray.gd" id="11_b8cem"]
+[ext_resource type="PackedScene" uid="uid://bp2anto7oyvs1" path="res://assets/burgers/ingredient_2d.tscn" id="12_sl23w"]
+[ext_resource type="Script" uid="uid://b8uj0toxgnysb" path="res://assets/shared/order_manager.gd" id="13_tia2j"]
+[ext_resource type="Script" uid="uid://bngq5wst3yg4d" path="res://assets/shared/state_machine.gd" id="14_4ua5m"]
+[ext_resource type="Script" uid="uid://c7ggt4oov5lwo" path="res://assets/shared/states/queue_state.gd" id="15_ah0no"]
+[ext_resource type="Script" uid="uid://dirjcpjrvner3" path="res://assets/shared/states/load_state.gd" id="15_v45dc"]
+[ext_resource type="Script" uid="uid://cafn6k5wi2g1h" path="res://assets/shared/states/order_food_state.gd" id="16_pp6a2"]
+[ext_resource type="Script" uid="uid://bgi6l24x6tgol" path="res://assets/shared/states/served_state.gd" id="17_tlo4p"]
+[ext_resource type="Script" uid="uid://bhriyo3mkvhpw" path="res://assets/shared/states/finished_state.gd" id="18_m2et3"]
+[ext_resource type="Script" uid="uid://rostu6kkkequ" path="res://assets/ui/story_board.gd" id="19_7feme"]
+[ext_resource type="Resource" uid="uid://dx3e6wpa5qqsi" path="res://assets/shared/resources/story_welcome.tres" id="20_dg4qr"]
+[ext_resource type="FontFile" uid="uid://naiyyvqn0252" path="res://assets/ui/fonts/Cute Dino.ttf" id="21_0btmc"]
+[ext_resource type="Texture2D" uid="uid://dqm5ngdl6t3ed" path="res://assets/customers/woman.png" id="22_u0pml"]
+[ext_resource type="Script" uid="uid://barrtig30x7gk" path="res://assets/customers/customer_2d.gd" id="23_g8wvo"]
+[ext_resource type="Resource" uid="uid://8c1qongc5a8c" path="res://assets/customers/resources/sandra.tres" id="24_api1s"]
+[ext_resource type="Script" uid="uid://d16v4tmy8v41w" path="res://assets/shared/special_event.gd" id="25_mby44"]
+[ext_resource type="PackedScene" uid="uid://cxnfdh05vi08q" path="res://assets/ui/ingredient_station.tscn" id="26_44ssq"]
+[ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="27_sc5e4"]
+[ext_resource type="PackedScene" uid="uid://ckcbm0nl5m2dh" path="res://assets/ui/score_box.tscn" id="35_587py"]
+[ext_resource type="PackedScene" uid="uid://dbo8lhdc54egc" path="res://assets/ui/play_options.tscn" id="36_vt5eo"]
+[ext_resource type="StyleBox" uid="uid://hfgf3qwk8v84" path="res://assets/ui/themes/btn_yellow.tres" id="37_dxkov"]
+[ext_resource type="Script" uid="uid://ilim8mhtcaqm" path="res://assets/ui/burger_menu_container.gd" id="38_cd5g5"]
+[ext_resource type="PackedScene" uid="uid://b3x88g5r6vg0i" path="res://assets/ui/menu_item.tscn" id="39_nl8o8"]
+[ext_resource type="AudioStream" uid="uid://b70u3r6m7i44m" path="res://assets/sound/Quircky Shop.ogg" id="43_yngvp"]
+[ext_resource type="Script" uid="uid://c4m0e30vteuwl" path="res://assets/shared/sfx_player.gd" id="44_lkr5q"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_011wy"]
-font = ExtResource("39_samdi")
+font = ExtResource("21_0btmc")
 font_size = 20
 font_color = Color(0, 0.14483657, 0.3400764, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_5ffpv"]
-font = ExtResource("39_samdi")
+font = ExtResource("21_0btmc")
 font_size = 32
 font_color = Color(0.7058824, 0, 0, 1)
 
@@ -86,13 +77,13 @@ outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_rn4as"]
-font = ExtResource("39_samdi")
+font = ExtResource("21_0btmc")
 font_size = 54
 outline_size = 10
 outline_color = Color(0.029506557, 0.029506557, 0.029506557, 1)
 
 [node name="GameLevel" type="Node2D" node_paths=PackedStringArray("storyboard", "scoreboard", "state_machine", "ui", "spawn_point", "entry_point", "exit_point", "animator")]
-script = ExtResource("1_o5hv6")
+script = ExtResource("1_ryf5a")
 storyboard = NodePath("UIOverlay/StoryBoard")
 scoreboard = NodePath("UIOverlay/Score/ScoreBox")
 state_machine = NodePath("GameState")
@@ -104,13 +95,13 @@ animator = NodePath("AnimationPlayer")
 
 [node name="BurgerBackground" type="Sprite2D" parent="."]
 position = Vector2(640, 360)
-texture = ExtResource("2_tuaqn")
+texture = ExtResource("2_wy4re")
 
 [node name="CustomerQueue" type="Node2D" parent="."]
 position = Vector2(-325, 338)
-script = ExtResource("3_saok2")
-customer_2d = ExtResource("4_cosyv")
-customers = Array[ExtResource("5_cyjli")]([ExtResource("7_lvfoq"), ExtResource("8_mlf5d"), ExtResource("9_ngsl2")])
+script = ExtResource("3_1ebvd")
+customer_2d = ExtResource("4_alkwh")
+customers = Array[ExtResource("5_2upyo")]([ExtResource("6_v73bg"), ExtResource("7_x3gs2"), ExtResource("8_xm4em")])
 
 [node name="Spawn" type="Marker2D" parent="CustomerQueue"]
 
@@ -124,38 +115,42 @@ position = Vector2(1932, 0)
 
 [node name="ServingCounter" type="Sprite2D" parent="."]
 position = Vector2(641, 597)
-texture = ExtResource("14_a1p58")
+texture = ExtResource("9_rnnqm")
 
 [node name="FoodTray" type="Sprite2D" parent="ServingCounter"]
 position = Vector2(-25, -1.0000001)
 scale = Vector2(1.304, 1.2666667)
-texture = ExtResource("15_7ledl")
-script = ExtResource("16_337og")
-ingredient_2d = ExtResource("17_4sxp7")
+texture = ExtResource("10_3g77f")
+script = ExtResource("11_b8cem")
+ingredient_2d = ExtResource("12_sl23w")
 stack_height = 10
 
 [node name="OrderManager" type="Node2D" parent="." node_paths=PackedStringArray("food_tray", "feedback")]
-script = ExtResource("18_ejthf")
+script = ExtResource("13_tia2j")
 food_tray = NodePath("../ServingCounter/FoodTray")
 feedback = NodePath("../UIOverlay/StoryBoard/Text")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 
 [node name="GameState" type="Node" parent="." node_paths=PackedStringArray("initial_state", "served_state", "queue")]
-script = ExtResource("19_5ovjd")
-initial_state = NodePath("Dequeue")
+script = ExtResource("14_4ua5m")
+initial_state = NodePath("LoadState")
 served_state = NodePath("ServedState")
 queue = NodePath("../CustomerQueue")
 is_active = false
 
+[node name="LoadState" type="Node" parent="GameState" node_paths=PackedStringArray("next_state")]
+script = ExtResource("15_v45dc")
+next_state = NodePath("../Dequeue")
+
 [node name="Dequeue" type="Node" parent="GameState" node_paths=PackedStringArray("order_state", "finished_state", "destination")]
-script = ExtResource("20_cyhcv")
+script = ExtResource("15_ah0no")
 order_state = NodePath("../OrderFood")
 finished_state = NodePath("../Finished")
 destination = NodePath("../../CustomerQueue/Entry")
 
 [node name="OrderFood" type="Node" parent="GameState" node_paths=PackedStringArray("served_state", "timer", "timer_label", "story", "food_shield", "station")]
-script = ExtResource("21_8xv1v")
+script = ExtResource("16_pp6a2")
 served_state = NodePath("../ServedState")
 timer = NodePath("OrderTimer")
 timer_label = NodePath("../../UIOverlay/Control/TimerLabel")
@@ -166,14 +161,14 @@ station = NodePath("../../UIOverlay/CookingStation/IngredientStation")
 [node name="OrderTimer" type="Timer" parent="GameState/OrderFood"]
 
 [node name="ServedState" type="Node" parent="GameState" node_paths=PackedStringArray("queue_state", "finished_state", "destination", "order_mgr")]
-script = ExtResource("35_xhu14")
+script = ExtResource("17_tlo4p")
 queue_state = NodePath("../Dequeue")
 finished_state = NodePath("../Finished")
 destination = NodePath("../../CustomerQueue/Exit")
 order_mgr = NodePath("../../OrderManager")
 
 [node name="Finished" type="Node" parent="GameState"]
-script = ExtResource("36_t1dih")
+script = ExtResource("18_m2et3")
 
 [node name="UIOverlay" type="CanvasLayer" parent="."]
 
@@ -185,10 +180,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
-script = ExtResource("37_vkuut")
+script = ExtResource("19_7feme")
 narrator = NodePath("Narrator")
 label = NodePath("Text")
-story = ExtResource("38_tknfa")
+story = ExtResource("20_dg4qr")
 
 [node name="Text" type="Label" parent="UIOverlay/StoryBoard"]
 layout_mode = 1
@@ -209,9 +204,9 @@ metadata/_edit_use_anchors_ = true
 [node name="Narrator" type="Sprite2D" parent="UIOverlay/StoryBoard"]
 visible = false
 position = Vector2(618, 273)
-texture = ExtResource("40_yip38")
-script = ExtResource("41_j6fhk")
-customer = ExtResource("10_wct3v")
+texture = ExtResource("22_u0pml")
+script = ExtResource("23_g8wvo")
+customer = ExtResource("24_api1s")
 metadata/_custom_type_script = "uid://barrtig30x7gk"
 
 [node name="SpecialEvent" type="Control" parent="UIOverlay/StoryBoard" node_paths=PackedStringArray("label", "image", "locations", "timer")]
@@ -219,7 +214,7 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 mouse_filter = 2
-script = ExtResource("42_5smmi")
+script = ExtResource("25_mby44")
 label = NodePath("Label")
 image = NodePath("TextureRect")
 locations = [NodePath("Location1"), NodePath("Location2")]
@@ -267,9 +262,9 @@ size_flags_vertical = 3
 mouse_filter = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="IngredientStation" parent="UIOverlay/CookingStation" instance=ExtResource("43_qsh64")]
+[node name="IngredientStation" parent="UIOverlay/CookingStation" instance=ExtResource("26_44ssq")]
 layout_mode = 1
-ingredients = Array[ExtResource("22_cfocn")]([ExtResource("25_sfsom"), ExtResource("31_6h0on"), ExtResource("28_dj3gv"), ExtResource("27_4jbvk"), ExtResource("24_u4uf5"), ExtResource("26_ac610"), ExtResource("33_bueka")])
+ingredients = Array[ExtResource("27_sc5e4")]([])
 
 [node name="FoodShield" type="Control" parent="UIOverlay/CookingStation"]
 anchors_preset = 0
@@ -300,7 +295,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bxmhs")
 
-[node name="ScoreBox" parent="UIOverlay/Score" node_paths=PackedStringArray("container") instance=ExtResource("44_1q6l0")]
+[node name="ScoreBox" parent="UIOverlay/Score" node_paths=PackedStringArray("container") instance=ExtResource("35_587py")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -310,20 +305,20 @@ grow_vertical = 2
 mouse_filter = 0
 container = NodePath("..")
 
-[node name="MarginContainer" parent="UIOverlay/Score/ScoreBox" instance=ExtResource("45_njom5")]
+[node name="MarginContainer" parent="UIOverlay/Score/ScoreBox" instance=ExtResource("36_vt5eo")]
 layout_mode = 2
 size_flags_vertical = 8
 
 [node name="QuitButton" parent="UIOverlay/Score/ScoreBox/MarginContainer/HBoxContainer" index="0"]
 custom_minimum_size = Vector2(0, 50)
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("39_samdi")
-theme_override_styles/normal = ExtResource("46_ndqfh")
+theme_override_fonts/font = ExtResource("21_0btmc")
+theme_override_styles/normal = ExtResource("37_dxkov")
 expand_icon = true
 
 [node name="NextButton" parent="UIOverlay/Score/ScoreBox/MarginContainer/HBoxContainer" index="1"]
 custom_minimum_size = Vector2(0, 50)
-theme_override_fonts/font = ExtResource("39_samdi")
+theme_override_fonts/font = ExtResource("21_0btmc")
 
 [node name="MenuContainer" type="PanelContainer" parent="UIOverlay"]
 anchors_preset = -1
@@ -340,9 +335,8 @@ metadata/_edit_use_anchors_ = true
 [node name="BurgerMenu" type="VBoxContainer" parent="UIOverlay/MenuContainer"]
 layout_mode = 2
 size_flags_vertical = 0
-script = ExtResource("47_cyudm")
-menu_item_2d = ExtResource("48_gnehx")
-inventory = Array[ExtResource("49_tuaqn")]([ExtResource("49_odwsf"), ExtResource("50_61w7b")])
+script = ExtResource("38_cd5g5")
+menu_item_2d = ExtResource("39_nl8o8")
 menu_max = 3
 
 [node name="Title" type="Label" parent="UIOverlay/MenuContainer/BurgerMenu"]
@@ -370,12 +364,12 @@ horizontal_alignment = 1
 
 [node name="MusicPlayer" type="AudioStreamPlayer2D" parent="."]
 unique_name_in_owner = true
-stream = ExtResource("55_liy3a")
+stream = ExtResource("43_yngvp")
 autoplay = true
 
 [node name="SoundPlayer" type="AudioStreamPlayer2D" parent="."]
 unique_name_in_owner = true
-script = ExtResource("56_t0qne")
+script = ExtResource("44_lkr5q")
 
 [connection signal="level_reset" from="." to="CustomerQueue" method="_on_game_level_reset"]
 [connection signal="level_reset" from="." to="UIOverlay/Score/ScoreBox" method="_on_game_level_level_reset"]

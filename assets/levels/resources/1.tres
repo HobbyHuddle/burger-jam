@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Level" load_steps=13 format=3 uid="uid://csywoqlss7kb1"]
+
+[ext_resource type="Script" uid="uid://bqrg6edptvypw" path="res://assets/customers/customer.gd" id="1_mrwk7"]
+[ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="2_f7vgd"]
+[ext_resource type="Resource" uid="uid://diavsoxvgb5ag" path="res://assets/burgers/ingredients/beef.tres" id="3_784un"]
+[ext_resource type="Script" uid="uid://1hfxuyo1gtf6" path="res://assets/burgers/burger.gd" id="3_nboyt"]
+[ext_resource type="Script" uid="uid://dcplriiu2tn36" path="res://assets/levels/level.gd" id="4_7lxb4"]
+[ext_resource type="Resource" uid="uid://igld6q1pv008" path="res://assets/burgers/ingredients/cheese.tres" id="4_672m5"]
+[ext_resource type="Resource" uid="uid://7p8dwn5biijm" path="res://assets/burgers/menu/boring_burger.tres" id="4_arv8n"]
+[ext_resource type="Resource" uid="uid://tq2i57onbv2p" path="res://assets/burgers/ingredients/mayo.tres" id="5_cce5g"]
+[ext_resource type="Resource" uid="uid://c0yxywq0svwuw" path="res://assets/burgers/menu/cheese_burger.tres" id="5_dn7kw"]
+[ext_resource type="Resource" uid="uid://c78thyeacr7fl" path="res://assets/burgers/ingredients/onion.tres" id="6_87xnm"]
+[ext_resource type="Resource" uid="uid://dx3e6wpa5qqsi" path="res://assets/shared/resources/story_welcome.tres" id="7_5ek2b"]
+[ext_resource type="Resource" uid="uid://cmxlmjd3nttuw" path="res://assets/burgers/ingredients/bun_top.tres" id="7_uaicb"]
+
+[resource]
+script = ExtResource("4_7lxb4")
+name = "1"
+story = ExtResource("7_5ek2b")
+menu = Array[ExtResource("3_nboyt")]([ExtResource("4_arv8n"), ExtResource("5_dn7kw")])
+ingredients = Array[ExtResource("2_f7vgd")]([ExtResource("3_784un"), ExtResource("4_672m5"), ExtResource("5_cce5g"), ExtResource("6_87xnm"), ExtResource("7_uaicb")])
+metadata/_custom_type_script = "uid://dcplriiu2tn36"

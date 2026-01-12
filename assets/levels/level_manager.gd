@@ -2,6 +2,7 @@ class_name LevelManager extends Node2D
 
 signal level_reset
 
+@export var level : Level
 @export var storyboard : StoryBoard
 @export var scoreboard : Control
 @export var state_machine : StateMachine
@@ -13,6 +14,8 @@ signal level_reset
 @export var exit_point : Marker2D
 @export var animator : AnimationPlayer
 @export var story_active : bool = true
+
+var game_data : GameSave
 
 
 func _ready():

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Story" load_steps=2 format=3 uid="uid://cd1rfp78vbeh8"]
+
+[ext_resource type="Script" uid="uid://c8uind4fnpw8s" path="res://assets/shared/story.gd" id="1_cya8t"]
+
+[resource]
+script = ExtResource("1_cya8t")
+text = Array[String](["Looks like you're settling in!", "Getting to know everyone?", "Well, you already know my favorite burger so keep it up!"])
+metadata/_custom_type_script = "uid://c8uind4fnpw8s"

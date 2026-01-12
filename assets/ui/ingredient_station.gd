@@ -11,7 +11,25 @@ signal reset_burger
 var active_ingredient : Ingredient
 
 
-func _ready():
+#func _ready():
+	#for item in ingredients:
+		#var btn = IngredientStation.add(item)
+		#if 'top' in item.name.to_lower():
+			#btn.is_top_bun = true
+		#btn.ingredient_selected.connect(_on_ingredient_selected)
+		#list.add_child(btn)
+	#reset_btn.reparent(list)
+
+
+func _process(_delta):
+	if not ingredients:
+		var game : GameSave = GameSettings.get_current_game()
+		if game:
+			ingredients = game.level.ingredients
+			set_ingredients()
+
+
+func set_ingredients():
 	for item in ingredients:
 		var btn = IngredientStation.add(item)
 		if 'top' in item.name.to_lower():

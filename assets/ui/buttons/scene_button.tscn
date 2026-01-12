@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3 uid="uid://8l77ngqvc0q6"]
+
+[ext_resource type="StyleBox" uid="uid://d24qdp3yiwxq5" path="res://assets/ui/themes/btn_white.tres" id="1_5bfo8"]
+[ext_resource type="Texture2D" uid="uid://bbakyjt0580j0" path="res://assets/ui/icons/emotes/no_panel/emote_circle.png" id="2_dnr1p"]
+[ext_resource type="Script" uid="uid://bt4vfv45xm0he" path="res://assets/ui/buttons/scene_button.gd" id="3_dnr1p"]
+
+[node name="QuitButton" type="Button"]
+custom_minimum_size = Vector2(150, 50)
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0, 0.10400642, 0.1298936, 1)
+theme_override_styles/normal = ExtResource("1_5bfo8")
+text = "Back to Start"
+icon = ExtResource("2_dnr1p")
+script = ExtResource("3_dnr1p")

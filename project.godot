@@ -21,6 +21,7 @@ config/icon="res://icon.svg"
 
 GameMenuSettings="*res://assets/shared/game_menu_settings.gd"
 KitchenRegistry="*res://assets/shared/kitchen_registry.gd"
+GameSettings="*res://assets/shared/game_settings.gd"
 
 [display]
 
