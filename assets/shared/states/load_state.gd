@@ -34,6 +34,7 @@ func new_game():
 
 
 func load_game(path: String = GameSettings.game_save_path):
-	if ResourceLoader.exists(path):
-		current_game = load(path)
-		GameSettings.current_game = current_game
+	current_game = GameLoader.current_game
+	#if ResourceLoader.exists(path):
+		#current_game = load(path)
+		#GameSettings.current_game = current_game

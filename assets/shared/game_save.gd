@@ -8,7 +8,8 @@ class_name GameSave extends Resource
 
 
 func save():
-	var path = 'user://save_%s.tres' % level.name
+	#var path = 'user://save_%s.tres' % date
+	var path = 'user://saved_game.tres'
 	var success = ResourceSaver.save(self, path)
 	if success:
 		print_debug('Saved game to: ', path)
@@ -18,3 +19,12 @@ func save():
 
 func is_loaded():
 	return name and date and level
+
+
+static func new_game() -> GameSave:
+	var game = GameSave.new()
+	game.name = 'Welcome'
+	game.stage = 1
+	game.date = Time.get_date_string_from_system()
+	game.save()
+	return game
