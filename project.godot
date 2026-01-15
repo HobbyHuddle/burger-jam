@@ -21,14 +21,13 @@ config/icon="res://icon.svg"
 
 GameMenuSettings="*res://assets/shared/game_menu_settings.gd"
 KitchenRegistry="*res://assets/shared/kitchen_registry.gd"
-GameSettings="*res://assets/shared/game_settings.gd"
 GameLoader="*res://assets/shared/game_loader.gd"
 
 [display]
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
-window/stretch/mode="viewport"
+window/stretch/mode="canvas_items"
 
 [rendering]
 

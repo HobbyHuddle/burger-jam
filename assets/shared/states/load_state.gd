@@ -30,11 +30,8 @@ func new_game():
 	current_game.date = Time.get_date_string_from_system()
 	current_game.name = 'Welcome'
 	current_game.save()
-	GameSettings.current_game = current_game
+	GameLoader.current_game = current_game
 
 
-func load_game(path: String = GameSettings.game_save_path):
+func load_game(path: String = GameLoader.default_save):
 	current_game = GameLoader.current_game
-	#if ResourceLoader.exists(path):
-		#current_game = load(path)
-		#GameSettings.current_game = current_game

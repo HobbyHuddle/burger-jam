@@ -1,4 +1,4 @@
-[gd_scene load_steps=42 format=3 uid="uid://bhd83bj01f4m4"]
+[gd_scene load_steps=43 format=3 uid="uid://bhd83bj01f4m4"]
 
 [ext_resource type="Script" uid="uid://4yphe58gjq4" path="res://assets/levels/level_manager.gd" id="1_ryf5a"]
 [ext_resource type="Texture2D" uid="uid://bnmv4h1fdox3" path="res://assets/levels/textures/burger_background.png" id="2_wy4re"]
@@ -27,8 +27,10 @@
 [ext_resource type="Resource" uid="uid://8c1qongc5a8c" path="res://assets/customers/resources/sandra.tres" id="24_api1s"]
 [ext_resource type="Script" uid="uid://d16v4tmy8v41w" path="res://assets/shared/special_event.gd" id="25_mby44"]
 [ext_resource type="PackedScene" uid="uid://cxnfdh05vi08q" path="res://assets/ui/ingredient_station.tscn" id="26_44ssq"]
+[ext_resource type="Script" uid="uid://q1l2xoot0hqr" path="res://assets/customers/customer_sfx.gd" id="26_hr1p3"]
 [ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="27_sc5e4"]
 [ext_resource type="PackedScene" uid="uid://ckcbm0nl5m2dh" path="res://assets/ui/score_box.tscn" id="35_587py"]
+[ext_resource type="LabelSettings" uid="uid://djdft0xshdhjw" path="res://assets/shared/resources/label_timer.tres" id="35_s42aw"]
 [ext_resource type="PackedScene" uid="uid://dbo8lhdc54egc" path="res://assets/ui/play_options.tscn" id="36_vt5eo"]
 [ext_resource type="StyleBox" uid="uid://hfgf3qwk8v84" path="res://assets/ui/themes/btn_yellow.tres" id="37_dxkov"]
 [ext_resource type="Script" uid="uid://ilim8mhtcaqm" path="res://assets/ui/burger_menu_container.gd" id="38_cd5g5"]
@@ -75,12 +77,6 @@ font_size = 24
 font_color = Color(1, 0.92156863, 0, 1)
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_rn4as"]
-font = ExtResource("21_0btmc")
-font_size = 54
-outline_size = 10
-outline_color = Color(0.029506557, 0.029506557, 0.029506557, 1)
 
 [node name="GameLevel" type="Node2D" node_paths=PackedStringArray("storyboard", "scoreboard", "state_machine", "ui", "spawn_point", "entry_point", "exit_point", "animator")]
 script = ExtResource("1_ryf5a")
@@ -209,6 +205,10 @@ texture = ExtResource("22_u0pml")
 script = ExtResource("23_g8wvo")
 customer = ExtResource("24_api1s")
 metadata/_custom_type_script = "uid://barrtig30x7gk"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="UIOverlay/StoryBoard/Narrator"]
+unique_name_in_owner = true
+script = ExtResource("26_hr1p3")
 
 [node name="SpecialEvent" type="Control" parent="UIOverlay/StoryBoard" node_paths=PackedStringArray("label", "image", "locations", "timer")]
 anchors_preset = 0
@@ -360,7 +360,7 @@ grow_vertical = 0
 [node name="TimerLabel" type="Label" parent="UIOverlay/Control"]
 layout_mode = 2
 text = ":30"
-label_settings = SubResource("LabelSettings_rn4as")
+label_settings = ExtResource("35_s42aw")
 horizontal_alignment = 1
 
 [node name="MusicPlayer" type="AudioStreamPlayer2D" parent="."]

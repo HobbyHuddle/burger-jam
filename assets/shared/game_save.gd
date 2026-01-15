@@ -8,7 +8,6 @@ class_name GameSave extends Resource
 
 
 func save():
-	#var path = 'user://save_%s.tres' % date
 	var path = 'user://saved_game.tres'
 	var success = ResourceSaver.save(self, path)
 	if success:

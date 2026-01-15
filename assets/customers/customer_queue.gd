@@ -1,4 +1,4 @@
-class_name CustomerQueue extends Node2D
+class_name CustomerQueue extends Queue
 
 signal customer_waiting(current_customer: Customer2D)
 

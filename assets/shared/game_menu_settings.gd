@@ -2,8 +2,8 @@ extends Node
 
 
 const IngredientsKeys : Dictionary[String, Ingredient] = {
-	'm': preload('res://assets/burgers/ingredients/beef.tres'),
 	'space': preload('res://assets/burgers/ingredients/bun_top.tres'),
+	'm': preload('res://assets/burgers/ingredients/beef.tres'),
 	'c': preload('res://assets/burgers/ingredients/cheese.tres'),
 	'n': preload('res://assets/burgers/ingredients/onion.tres'),
 	'p': preload('res://assets/burgers/ingredients/pickle.tres'),

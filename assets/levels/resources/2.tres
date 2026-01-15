@@ -23,6 +23,7 @@
 [resource]
 script = ExtResource("4_apkw6")
 name = "2"
+summary = "3 burger menu."
 story = ExtResource("14_ga5en")
 menu = Array[ExtResource("3_jeohq")]([ExtResource("10_i10da"), ExtResource("11_nxvu1"), ExtResource("12_wkd6y")])
 ingredients = Array[ExtResource("2_haqr5")]([ExtResource("3_kaxmn"), ExtResource("4_dnopm"), ExtResource("5_qjkwq"), ExtResource("6_0etr6"), ExtResource("7_6by0m"), ExtResource("8_1kpmg")])

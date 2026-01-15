@@ -1,0 +1,9 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://djdft0xshdhjw"]
+
+[ext_resource type="FontFile" uid="uid://naiyyvqn0252" path="res://assets/ui/fonts/Cute Dino.ttf" id="1_knr6y"]
+
+[resource]
+font = ExtResource("1_knr6y")
+font_size = 54
+outline_size = 10
+outline_color = Color(0.029506557, 0.029506557, 0.029506557, 1)

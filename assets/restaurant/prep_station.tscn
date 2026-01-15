@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://dlext63wi51t"]
+
+[ext_resource type="Script" uid="uid://covfegp0pesdo" path="res://assets/restaurant/prep_station.gd" id="1_gkdvi"]
+[ext_resource type="PackedScene" uid="uid://du56di3hrtog6" path="res://assets/ui/icon_key_button.tscn" id="2_2ua5m"]
+
+[node name="PrepStation" type="Control" node_paths=PackedStringArray("ingredients_grid")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gkdvi")
+ingredients_grid = NodePath("IngredientGrid")
+button = ExtResource("2_2ua5m")
+
+[node name="IngredientGrid" type="GridContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 3
+metadata/_edit_use_anchors_ = true

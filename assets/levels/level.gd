@@ -1,6 +1,7 @@
 class_name Level extends Resource
 
 @export var name : String
+@export_multiline var summary : String
 @export var story : Story
 @export var menu : Array[Burger]
 @export var ingredients : Array[Ingredient]

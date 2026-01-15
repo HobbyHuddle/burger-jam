@@ -1,0 +1,97 @@
+[gd_scene load_steps=9 format=3 uid="uid://du56di3hrtog6"]
+
+[ext_resource type="Texture2D" uid="uid://djyquql2ihvh3" path="res://assets/items/food_icons/IconCheeseCut.png" id="1_5nhea"]
+[ext_resource type="Script" uid="uid://b6gmw13mqp1jw" path="res://assets/restaurant/icon_key_button.gd" id="2_th3ic"]
+[ext_resource type="Texture2D" uid="uid://ces774jwbx0tu" path="res://assets/restaurant/textures/food_bin.png" id="3_xq532"]
+[ext_resource type="Texture2D" uid="uid://b5fys65dpliyu" path="res://assets/ui/icons/keyboard_c.png" id="4_o1mqn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8168x"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0.41568628)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5nhea"]
+bg_color = Color(0.6, 0.6, 0.6, 0.57254905)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n1024"]
+texture = ExtResource("3_xq532")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qwgra"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 5
+
+[node name="IconButton" type="Button" node_paths=PackedStringArray("key")]
+y_sort_enabled = true
+custom_minimum_size = Vector2(100, 100)
+theme_override_styles/normal = SubResource("StyleBoxFlat_8168x")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5nhea")
+icon = ExtResource("1_5nhea")
+vertical_icon_alignment = 0
+expand_icon = true
+script = ExtResource("2_th3ic")
+key = NodePath("KeyPad/TextureRect")
+
+[node name="Panel" type="Panel" parent="."]
+z_index = -1
+y_sort_enabled = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_n1024")
+
+[node name="KeyPad" type="Control" parent="."]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -50.0
+offset_top = -50.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Panel" type="Panel" parent="KeyPad"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qwgra")
+
+[node name="TextureRect" type="TextureRect" parent="KeyPad"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -37.5
+offset_top = -50.0
+offset_right = 37.5
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("4_o1mqn")
+expand_mode = 2
+stretch_mode = 5

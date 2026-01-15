@@ -4,6 +4,7 @@ signal story_finished
 
 @export var narrator : Sprite2D
 @export var label : Label
+@export var chat : TextureRect
 @export var story : Story
 @export var is_active : bool = true
 
@@ -15,11 +16,13 @@ func _ready():
 	queue = story.text
 	current = queue.pop_front()
 	label.text = current
+	chat.text = current
 	narrator.show()
 
 
 func _process(_delta):
 	label.text = current
+	chat.text = current
 
 
 func _unhandled_input(event):

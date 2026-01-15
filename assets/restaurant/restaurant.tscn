@@ -1,0 +1,316 @@
+[gd_scene load_steps=53 format=4 uid="uid://beu1jtodajawt"]
+
+[ext_resource type="Texture2D" uid="uid://bnmv4h1fdox3" path="res://assets/levels/textures/burger_background.png" id="1_piu5s"]
+[ext_resource type="Script" uid="uid://bgai4khehumqa" path="res://assets/restaurant/restaurant.gd" id="1_rnbsd"]
+[ext_resource type="Script" uid="uid://cixe8kbrroger" path="res://assets/restaurant/state/intro_state.gd" id="2_7e1pj"]
+[ext_resource type="Texture2D" uid="uid://c33ux556nuh1l" path="res://assets/restaurant/textures/Background2.png" id="2_7p6os"]
+[ext_resource type="Script" uid="uid://bp7edms076n20" path="res://assets/restaurant/state/restaurant_machine.gd" id="2_r8f6d"]
+[ext_resource type="Texture2D" uid="uid://dmhreowb0evtx" path="res://assets/restaurant/textures/Table00.png" id="3_5a50h"]
+[ext_resource type="Texture2D" uid="uid://pxhkgwvebmut" path="res://assets/restaurant/textures/color_background_11.png" id="3_7p6os"]
+[ext_resource type="Script" uid="uid://bq061r46tt366" path="res://assets/restaurant/state/queuing_state.gd" id="3_wpn4s"]
+[ext_resource type="Texture2D" uid="uid://b50ibv5moj52c" path="res://assets/restaurant/textures/color_background_16.png" id="4_6g2xa"]
+[ext_resource type="Texture2D" uid="uid://wpcqbf1gdwa2" path="res://assets/restaurant/textures/Background00Table.png" id="4_qeh4b"]
+[ext_resource type="Script" uid="uid://d6sdoqjnac5y" path="res://assets/restaurant/state/ordering_state.gd" id="4_wpn4s"]
+[ext_resource type="Texture2D" uid="uid://ccxktxtm3mfpd" path="res://assets/restaurant/textures/Menu.png" id="5_6g2xa"]
+[ext_resource type="Script" uid="uid://dpdq74m11gujp" path="res://assets/restaurant/state/serving_state.gd" id="5_30iss"]
+[ext_resource type="Texture2D" uid="uid://bnw5jwjus2mvc" path="res://assets/restaurant/textures/color_background_54.png" id="5_rnbsd"]
+[ext_resource type="Script" uid="uid://cjd7phjjarmv8" path="res://assets/restaurant/state/clean_up_state.gd" id="6_1ybsp"]
+[ext_resource type="Texture2D" uid="uid://bmvn6qtg04ne1" path="res://assets/restaurant/textures/color_background_53.png" id="6_n1ioo"]
+[ext_resource type="PackedScene" uid="uid://c3w6ywkrnhiup" path="res://assets/shared/game_timer.tscn" id="8_kbbgu"]
+[ext_resource type="Script" uid="uid://d0wn5gagpaklq" path="res://assets/restaurant/state/finishing_state.gd" id="9_yl1wb"]
+[ext_resource type="Texture2D" uid="uid://df8jahrvrj5q0" path="res://assets/levels/textures/food_tray.png" id="11_n1ioo"]
+[ext_resource type="Script" uid="uid://chussob70a8nk" path="res://assets/restaurant/state/closed_state.gd" id="11_okun8"]
+[ext_resource type="PackedScene" uid="uid://by7vqth1xhcir" path="res://assets/restaurant/ticket.tscn" id="12_38x7l"]
+[ext_resource type="Resource" uid="uid://7p8dwn5biijm" path="res://assets/burgers/menu/boring_burger.tres" id="13_qj2y0"]
+[ext_resource type="PackedScene" uid="uid://dlext63wi51t" path="res://assets/restaurant/prep_station.tscn" id="13_xuh1l"]
+[ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="14_syor5"]
+[ext_resource type="Resource" uid="uid://diavsoxvgb5ag" path="res://assets/burgers/ingredients/beef.tres" id="15_6exuh"]
+[ext_resource type="Script" uid="uid://bg47v274nronl" path="res://assets/restaurant/service_queue.gd" id="16_o5pg4"]
+[ext_resource type="Resource" uid="uid://c78thyeacr7fl" path="res://assets/burgers/ingredients/onion.tres" id="16_qj2y0"]
+[ext_resource type="PackedScene" uid="uid://bwkc2d6a3qbfu" path="res://assets/customers/patron_2d.tscn" id="17_88eu3"]
+[ext_resource type="Script" uid="uid://db0wrqxbflfal" path="res://assets/restaurant/order.gd" id="17_t5bre"]
+[ext_resource type="Script" uid="uid://bqrg6edptvypw" path="res://assets/customers/customer.gd" id="18_88eu3"]
+[ext_resource type="Resource" uid="uid://dn7vv6qgx1x6" path="res://assets/customers/resources/anna.tres" id="19_0osx5"]
+[ext_resource type="Resource" uid="uid://dmpq77h8ag6gm" path="res://assets/customers/resources/jamie.tres" id="20_kbbgu"]
+[ext_resource type="Resource" uid="uid://b0d32pu3s1isg" path="res://assets/customers/resources/renee.tres" id="21_m0xp4"]
+[ext_resource type="Script" uid="uid://bv2n30p1iqlj5" path="res://assets/restaurant/service_counter.gd" id="25_hkh2e"]
+[ext_resource type="Resource" uid="uid://dhull2kd83ih8" path="res://assets/customers/resources/tammy.tres" id="26_fdtk7"]
+[ext_resource type="Script" uid="uid://ilim8mhtcaqm" path="res://assets/ui/burger_menu_container.gd" id="26_vlspo"]
+[ext_resource type="PackedScene" uid="uid://b3x88g5r6vg0i" path="res://assets/ui/menu_item.tscn" id="27_7g536"]
+[ext_resource type="Script" uid="uid://df8edtyagn5ka" path="res://assets/ui/chat_board.gd" id="27_o5pg4"]
+[ext_resource type="Script" uid="uid://d3kvrw7j36nto" path="res://assets/shared/food_tray.gd" id="27_p0ct7"]
+[ext_resource type="Resource" uid="uid://dx3e6wpa5qqsi" path="res://assets/shared/resources/story_welcome.tres" id="28_o5pg4"]
+[ext_resource type="PackedScene" uid="uid://bp2anto7oyvs1" path="res://assets/burgers/ingredient_2d.tscn" id="28_p0ct7"]
+[ext_resource type="PackedScene" uid="uid://bien4j24jvend" path="res://assets/ui/chat_bubble.tscn" id="29_8hgqt"]
+[ext_resource type="Script" uid="uid://c4m0e30vteuwl" path="res://assets/shared/sfx_player.gd" id="31_rhjeq"]
+[ext_resource type="Texture2D" uid="uid://cuyrls4v3mlfd" path="res://assets/restaurant/textures/IconTime_3.png" id="36_0osx5"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_r8f6d"]
+font_size = 32
+font_color = Color(0.7882353, 0, 0.30980393, 1)
+outline_size = 12
+outline_color = Color(0.50901127, 0, 0.18057391, 1)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5a50h"]
+resource_name = "zigzag"
+texture = ExtResource("3_7p6os")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_38x7l"]
+texture = ExtResource("4_6g2xa")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xuh1l"]
+texture = ExtResource("5_rnbsd")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_owsda"]
+texture = ExtResource("6_n1ioo")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_qeh4b"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_5a50h")
+sources/1 = SubResource("TileSetAtlasSource_38x7l")
+sources/2 = SubResource("TileSetAtlasSource_xuh1l")
+sources/3 = SubResource("TileSetAtlasSource_owsda")
+
+[sub_resource type="LabelSettings" id="LabelSettings_rqcui"]
+font_size = 24
+font_color = Color(1, 0.92156863, 0, 1)
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Resource" id="Resource_7e1pj"]
+script = ExtResource("17_t5bre")
+burger = ExtResource("13_qj2y0")
+ingredients = Array[ExtResource("14_syor5")]([ExtResource("15_6exuh"), ExtResource("16_qj2y0")])
+metadata/_custom_type_script = "uid://db0wrqxbflfal"
+
+[node name="Restaurant" type="Node2D" node_paths=PackedStringArray("state_machine", "chatboard", "debug_label")]
+script = ExtResource("1_rnbsd")
+state_machine = NodePath("GameStateMachine")
+chatboard = NodePath("UIOverLay/ChatBoard")
+debug_label = NodePath("GameStateMachine/DebugLabel")
+debug = true
+metadata/_edit_horizontal_guides_ = [351.0]
+
+[node name="GameStateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state", "queue")]
+script = ExtResource("2_r8f6d")
+initial_state = NodePath("IntroState")
+queue = NodePath("../ServiceQueue")
+
+[node name="DebugLabel" type="Label" parent="GameStateMachine"]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Restaurant Debug"
+label_settings = SubResource("LabelSettings_r8f6d")
+
+[node name="IntroState" type="Node" parent="GameStateMachine" node_paths=PackedStringArray("next_state")]
+script = ExtResource("2_7e1pj")
+next_state = NodePath("../QueingState")
+
+[node name="QueingState" type="Node" parent="GameStateMachine" node_paths=PackedStringArray("next_state", "closed_state", "queue")]
+script = ExtResource("3_wpn4s")
+next_state = NodePath("../OrderingState")
+closed_state = NodePath("../ClosedState")
+queue = NodePath("../../ServiceQueue")
+
+[node name="OrderingState" type="Node" parent="GameStateMachine" node_paths=PackedStringArray("next_state", "ticket_post")]
+script = ExtResource("4_wpn4s")
+next_state = NodePath("../ServingState")
+ticket_post = NodePath("../../Kitchen/TicketPost")
+ticket_2d = ExtResource("12_38x7l")
+
+[node name="ServingState" type="Node" parent="GameStateMachine" node_paths=PackedStringArray("next_state", "timer")]
+script = ExtResource("5_30iss")
+next_state = NodePath("../FinishState")
+timer = NodePath("OrderTimer")
+
+[node name="OrderTimer" parent="GameStateMachine/ServingState" instance=ExtResource("8_kbbgu")]
+
+[node name="Label" parent="GameStateMachine/ServingState/OrderTimer" index="0"]
+offset_left = 1199.0
+offset_top = 33.0
+offset_right = 1239.0
+offset_bottom = 93.0
+
+[node name="FinishState" type="Node" parent="GameStateMachine" node_paths=PackedStringArray("next_state", "service_counter")]
+script = ExtResource("9_yl1wb")
+next_state = NodePath("../CleanUpState")
+service_counter = NodePath("../../ServiceCounter")
+
+[node name="CleanUpState" type="Node" parent="GameStateMachine" node_paths=PackedStringArray("next_state", "food_tray")]
+script = ExtResource("6_1ybsp")
+next_state = NodePath("../QueingState")
+food_tray = NodePath("../../ServiceCounter/FoodTray")
+
+[node name="ClosedState" type="Node" parent="GameStateMachine"]
+script = ExtResource("11_okun8")
+
+[node name="Decor" type="Node2D" parent="."]
+metadata/_edit_lock_ = true
+
+[node name="Background" type="Sprite2D" parent="Decor"]
+position = Vector2(643, 362)
+texture = ExtResource("1_piu5s")
+metadata/_edit_lock_ = true
+
+[node name="DoorFrame" type="Sprite2D" parent="Decor"]
+position = Vector2(578, 221.5)
+scale = Vector2(0.7485381, 0.752907)
+texture = ExtResource("2_7p6os")
+
+[node name="FloorWall" type="TileMapLayer" parent="Decor"]
+position = Vector2(0, -35)
+tile_map_data = PackedByteArray("AAAAAAYAAQAAAAAAAAAAAAcAAQAAAAAAAAAAAAgAAQAAAAAAAAAAAAkAAQAAAAAAAAAAAAoAAQAAAAAAAAAAAAsAAQAAAAAAAAABAAYAAQAAAAAAAAABAAcAAQAAAAAAAAABAAgAAQAAAAAAAAABAAkAAQAAAAAAAAABAAoAAQAAAAAAAAABAAsAAQAAAAAAAAACAAYAAQAAAAAAAAACAAcAAQAAAAAAAAACAAgAAQAAAAAAAAACAAkAAQAAAAAAAAACAAoAAQAAAAAAAAACAAsAAQAAAAAAAAADAAYAAQAAAAAAAAADAAcAAQAAAAAAAAADAAgAAQAAAAAAAAADAAkAAQAAAAAAAAADAAoAAQAAAAAAAAADAAsAAQAAAAAAAAAEAAYAAQAAAAAAAAAEAAcAAQAAAAAAAAAEAAgAAQAAAAAAAAAEAAkAAQAAAAAAAAAEAAoAAQAAAAAAAAAEAAsAAQAAAAAAAAAFAAYAAQAAAAAAAAAFAAcAAQAAAAAAAAAFAAgAAQAAAAAAAAAFAAkAAQAAAAAAAAAFAAoAAQAAAAAAAAAFAAsAAQAAAAAAAAAGAAYAAQAAAAAAAAAGAAcAAQAAAAAAAAAGAAgAAQAAAAAAAAAGAAkAAQAAAAAAAAAGAAoAAQAAAAAAAAAGAAsAAQAAAAAAAAAHAAYAAQAAAAAAAAAHAAcAAQAAAAAAAAAHAAgAAQAAAAAAAAAHAAkAAQAAAAAAAAAHAAoAAQAAAAAAAAAHAAsAAQAAAAAAAAAIAAYAAQAAAAAAAAAIAAcAAQAAAAAAAAAIAAgAAQAAAAAAAAAIAAkAAQAAAAAAAAAIAAoAAQAAAAAAAAAIAAsAAQAAAAAAAAAJAAYAAQAAAAAAAAAJAAcAAQAAAAAAAAAJAAgAAQAAAAAAAAAJAAkAAQAAAAAAAAAJAAoAAQAAAAAAAAAJAAsAAQAAAAAAAAAKAAYAAQAAAAAAAAAKAAcAAQAAAAAAAAAKAAgAAQAAAAAAAAAKAAkAAQAAAAAAAAAKAAoAAQAAAAAAAAAKAAsAAQAAAAAAAAALAAYAAQAAAAAAAAALAAcAAQAAAAAAAAALAAgAAQAAAAAAAAALAAkAAQAAAAAAAAALAAoAAQAAAAAAAAALAAsAAQAAAAAAAAAMAAYAAQAAAAAAAAAMAAcAAQAAAAAAAAAMAAgAAQAAAAAAAAAMAAkAAQAAAAAAAAAMAAoAAQAAAAAAAAAMAAsAAQAAAAAAAAANAAYAAQAAAAAAAAANAAcAAQAAAAAAAAANAAgAAQAAAAAAAAANAAkAAQAAAAAAAAANAAoAAQAAAAAAAAANAAsAAQAAAAAAAAAOAAYAAQAAAAAAAAAOAAcAAQAAAAAAAAAOAAgAAQAAAAAAAAAOAAkAAQAAAAAAAAAOAAoAAQAAAAAAAAAOAAsAAQAAAAAAAAAPAAYAAQAAAAAAAAAPAAcAAQAAAAAAAAAPAAgAAQAAAAAAAAAPAAkAAQAAAAAAAAAPAAoAAQAAAAAAAAAPAAsAAQAAAAAAAAAQAAYAAQAAAAAAAAAQAAcAAQAAAAAAAAAQAAgAAQAAAAAAAAAQAAkAAQAAAAAAAAAQAAoAAQAAAAAAAAAQAAsAAQAAAAAAAAARAAYAAQAAAAAAAAARAAcAAQAAAAAAAAARAAgAAQAAAAAAAAARAAkAAQAAAAAAAAARAAoAAQAAAAAAAAARAAsAAQAAAAAAAAASAAYAAQAAAAAAAAASAAcAAQAAAAAAAAASAAgAAQAAAAAAAAASAAkAAQAAAAAAAAASAAoAAQAAAAAAAAASAAsAAQAAAAAAAAATAAYAAQAAAAAAAAATAAcAAQAAAAAAAAATAAgAAQAAAAAAAAATAAkAAQAAAAAAAAATAAoAAQAAAAAAAAATAAsAAQAAAAAAAAAAAAAAAwAAAAAAAAAAAAEAAwAAAAAAAAAAAAIAAwAAAAAAAAAAAAMAAwAAAAAAAAAAAAQAAwAAAAAAAAAAAAUAAwAAAAAAAAABAAAAAwAAAAAAAAABAAEAAwAAAAAAAAABAAIAAwAAAAAAAAABAAMAAwAAAAAAAAABAAQAAwAAAAAAAAABAAUAAwAAAAAAAAACAAAAAwAAAAAAAAACAAEAAwAAAAAAAAACAAIAAwAAAAAAAAACAAMAAwAAAAAAAAACAAQAAwAAAAAAAAACAAUAAwAAAAAAAAADAAAAAwAAAAAAAAADAAEAAwAAAAAAAAADAAIAAwAAAAAAAAADAAMAAwAAAAAAAAADAAQAAwAAAAAAAAADAAUAAwAAAAAAAAAEAAAAAwAAAAAAAAAEAAEAAwAAAAAAAAAEAAIAAwAAAAAAAAAEAAMAAwAAAAAAAAAEAAQAAwAAAAAAAAAEAAUAAwAAAAAAAAAFAAAAAwAAAAAAAAAFAAEAAwAAAAAAAAAFAAIAAwAAAAAAAAAFAAMAAwAAAAAAAAAFAAQAAwAAAAAAAAAFAAUAAwAAAAAAAAAGAAAAAwAAAAAAAAAGAAEAAwAAAAAAAAAHAAAAAwAAAAAAAAAHAAEAAwAAAAAAAAAIAAAAAwAAAAAAAAAIAAEAAwAAAAAAAAAJAAAAAwAAAAAAAAAJAAEAAwAAAAAAAAAKAAAAAwAAAAAAAAAKAAEAAwAAAAAAAAALAAAAAwAAAAAAAAALAAEAAwAAAAAAAAAMAAAAAwAAAAAAAAAMAAEAAwAAAAAAAAAMAAIAAwAAAAAAAAAMAAMAAwAAAAAAAAAMAAQAAwAAAAAAAAAMAAUAAwAAAAAAAAANAAAAAwAAAAAAAAANAAEAAwAAAAAAAAANAAIAAwAAAAAAAAANAAMAAwAAAAAAAAANAAQAAwAAAAAAAAANAAUAAwAAAAAAAAAOAAAAAwAAAAAAAAAOAAEAAwAAAAAAAAAOAAIAAwAAAAAAAAAOAAMAAwAAAAAAAAAOAAQAAwAAAAAAAAAOAAUAAwAAAAAAAAAPAAAAAwAAAAAAAAAPAAEAAwAAAAAAAAAPAAIAAwAAAAAAAAAPAAMAAwAAAAAAAAAPAAQAAwAAAAAAAAAPAAUAAwAAAAAAAAAQAAAAAwAAAAAAAAAQAAEAAwAAAAAAAAAQAAIAAwAAAAAAAAAQAAMAAwAAAAAAAAAQAAQAAwAAAAAAAAAQAAUAAwAAAAAAAAARAAAAAwAAAAAAAAARAAEAAwAAAAAAAAARAAIAAwAAAAAAAAARAAMAAwAAAAAAAAARAAQAAwAAAAAAAAARAAUAAwAAAAAAAAASAAAAAwAAAAAAAAASAAEAAwAAAAAAAAASAAIAAwAAAAAAAAASAAMAAwAAAAAAAAASAAQAAwAAAAAAAAASAAUAAwAAAAAAAAATAAEAAwAAAAAAAAATAAIAAwAAAAAAAAATAAMAAwAAAAAAAAATAAQAAwAAAAAAAAATAAUAAwAAAAAAAAATAAAAAwAAAAAAAAA=")
+tile_set = SubResource("TileSet_qeh4b")
+collision_enabled = false
+navigation_enabled = false
+
+[node name="Table" type="Sprite2D" parent="Decor"]
+position = Vector2(1073, 224)
+scale = Vector2(0.5974659, 0.6539961)
+texture = ExtResource("4_qeh4b")
+
+[node name="Table2" type="Sprite2D" parent="Decor"]
+position = Vector2(99, 224)
+scale = Vector2(0.5974659, 0.6539961)
+texture = ExtResource("4_qeh4b")
+
+[node name="Menu" type="Sprite2D" parent="Decor"]
+position = Vector2(1080, 225)
+scale = Vector2(0.25, 0.25000006)
+texture = ExtResource("5_6g2xa")
+
+[node name="Menu2" type="Sprite2D" parent="Decor"]
+position = Vector2(89, 225)
+scale = Vector2(0.25, 0.25000006)
+texture = ExtResource("5_6g2xa")
+
+[node name="ServiceQueue" type="Node2D" parent="." node_paths=PackedStringArray("entry", "counter", "exit")]
+script = ExtResource("16_o5pg4")
+customer_2d = ExtResource("17_88eu3")
+customers = Array[ExtResource("18_88eu3")]([ExtResource("19_0osx5"), ExtResource("20_kbbgu"), ExtResource("21_m0xp4"), ExtResource("26_fdtk7")])
+entry = NodePath("Spawn")
+counter = NodePath("Counter")
+exit = NodePath("Exit")
+queue_min = 1
+queue_max = 5
+
+[node name="Spawn" type="Marker2D" parent="ServiceQueue"]
+position = Vector2(-456, 351)
+
+[node name="Counter" type="Marker2D" parent="ServiceQueue"]
+position = Vector2(633, 351)
+
+[node name="Exit" type="Marker2D" parent="ServiceQueue"]
+position = Vector2(1760, 351)
+
+[node name="ServiceCounter" type="Sprite2D" parent="."]
+position = Vector2(644, 619.5)
+scale = Vector2(3.185185, 3.6582272)
+texture = ExtResource("3_5a50h")
+script = ExtResource("25_hkh2e")
+
+[node name="FoodTray" type="Sprite2D" parent="ServiceCounter"]
+position = Vector2(0, -11.617648)
+scale = Vector2(0.38284546, 0.33896205)
+texture = ExtResource("11_n1ioo")
+script = ExtResource("27_p0ct7")
+ingredient_2d = ExtResource("28_p0ct7")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="ServiceCounter/FoodTray"]
+unique_name_in_owner = true
+script = ExtResource("31_rhjeq")
+
+[node name="Kitchen" type="Node2D" parent="."]
+
+[node name="TicketPost" type="Control" parent="Kitchen"]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 980.0
+offset_right = 1273.8461
+offset_bottom = 332.30774
+grow_horizontal = 2
+scale = Vector2(0.65, 0.65)
+
+[node name="PrepStation" parent="Kitchen" instance=ExtResource("13_xuh1l")]
+z_index = 1
+offset_left = 1084.0
+offset_top = 529.0
+offset_right = 1084.0
+offset_bottom = 529.0
+ingredients = Array[ExtResource("14_syor5")]([ExtResource("15_6exuh"), ExtResource("16_qj2y0")])
+
+[node name="UIOverLay" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="ChatBoard" type="Control" parent="UIOverLay" node_paths=PackedStringArray("chat")]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 5.0
+offset_right = 300.0
+offset_bottom = 119.0
+grow_horizontal = 2
+script = ExtResource("27_o5pg4")
+story = ExtResource("28_o5pg4")
+is_active = false
+chat = NodePath("ChatBubble")
+
+[node name="ChatBubble" parent="UIOverLay/ChatBoard" instance=ExtResource("29_8hgqt")]
+layout_mode = 1
+anchors_preset = 15
+anchor_left = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_vertical = 2
+
+[node name="BurgerMenu" type="VBoxContainer" parent="UIOverLay"]
+offset_left = 92.0
+offset_top = 475.0
+offset_right = 244.0
+offset_bottom = 509.0
+size_flags_vertical = 0
+script = ExtResource("26_vlspo")
+menu_item_2d = ExtResource("27_7g536")
+menu_max = 3
+
+[node name="Title" type="Label" parent="UIOverLay/BurgerMenu"]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Burger Menu"
+label_settings = SubResource("LabelSettings_rqcui")
+horizontal_alignment = 1
+
+[node name="MockPreview" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="FoodTicket" parent="MockPreview" instance=ExtResource("12_38x7l")]
+offset_left = 405.0
+offset_right = 405.0
+scale = Vector2(0.623, 0.65)
+order = SubResource("Resource_7e1pj")
+
+[node name="OrderTimer" type="Sprite2D" parent="MockPreview"]
+position = Vector2(1045, 225)
+scale = Vector2(0.21875, 0.21875)
+texture = ExtResource("36_0osx5")
+
+[connection signal="ingredient_added" from="GameStateMachine/ServingState" to="ServiceCounter" method="_on_serving_state_ingredient_added"]
+[connection signal="customer_arrived" from="ServiceQueue" to="." method="_on_service_queue_customer_arrived"]
+[connection signal="customer_arrived" from="ServiceQueue" to="ServiceCounter" method="_on_service_queue_customer_arrived"]
+
+[editable path="GameStateMachine/ServingState/OrderTimer"]

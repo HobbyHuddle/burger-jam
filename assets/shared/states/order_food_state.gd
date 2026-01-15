@@ -40,7 +40,7 @@ func physics_process(delta: float) -> PlayState:
 		
 	timer_label.text = ':%02d' % timer.time_left
 	if customer.order:
-		story.current = customer.order_text
+		story.current = '%s: %s' % [customer.customer.name, customer.order_text]
 	
 	if is_finished:
 		return served_state

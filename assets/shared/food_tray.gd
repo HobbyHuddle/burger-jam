@@ -4,7 +4,10 @@ class_name FoodTray extends Sprite2D
 @export var stack_height : int = 50
 
 var bun_bottom : Ingredient2D
-@onready var audio: SFXPlayer = %SoundPlayer
+var ingredients : Array[Ingredient]
+var is_clean : bool
+
+@onready var audio: SFXPlayer = %AudioStreamPlayer2D
 
 
 func _ready():
@@ -13,6 +16,8 @@ func _ready():
 
 
 func add(ingredient: Ingredient):
+	is_clean = false
+	ingredients.append(ingredient)
 	var food: Ingredient2D = ingredient_2d.instantiate()
 	var delay : float = 0
 	food.init(ingredient)
@@ -27,8 +32,13 @@ func add(ingredient: Ingredient):
 
 
 func clean():
-	for ingredient in get_children():
-		if not 'bun' in ingredient.name:
-			ingredient.queue_free()
+	ingredients.clear()
+	var stuff = get_children()
+	var items = find_children('*', 'Ingredient2D', true, false)
+	for ingredient in items:
+		ingredient.queue_free()
+		#if not 'bun' in ingredient.name:
+			#ingredient.queue_free()
 	bun_bottom = ingredient_2d.instantiate()
 	add_child(bun_bottom)
+	is_clean = true
