@@ -9,13 +9,13 @@ extends GameState
 
 
 func start():
-	if queue:
-		customer = queue.dequeue()
-		customer.is_active = true
+	#if queue:
+	customer = queue.dequeue()
+	customer.is_active = true
 
 
 func physics_process(_delta):
-	if not customer:
+	if not customer and queue.queue.is_empty():
 		return closed_state
 	if customer.position.x < queue.counter.position.x:
 		customer.arrive(queue.counter.position)

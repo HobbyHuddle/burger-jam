@@ -6,6 +6,7 @@ enum CustomerState { IDLE, ENTER, ORDER, EXIT }
 @export var order : Order
 @export var comments : Array[String]
 @export var speed : float = 8
+@export var chat_bubble : ChatBubble
 
 var state : CustomerState = CustomerState.IDLE
 var destination : Vector2
@@ -23,6 +24,9 @@ func set_customer(new_customer: Customer):
 
 
 func _physics_process(_delta):
+	if customer:
+		feedback = customer.name
+	
 	match state:
 		CustomerState.IDLE:
 			if is_active:
@@ -35,6 +39,8 @@ func _physics_process(_delta):
 		CustomerState.EXIT:
 			if position.x <= destination.x:
 				position.x += speed
+			elif position.x >= destination.x:
+				queue_free()
 			is_active = false
 		CustomerState.ORDER:
 			if not order:
@@ -44,6 +50,12 @@ func _physics_process(_delta):
 func arrive(pos: Vector2):
 	state = CustomerState.ENTER
 	destination = pos
+
+
+func leave(pos: Vector2):
+	state = CustomerState.EXIT
+	destination = pos
+	is_ordering = false
 
 
 ## Generate an order based on what they like.
@@ -56,9 +68,3 @@ func get_order() -> Order:
 		var item = customer.favorites.pick_random()
 		order.ingredients.append(item)
 	return order
-
-
-func leave(pos: Vector2):
-	state = CustomerState.EXIT
-	destination = pos
-	is_ordering = false

@@ -20,7 +20,7 @@
 [ext_resource type="Resource" uid="uid://cbdv1hvb8257q" path="res://assets/burgers/ingredients/pickle.tres" id="15_sol30"]
 [ext_resource type="Resource" uid="uid://c78thyeacr7fl" path="res://assets/burgers/ingredients/onion.tres" id="16_vvvob"]
 [ext_resource type="Resource" uid="uid://cmxlmjd3nttuw" path="res://assets/burgers/ingredients/bun_top.tres" id="17_vvvob"]
-[ext_resource type="PackedScene" uid="uid://ckcbm0nl5m2dh" path="res://assets/ui/score_box.tscn" id="18_sol30"]
+[ext_resource type="PackedScene" uid="uid://ckcbm0nl5m2dh" path="res://assets/ui/scoreboard/score_box.tscn" id="18_sol30"]
 [ext_resource type="AudioStream" uid="uid://b70u3r6m7i44m" path="res://assets/sound/Quircky Shop.ogg" id="19_vfs0j"]
 [ext_resource type="Script" uid="uid://c4m0e30vteuwl" path="res://assets/shared/sfx_player.gd" id="19_vvvob"]
 [ext_resource type="StyleBox" uid="uid://d24qdp3yiwxq5" path="res://assets/ui/themes/btn_white.tres" id="24_6rw4b"]

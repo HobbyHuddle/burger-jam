@@ -1,4 +1,4 @@
-class_name Restaurant extends Node2D
+class_name Restaurant extends AnimatedScene
 
 signal restaurant_closed
 
@@ -7,7 +7,6 @@ signal restaurant_closed
 @export var chatboard : ChatBoard
 ## Block player input from keyboard, mouse and touch.
 @export var input_guard : Control
-
 @export var debug_label : Label
 @export var debug : bool
 
@@ -30,6 +29,7 @@ func _process(delta: float):
 	if state_machine.is_active:
 		state_machine.process(delta)
 		input_active = 'serv' in state_machine.current_state.name.to_lower()
+
 
 func toggle_input():
 	if input_active:

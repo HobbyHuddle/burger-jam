@@ -126,8 +126,8 @@ func input(event: InputEvent) -> GameState:
 			ingredient_added.emit(menu_key_map.get('y'))
 		if Input.is_physical_key_pressed(KEY_Z):
 			ingredient_added.emit(menu_key_map.get('z'))
-		if not served: 
-			if Input.is_physical_key_pressed(KEY_SPACE):
-				served = true
+		if Input.is_physical_key_pressed(KEY_SPACE):
+			if not served: 
 				ingredient_added.emit(menu_key_map.get('space'))
+				served = true
 	return null

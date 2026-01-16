@@ -9,3 +9,7 @@ class_name ScoreRow extends HBoxContainer
 func get_score(scores: Dictionary):
 	value_label.text = str(scores.get(row_name, '0'))
 	name_label.text = row_name
+
+
+func update_score():
+	pass

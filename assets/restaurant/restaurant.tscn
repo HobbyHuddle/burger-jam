@@ -1,10 +1,11 @@
-[gd_scene load_steps=53 format=4 uid="uid://beu1jtodajawt"]
+[gd_scene load_steps=57 format=4 uid="uid://beu1jtodajawt"]
 
 [ext_resource type="Texture2D" uid="uid://bnmv4h1fdox3" path="res://assets/levels/textures/burger_background.png" id="1_piu5s"]
 [ext_resource type="Script" uid="uid://bgai4khehumqa" path="res://assets/restaurant/restaurant.gd" id="1_rnbsd"]
 [ext_resource type="Script" uid="uid://cixe8kbrroger" path="res://assets/restaurant/state/intro_state.gd" id="2_7e1pj"]
 [ext_resource type="Texture2D" uid="uid://c33ux556nuh1l" path="res://assets/restaurant/textures/Background2.png" id="2_7p6os"]
 [ext_resource type="Script" uid="uid://bp7edms076n20" path="res://assets/restaurant/state/restaurant_machine.gd" id="2_r8f6d"]
+[ext_resource type="LabelSettings" uid="uid://c5sx24psqmfiy" path="res://assets/ui/themes/label_debug.tres" id="3_1gf1b"]
 [ext_resource type="Texture2D" uid="uid://dmhreowb0evtx" path="res://assets/restaurant/textures/Table00.png" id="3_5a50h"]
 [ext_resource type="Texture2D" uid="uid://pxhkgwvebmut" path="res://assets/restaurant/textures/color_background_11.png" id="3_7p6os"]
 [ext_resource type="Script" uid="uid://bq061r46tt366" path="res://assets/restaurant/state/queuing_state.gd" id="3_wpn4s"]
@@ -21,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://df8jahrvrj5q0" path="res://assets/levels/textures/food_tray.png" id="11_n1ioo"]
 [ext_resource type="Script" uid="uid://chussob70a8nk" path="res://assets/restaurant/state/closed_state.gd" id="11_okun8"]
 [ext_resource type="PackedScene" uid="uid://by7vqth1xhcir" path="res://assets/restaurant/ticket.tscn" id="12_38x7l"]
+[ext_resource type="Resource" uid="uid://cd1rfp78vbeh8" path="res://assets/levels/resources/2.tres" id="12_ckae4"]
 [ext_resource type="Resource" uid="uid://7p8dwn5biijm" path="res://assets/burgers/menu/boring_burger.tres" id="13_qj2y0"]
 [ext_resource type="PackedScene" uid="uid://dlext63wi51t" path="res://assets/restaurant/prep_station.tscn" id="13_xuh1l"]
 [ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="14_syor5"]
@@ -44,12 +46,9 @@
 [ext_resource type="PackedScene" uid="uid://bien4j24jvend" path="res://assets/ui/chat_bubble.tscn" id="29_8hgqt"]
 [ext_resource type="Script" uid="uid://c4m0e30vteuwl" path="res://assets/shared/sfx_player.gd" id="31_rhjeq"]
 [ext_resource type="Texture2D" uid="uid://cuyrls4v3mlfd" path="res://assets/restaurant/textures/IconTime_3.png" id="36_0osx5"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_r8f6d"]
-font_size = 32
-font_color = Color(0.7882353, 0, 0.30980393, 1)
-outline_size = 12
-outline_color = Color(0.50901127, 0, 0.18057391, 1)
+[ext_resource type="PackedScene" uid="uid://bbllawhudvkqx" path="res://assets/ui/scoreboard/score_board.tscn" id="42_0dojv"]
+[ext_resource type="AudioStream" uid="uid://b70u3r6m7i44m" path="res://assets/sound/Quircky Shop.ogg" id="46_63tkq"]
+[ext_resource type="AnimationLibrary" uid="uid://b4ko1etve1t0p" path="res://assets/shared/scene_transitions.res" id="48_ckae4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5a50h"]
 resource_name = "zigzag"
@@ -91,12 +90,13 @@ burger = ExtResource("13_qj2y0")
 ingredients = Array[ExtResource("14_syor5")]([ExtResource("15_6exuh"), ExtResource("16_qj2y0")])
 metadata/_custom_type_script = "uid://db0wrqxbflfal"
 
-[node name="Restaurant" type="Node2D" node_paths=PackedStringArray("state_machine", "chatboard", "debug_label")]
+[node name="Restaurant" type="Node2D" node_paths=PackedStringArray("state_machine", "chatboard", "debug_label", "animator")]
 script = ExtResource("1_rnbsd")
 state_machine = NodePath("GameStateMachine")
 chatboard = NodePath("UIOverLay/ChatBoard")
 debug_label = NodePath("GameStateMachine/DebugLabel")
 debug = true
+animator = NodePath("AnimationPlayer")
 metadata/_edit_horizontal_guides_ = [351.0]
 
 [node name="GameStateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state", "queue")]
@@ -108,7 +108,7 @@ queue = NodePath("../ServiceQueue")
 offset_right = 40.0
 offset_bottom = 23.0
 text = "Restaurant Debug"
-label_settings = SubResource("LabelSettings_r8f6d")
+label_settings = ExtResource("3_1gf1b")
 
 [node name="IntroState" type="Node" parent="GameStateMachine" node_paths=PackedStringArray("next_state")]
 script = ExtResource("2_7e1pj")
@@ -151,6 +151,7 @@ food_tray = NodePath("../../ServiceCounter/FoodTray")
 
 [node name="ClosedState" type="Node" parent="GameStateMachine"]
 script = ExtResource("11_okun8")
+next_level = ExtResource("12_ckae4")
 
 [node name="Decor" type="Node2D" parent="."]
 metadata/_edit_lock_ = true
@@ -211,11 +212,14 @@ position = Vector2(633, 351)
 [node name="Exit" type="Marker2D" parent="ServiceQueue"]
 position = Vector2(1760, 351)
 
-[node name="ServiceCounter" type="Sprite2D" parent="."]
+[node name="ServiceCounter" type="Sprite2D" parent="." node_paths=PackedStringArray("chat_bubble", "debug_label")]
 position = Vector2(644, 619.5)
 scale = Vector2(3.185185, 3.6582272)
 texture = ExtResource("3_5a50h")
 script = ExtResource("25_hkh2e")
+chat_bubble = NodePath("../UIOverLay/ChatBoard")
+debug_label = NodePath("../DebugLabel")
+debug = true
 
 [node name="FoodTray" type="Sprite2D" parent="ServiceCounter"]
 position = Vector2(0, -11.617648)
@@ -223,9 +227,13 @@ scale = Vector2(0.38284546, 0.33896205)
 texture = ExtResource("11_n1ioo")
 script = ExtResource("27_p0ct7")
 ingredient_2d = ExtResource("28_p0ct7")
+stack_height = 10
+ease_type = 1
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="ServiceCounter/FoodTray"]
 unique_name_in_owner = true
+max_polyphony = 2
+bus = &"Sounds"
 script = ExtResource("31_rhjeq")
 
 [node name="Kitchen" type="Node2D" parent="."]
@@ -253,6 +261,7 @@ ingredients = Array[ExtResource("14_syor5")]([ExtResource("15_6exuh"), ExtResour
 layer = 2
 
 [node name="ChatBoard" type="Control" parent="UIOverLay" node_paths=PackedStringArray("chat")]
+visible = false
 layout_mode = 3
 anchors_preset = 5
 anchor_left = 0.5
@@ -295,6 +304,8 @@ text = "Burger Menu"
 label_settings = SubResource("LabelSettings_rqcui")
 horizontal_alignment = 1
 
+[node name="ScoreBoard" parent="UIOverLay" instance=ExtResource("42_0dojv")]
+
 [node name="MockPreview" type="CanvasLayer" parent="."]
 visible = false
 
@@ -309,6 +320,28 @@ position = Vector2(1045, 225)
 scale = Vector2(0.21875, 0.21875)
 texture = ExtResource("36_0osx5")
 
+[node name="MusicPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("46_63tkq")
+autoplay = true
+bus = &"Music"
+
+[node name="SoundPlayer2D" type="AudioStreamPlayer2D" parent="."]
+bus = &"Sounds"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"scene_transitions": ExtResource("48_ckae4")
+}
+
+[node name="DebugLabel" type="Label" parent="."]
+offset_left = 19.000061
+offset_top = 81.0
+offset_right = 203.00006
+offset_bottom = 126.0
+text = "Food Debug"
+label_settings = ExtResource("3_1gf1b")
+
+[connection signal="restaurant_closed" from="." to="ServiceCounter" method="_on_restaurant_closed"]
 [connection signal="ingredient_added" from="GameStateMachine/ServingState" to="ServiceCounter" method="_on_serving_state_ingredient_added"]
 [connection signal="customer_arrived" from="ServiceQueue" to="." method="_on_service_queue_customer_arrived"]
 [connection signal="customer_arrived" from="ServiceQueue" to="ServiceCounter" method="_on_service_queue_customer_arrived"]

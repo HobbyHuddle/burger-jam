@@ -29,7 +29,7 @@
 [ext_resource type="PackedScene" uid="uid://cxnfdh05vi08q" path="res://assets/ui/ingredient_station.tscn" id="26_44ssq"]
 [ext_resource type="Script" uid="uid://q1l2xoot0hqr" path="res://assets/customers/customer_sfx.gd" id="26_hr1p3"]
 [ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="27_sc5e4"]
-[ext_resource type="PackedScene" uid="uid://ckcbm0nl5m2dh" path="res://assets/ui/score_box.tscn" id="35_587py"]
+[ext_resource type="PackedScene" uid="uid://ckcbm0nl5m2dh" path="res://assets/ui/scoreboard/score_box.tscn" id="35_587py"]
 [ext_resource type="LabelSettings" uid="uid://djdft0xshdhjw" path="res://assets/shared/resources/label_timer.tres" id="35_s42aw"]
 [ext_resource type="PackedScene" uid="uid://dbo8lhdc54egc" path="res://assets/ui/play_options.tscn" id="36_vt5eo"]
 [ext_resource type="StyleBox" uid="uid://hfgf3qwk8v84" path="res://assets/ui/themes/btn_yellow.tres" id="37_dxkov"]

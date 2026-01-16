@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://cq1snh3ss6xre"]
 
-[ext_resource type="Script" uid="uid://bd2yve3n3aoga" path="res://assets/ui/score_row.gd" id="1_yp7xp"]
+[ext_resource type="Script" uid="uid://bd2yve3n3aoga" path="res://assets/ui/scoreboard/score_row.gd" id="1_yp7xp"]
 [ext_resource type="LabelSettings" uid="uid://bdyi32pepqfbi" path="res://assets/ui/themes/label_menu_text.tres" id="2_ptstg"]
 
 [node name="ScoreRow" type="HBoxContainer" node_paths=PackedStringArray("name_label", "value_label")]

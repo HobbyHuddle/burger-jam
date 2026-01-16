@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://bwkc2d6a3qbfu"]
+[gd_scene load_steps=11 format=3 uid="uid://bwkc2d6a3qbfu"]
 
 [ext_resource type="Script" uid="uid://xktdume484dw" path="res://assets/customers/patron_2d.gd" id="1_01ku0"]
 [ext_resource type="Texture2D" uid="uid://cfk31cv2a14ji" path="res://tests/prototyping/PNG/Purple/texture_13.png" id="1_gxdev"]
@@ -7,9 +7,13 @@
 [ext_resource type="AudioStream" uid="uid://s22db0tewmwv" path="res://assets/sound/SFX_AnimeBoyCrying3.wav" id="5_cu5u2"]
 [ext_resource type="AudioStream" uid="uid://cmcivsuecnn0h" path="res://assets/sound/SFX_AnimeBoyAaaahEnthusiastic1.wav" id="6_ftieb"]
 [ext_resource type="AudioStream" uid="uid://cj37dsy6vgaci" path="res://assets/sound/SFX_AnimeBoyAhSurpriseCurious.wav" id="7_c6ku4"]
+[ext_resource type="Texture2D" uid="uid://cw7quwbsox0rw" path="res://assets/ui/textures/chat_bubble.png" id="8_bsglm"]
+[ext_resource type="Script" uid="uid://cm1b1h004q0rc" path="res://assets/ui/chat_bubble.gd" id="9_0fhke"]
+[ext_resource type="LabelSettings" uid="uid://djek7lkr2hped" path="res://assets/ui/themes/label_chat_text.tres" id="9_bsglm"]
 
-[node name="Patron2D" type="Node2D"]
+[node name="Patron2D" type="Node2D" node_paths=PackedStringArray("chat_bubble")]
 script = ExtResource("1_01ku0")
+chat_bubble = NodePath("ChatBubble")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 unique_name_in_owner = true
@@ -17,6 +21,7 @@ texture = ExtResource("1_gxdev")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Sprite2D"]
 unique_name_in_owner = true
+bus = &"Voice"
 script = ExtResource("3_bsglm")
 sounds = Dictionary[String, AudioStream]({
 "angry": ExtResource("4_0fhke"),
@@ -24,3 +29,35 @@ sounds = Dictionary[String, AudioStream]({
 "happy": ExtResource("6_ftieb"),
 "surprised": ExtResource("7_c6ku4")
 })
+
+[node name="ChatBubble" type="TextureRect" parent="." node_paths=PackedStringArray("label")]
+visible = false
+offset_left = -522.0
+offset_top = -858.0
+offset_right = 512.0
+offset_bottom = -524.0
+texture = ExtResource("8_bsglm")
+expand_mode = 1
+script = ExtResource("9_0fhke")
+label = NodePath("Label")
+
+[node name="Label" type="Label" parent="ChatBubble"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -440.0
+offset_top = -20.0
+offset_right = 440.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+text = "Character commments go here."
+label_settings = ExtResource("9_bsglm")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2

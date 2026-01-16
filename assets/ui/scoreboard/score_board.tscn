@@ -1,0 +1,202 @@
+[gd_scene load_steps=16 format=3 uid="uid://bbllawhudvkqx"]
+
+[ext_resource type="Texture2D" uid="uid://o7d51kts6yrf" path="res://assets/ui/scoreboard/textures/Box_Orange_Rounded.svg" id="1_08gyt"]
+[ext_resource type="Script" uid="uid://cy6vms4fpxdeo" path="res://assets/ui/scoreboard/score_board.gd" id="1_yed65"]
+[ext_resource type="Script" uid="uid://dmbdh1aylnnf3" path="res://assets/shared/score_card.gd" id="2_pec13"]
+[ext_resource type="LabelSettings" uid="uid://c0gauugqlpkas" path="res://assets/ui/themes/label_popup_title.tres" id="3_ucuus"]
+[ext_resource type="Script" uid="uid://dirvvhu3au2eu" path="res://assets/ui/scoreboard/stars_row.gd" id="4_drcvp"]
+[ext_resource type="Script" uid="uid://cco7cxu7pblrq" path="res://assets/ui/scoreboard/score_table.gd" id="4_hwbun"]
+[ext_resource type="Texture2D" uid="uid://bndmu6frgdhu1" path="res://assets/ui/icons/emotes/emote_heart.png" id="6_drcvp"]
+[ext_resource type="Script" uid="uid://0ky0payhxypy" path="res://assets/ui/scoreboard/table_column.gd" id="7_fyxun"]
+[ext_resource type="LabelSettings" uid="uid://bdyi32pepqfbi" path="res://assets/ui/themes/label_menu_text.tres" id="7_hp150"]
+[ext_resource type="Texture2D" uid="uid://uq3u44lb78fm" path="res://assets/ui/scoreboard/textures/Icon_Large_Star.svg" id="7_ohw6w"]
+[ext_resource type="Texture2D" uid="uid://bgdjhcxfkwfxo" path="res://assets/ui/icons/emotes/emote_faceHappy.png" id="8_xbwrd"]
+[ext_resource type="Texture2D" uid="uid://clr1ei10n2bjw" path="res://assets/ui/icons/emotes/emote_heartBroken.png" id="9_drcvp"]
+[ext_resource type="PackedScene" uid="uid://ckxamyfbtlkmn" path="res://assets/ui/buttons/button_row.tscn" id="13_wff3m"]
+
+[sub_resource type="Resource" id="Resource_5d8fr"]
+script = ExtResource("2_pec13")
+metadata/_custom_type_script = "uid://dmbdh1aylnnf3"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ku1rj"]
+texture = ExtResource("1_08gyt")
+
+[node name="ScoreBoard" type="Control" node_paths=PackedStringArray("star_container", "col_perfect", "col_score", "col_penalty")]
+layout_mode = 3
+anchor_left = 0.30234376
+anchor_top = 0.15972222
+anchor_right = 0.6808125
+anchor_bottom = 0.8323334
+offset_right = -0.44000244
+offset_bottom = -0.2800293
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_yed65")
+score_card = SubResource("Resource_5d8fr")
+star_container = NodePath("VBoxContainer/StarMargin/Stars")
+col_perfect = NodePath("VBoxContainer/TableMargin/ScoreTable/PerfectColumn/Value")
+col_score = NodePath("VBoxContainer/TableMargin/ScoreTable/ScoreColumn/Value")
+col_penalty = NodePath("VBoxContainer/TableMargin/ScoreTable/PenaltyColumn/Value")
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_ku1rj")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.00003
+offset_top = -208.0
+offset_right = 210.00003
+offset_bottom = 203.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LeadMargin" type="MarginContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 25
+
+[node name="Lead" type="Label" parent="VBoxContainer/LeadMargin"]
+layout_mode = 2
+text = "Summary"
+label_settings = ExtResource("3_ucuus")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StarMargin" type="MarginContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="Stars" type="HBoxContainer" parent="VBoxContainer/StarMargin" node_paths=PackedStringArray("left", "center", "right")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("4_drcvp")
+left = NodePath("LeftStar")
+center = NodePath("CenterStar")
+right = NodePath("RightStar")
+
+[node name="LeftStar" type="TextureRect" parent="VBoxContainer/StarMargin/Stars"]
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 2
+size_flags_vertical = 8
+texture = ExtResource("7_ohw6w")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CenterStar" type="TextureRect" parent="VBoxContainer/StarMargin/Stars"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("7_ohw6w")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RightStar" type="TextureRect" parent="VBoxContainer/StarMargin/Stars"]
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 2
+size_flags_vertical = 8
+texture = ExtResource("7_ohw6w")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TableMargin" type="MarginContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 15
+
+[node name="ScoreTable" type="HBoxContainer" parent="VBoxContainer/TableMargin" node_paths=PackedStringArray("perfect_label")]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 30
+script = ExtResource("4_hwbun")
+perfect_label = NodePath("PerfectColumn/Value")
+
+[node name="PerfectColumn" type="VBoxContainer" parent="VBoxContainer/TableMargin/ScoreTable"]
+layout_mode = 2
+size_flags_horizontal = 6
+script = ExtResource("7_fyxun")
+
+[node name="Icon" type="TextureRect" parent="VBoxContainer/TableMargin/ScoreTable/PerfectColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("6_drcvp")
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="VBoxContainer/TableMargin/ScoreTable/PerfectColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Perfect"
+label_settings = ExtResource("7_hp150")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Value" type="Label" parent="VBoxContainer/TableMargin/ScoreTable/PerfectColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "13"
+label_settings = ExtResource("7_hp150")
+horizontal_alignment = 1
+
+[node name="ScoreColumn" type="VBoxContainer" parent="VBoxContainer/TableMargin/ScoreTable"]
+layout_mode = 2
+size_flags_horizontal = 6
+script = ExtResource("7_fyxun")
+
+[node name="Icon" type="TextureRect" parent="VBoxContainer/TableMargin/ScoreTable/ScoreColumn"]
+layout_mode = 2
+texture = ExtResource("8_xbwrd")
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="VBoxContainer/TableMargin/ScoreTable/ScoreColumn"]
+layout_mode = 2
+text = "Good"
+label_settings = ExtResource("7_hp150")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Value" type="Label" parent="VBoxContainer/TableMargin/ScoreTable/ScoreColumn"]
+layout_mode = 2
+text = "13"
+label_settings = ExtResource("7_hp150")
+horizontal_alignment = 1
+
+[node name="PenaltyColumn" type="VBoxContainer" parent="VBoxContainer/TableMargin/ScoreTable"]
+layout_mode = 2
+size_flags_horizontal = 6
+script = ExtResource("7_fyxun")
+
+[node name="Icon" type="TextureRect" parent="VBoxContainer/TableMargin/ScoreTable/PenaltyColumn"]
+layout_mode = 2
+texture = ExtResource("9_drcvp")
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="VBoxContainer/TableMargin/ScoreTable/PenaltyColumn"]
+layout_mode = 2
+text = "Penalty"
+label_settings = ExtResource("7_hp150")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Value" type="Label" parent="VBoxContainer/TableMargin/ScoreTable/PenaltyColumn"]
+layout_mode = 2
+text = "13"
+label_settings = ExtResource("7_hp150")
+horizontal_alignment = 1
+
+[node name="ButtonRow" parent="VBoxContainer" instance=ExtResource("13_wff3m")]
+layout_mode = 2

@@ -1,8 +1,9 @@
 class_name ScoreBox extends VBoxContainer
 
 @export var container : Control
-@export var rows : Array[HBoxContainer]
+@export var rows : Array[Container]
 var scores : Dictionary
+var score_card : ScoreCard
 var tween : Tween
 
 

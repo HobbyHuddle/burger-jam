@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://ckxamyfbtlkmn"]
+
+[ext_resource type="Script" uid="uid://dd8d12jmthbm5" path="res://assets/ui/buttons/button_row.gd" id="1_u1i7u"]
+[ext_resource type="PackedScene" uid="uid://vi7urq0b21q4" path="res://assets/ui/buttons/menu_button.tscn" id="1_wbegj"]
+[ext_resource type="Texture2D" uid="uid://dvsydumbtkkj3" path="res://assets/ui/buttons/textures/Icon_Small_WhiteOutline_Arrow.png" id="2_u1i7u"]
+
+[node name="ButtonRow" type="HBoxContainer"]
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 25
+alignment = 1
+script = ExtResource("1_u1i7u")
+menu_btn = ExtResource("1_wbegj")
+
+[node name="HomeButton" parent="." instance=ExtResource("1_wbegj")]
+layout_mode = 2
+
+[node name="NextButton" parent="." instance=ExtResource("1_wbegj")]
+layout_mode = 2
+btn_icon = ExtResource("2_u1i7u")
+
+[connection signal="pressed" from="HomeButton" to="." method="_on_home_button_pressed"]
+[connection signal="pressed" from="NextButton" to="." method="_on_next_button_pressed"]

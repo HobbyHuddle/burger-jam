@@ -10,7 +10,6 @@ signal reset_burger
 
 var active_ingredient : Ingredient
 
-
 func _ready():
 	set_ingredients()
 
@@ -26,7 +25,8 @@ func set_ingredients():
 
 
 static func add(ingredient) -> IngredientButton:
-	var button: IngredientButton = KitchenRegistry.ingredient_btn.instantiate()
+	var ingredient_btn : PackedScene = preload('uid://dh0oyqphgxvdv')
+	var button: IngredientButton = ingredient_btn.instantiate()
 	button.item = ingredient
 	button.icon = GameMenuSettings.get_key_icon(ingredient)
 	return button

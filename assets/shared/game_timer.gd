@@ -11,3 +11,5 @@ func _process(_delta):
 
 	if time_left < alert_threshold:
 		label.label_settings.font_color = Color(Color.RED)
+	else:
+		label.label_settings.font_color = Color(Color.WHITE)
