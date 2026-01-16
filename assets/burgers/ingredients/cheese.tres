@@ -3,11 +3,12 @@
 [ext_resource type="Texture2D" uid="uid://b4nywbnyler4k" path="res://assets/items/food_icons/IconCheese.png" id="1_vnxkv"]
 [ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="2_wdjo5"]
 [ext_resource type="AudioStream" uid="uid://dxkygwaepqtl3" path="res://assets/sound/SFX_Punchv1.wav" id="3_d2gdt"]
-[ext_resource type="Texture2D" uid="uid://cpsucro6cp087" path="res://assets/burgers/textures/cheese.png" id="4_wdjo5"]
+[ext_resource type="Texture2D" uid="uid://d2oc8uqgr4yn2" path="res://assets/burgers/textures/american_cheese.png" id="4_flxsx"]
 
 [resource]
 script = ExtResource("2_wdjo5")
-texture = ExtResource("4_wdjo5")
+type = 4
+texture = ExtResource("4_flxsx")
 name = "Cheese"
 icon = ExtResource("1_vnxkv")
 value = 30

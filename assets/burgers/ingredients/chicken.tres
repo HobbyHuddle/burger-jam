@@ -1,9 +1,14 @@
-[gd_resource type="Resource" script_class="Ingredient" load_steps=3 format=3 uid="uid://df6hi7o1kjpu2"]
+[gd_resource type="Resource" script_class="Ingredient" load_steps=5 format=3 uid="uid://df6hi7o1kjpu2"]
 
 [ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="1_pm2c1"]
+[ext_resource type="Texture2D" uid="uid://cehno6yyqmhf7" path="res://assets/items/food_icons/IconDough.png" id="1_uet7v"]
 [ext_resource type="AudioStream" uid="uid://cpx1c0paoolmf" path="res://assets/sound/SFX_Punchv5.wav" id="2_ui1fy"]
+[ext_resource type="Texture2D" uid="uid://bmwqdfloxpo78" path="res://assets/burgers/textures/grilled_chicken.png" id="4_mkevw"]
 
 [resource]
 script = ExtResource("1_pm2c1")
+type = 3
+texture = ExtResource("4_mkevw")
+icon = ExtResource("1_uet7v")
 sfx = ExtResource("2_ui1fy")
 metadata/_custom_type_script = "uid://ha2cvtfxtyu8"

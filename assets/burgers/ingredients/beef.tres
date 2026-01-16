@@ -7,6 +7,7 @@
 
 [resource]
 script = ExtResource("1_qewwi")
+type = 3
 texture = ExtResource("2_j3yuo")
 name = "Beef Patty"
 icon = ExtResource("1_yy8gj")

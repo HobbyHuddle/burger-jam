@@ -7,6 +7,7 @@
 
 [resource]
 script = ExtResource("1_dy0j7")
+type = 2
 texture = ExtResource("2_hwtai")
 name = "Pickles"
 icon = ExtResource("1_wfbgu")
