@@ -1,7 +1,7 @@
 [gd_scene load_steps=11 format=3 uid="uid://bwkc2d6a3qbfu"]
 
 [ext_resource type="Script" uid="uid://xktdume484dw" path="res://assets/customers/patron_2d.gd" id="1_01ku0"]
-[ext_resource type="Texture2D" uid="uid://cfk31cv2a14ji" path="res://tests/prototyping/PNG/Purple/texture_13.png" id="1_gxdev"]
+[ext_resource type="Texture2D" uid="uid://d2hw44d80wlrd" path="res://assets/shared/prototyping/Vector/texture_13.svg" id="2_0fhke"]
 [ext_resource type="Script" uid="uid://q1l2xoot0hqr" path="res://assets/customers/customer_sfx.gd" id="3_bsglm"]
 [ext_resource type="AudioStream" uid="uid://c33ak0tvl3up5" path="res://assets/sound/SFX_AnimeBoyAaahBoredTired2.wav" id="4_0fhke"]
 [ext_resource type="AudioStream" uid="uid://s22db0tewmwv" path="res://assets/sound/SFX_AnimeBoyCrying3.wav" id="5_cu5u2"]
@@ -17,7 +17,7 @@ chat_bubble = NodePath("ChatBubble")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 unique_name_in_owner = true
-texture = ExtResource("1_gxdev")
+texture = ExtResource("2_0fhke")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Sprite2D"]
 unique_name_in_owner = true
