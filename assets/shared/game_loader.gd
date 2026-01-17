@@ -44,11 +44,7 @@ func prepare_kitchen():
 func open_shop():
 	var queue : Queue = current_level.find_child('*Queue')
 	queue.customers = current_game.level.customers
-	#queue.customer_min = current_game.level.min_customers
-	#queue.customer_max = current_game.level.max_customers
 
 
 func game_reset():
 	load_game()
-	#var queue : CustomerQueue = current_level.find_child('CustomerQueue')
-	#queue._on_game_level_reset()

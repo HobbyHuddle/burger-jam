@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Ingredient" load_steps=5 format=3 uid="uid://tq2i57onbv2p"]
 
-[ext_resource type="Texture2D" uid="uid://bifsboaumhj4v" path="res://assets/items/food_icons/IconTofu.png" id="1_284r1"]
+[ext_resource type="Texture2D" uid="uid://djhkmxfh7x7k5" path="res://assets/items/food_icons/IconBoatMayo.png" id="1_284r1"]
 [ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="1_ir8s3"]
 [ext_resource type="AudioStream" uid="uid://buqtc3x4sdbqx" path="res://assets/sound/squeeze_bottle.wav" id="3_eefun"]
 [ext_resource type="Texture2D" uid="uid://tgon66f4cctt" path="res://assets/burgers/textures/mayo.png" id="4_f4mmt"]

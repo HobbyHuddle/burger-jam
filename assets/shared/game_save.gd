@@ -9,7 +9,7 @@ class_name GameSave extends Resource
 
 func save():
 	var path = 'user://saved_game.tres'
-	var success = ResourceSaver.save(weakref(self), path)
+	var success = ResourceSaver.save(self, path)
 	if success:
 		print_debug('Saved game to: ', path)
 	else:

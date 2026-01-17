@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cw7quwbsox0rw"
-path="res://.godot/imported/chat_bubble.png-44509a15c06cb883ac437dcf05018942.ctex"
+path="res://.godot/imported/chat_bubble.png-9a380f2f299dd4b5f189a86b4cd380e4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/textures/chat_bubble.png"
-dest_files=["res://.godot/imported/chat_bubble.png-44509a15c06cb883ac437dcf05018942.ctex"]
+source_file="res://assets/restaurant/ui/chat/chat_bubble.png"
+dest_files=["res://.godot/imported/chat_bubble.png-9a380f2f299dd4b5f189a86b4cd380e4.ctex"]
 
 [params]
 

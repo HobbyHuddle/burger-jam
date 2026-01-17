@@ -24,7 +24,8 @@ func _process(delta: float):
 		debug_label.text = state_machine.current_state.name
 	else:
 		debug_label.hide()
-
+	if not level:
+		level = GameLoader.current_game.level
 	if chatboard.is_active:
 		state_machine.is_active = false
 		chatboard.show()

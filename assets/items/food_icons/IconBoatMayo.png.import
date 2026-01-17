@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dbvq1il8xlm05"
-path="res://.godot/imported/bun_top.png-9655debdd957f809f325959532088661.ctex"
+uid="uid://djhkmxfh7x7k5"
+path="res://.godot/imported/IconBoatMayo.png-ef38dee2cb281b047989e2e2bfdc295b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/burgers/textures/bun_top.png"
-dest_files=["res://.godot/imported/bun_top.png-9655debdd957f809f325959532088661.ctex"]
+source_file="res://assets/items/food_icons/IconBoatMayo.png"
+dest_files=["res://.godot/imported/IconBoatMayo.png-ef38dee2cb281b047989e2e2bfdc295b.ctex"]
 
 [params]
 
