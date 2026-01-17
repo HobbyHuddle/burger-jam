@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="Level" load_steps=16 format=3 uid="uid://ckvsjtven6582"]
+
+[ext_resource type="Script" uid="uid://bqrg6edptvypw" path="res://assets/customers/customer.gd" id="1_jd5pd"]
+[ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="2_3slfv"]
+[ext_resource type="Resource" uid="uid://diavsoxvgb5ag" path="res://assets/burgers/ingredients/beef.tres" id="3_4ch1g"]
+[ext_resource type="Script" uid="uid://1hfxuyo1gtf6" path="res://assets/burgers/burger.gd" id="3_8cb4k"]
+[ext_resource type="Script" uid="uid://dcplriiu2tn36" path="res://assets/levels/level.gd" id="4_jei4u"]
+[ext_resource type="Resource" uid="uid://b81xnpwoe2unh" path="res://assets/burgers/ingredients/bacon.tres" id="4_on2q5"]
+[ext_resource type="Resource" uid="uid://cdomvk0itxu1h" path="res://assets/burgers/ingredients/mushrooms.tres" id="5_1pmjp"]
+[ext_resource type="Resource" uid="uid://c78thyeacr7fl" path="res://assets/burgers/ingredients/onion.tres" id="6_xgxcw"]
+[ext_resource type="Resource" uid="uid://tq2i57onbv2p" path="res://assets/burgers/ingredients/mayo.tres" id="7_wxee7"]
+[ext_resource type="Resource" uid="uid://cbdv1hvb8257q" path="res://assets/burgers/ingredients/pickle.tres" id="8_i6i1t"]
+[ext_resource type="Resource" uid="uid://dxpenxftk4fje" path="res://assets/burgers/ingredients/lettuce.tres" id="9_ritl5"]
+[ext_resource type="Resource" uid="uid://bqkuabpwnnw7c" path="res://assets/burgers/ingredients/ketchup.tres" id="10_8qvy7"]
+[ext_resource type="Resource" uid="uid://wi6n0yfd6xfv" path="res://assets/burgers/menu/real_burger.tres" id="12_yxyko"]
+[ext_resource type="Resource" uid="uid://2xa4gmi1iqvy" path="res://assets/burgers/menu/savory_burger.tres" id="13_bo4id"]
+[ext_resource type="Resource" uid="uid://c3pu04w48h3jr" path="res://assets/burgers/menu/tasty_burger.tres" id="14_nltug"]
+
+[resource]
+script = ExtResource("4_jei4u")
+name = "4"
+summary = "Skill building level about FUN!"
+menu = Array[ExtResource("3_8cb4k")]([ExtResource("12_yxyko"), ExtResource("13_bo4id"), ExtResource("14_nltug")])
+ingredients = Array[ExtResource("2_3slfv")]([ExtResource("3_4ch1g"), ExtResource("4_on2q5"), ExtResource("5_1pmjp"), ExtResource("6_xgxcw"), ExtResource("7_wxee7"), ExtResource("8_i6i1t"), ExtResource("9_ritl5"), ExtResource("10_8qvy7"), ExtResource("7_wxee7")])
+min_patience = 18.0
+max_patience = 24.0
+min_customers = 11
+metadata/_custom_type_script = "uid://dcplriiu2tn36"

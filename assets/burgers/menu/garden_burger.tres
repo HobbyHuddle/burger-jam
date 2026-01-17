@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Burger" load_steps=8 format=3 uid="uid://bm0ptf5nohr2e"]
+
+[ext_resource type="Texture2D" uid="uid://rcl1wv78o5x0" path="res://assets/burgers/icons/burger_garden.png" id="1_3ysmk"]
+[ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="2_gti4d"]
+[ext_resource type="Resource" uid="uid://b2vl3283ljd3s" path="res://assets/burgers/ingredients/veggie_patty.tres" id="3_1tbhc"]
+[ext_resource type="Resource" uid="uid://dxpenxftk4fje" path="res://assets/burgers/ingredients/lettuce.tres" id="4_0ggif"]
+[ext_resource type="Resource" uid="uid://dewdcuyqxu1r5" path="res://assets/burgers/ingredients/tomato.tres" id="5_8cm5x"]
+[ext_resource type="Resource" uid="uid://d1xg7ix6nuaha" path="res://assets/burgers/ingredients/mustard.tres" id="6_scy6s"]
+[ext_resource type="Script" uid="uid://1hfxuyo1gtf6" path="res://assets/burgers/burger.gd" id="7_bw3tu"]
+
+[resource]
+script = ExtResource("7_bw3tu")
+name = "Garden Burger"
+icon = ExtResource("1_3ysmk")
+ingredients = Array[ExtResource("2_gti4d")]([ExtResource("3_1tbhc"), ExtResource("4_0ggif"), ExtResource("5_8cm5x"), ExtResource("6_scy6s")])
+metadata/_custom_type_script = "uid://1hfxuyo1gtf6"

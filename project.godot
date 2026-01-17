@@ -31,6 +31,7 @@ window/stretch/mode="canvas_items"
 [file_customization]
 
 folder_colors={
+"res://assets/restaurant/": "teal",
 "res://assets/shared/": "yellow"
 }
 

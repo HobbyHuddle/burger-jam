@@ -1,3 +1,4 @@
+@icon('res://assets/burgers/icons/burger_real.png')
 class_name Burger extends Resource
 
 @export var name : String

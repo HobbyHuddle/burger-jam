@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://c3w6ywkrnhiup"]
+
+[ext_resource type="Script" uid="uid://wiuunjun10pq" path="res://assets/restaurant/ui/game_timer/game_timer.gd" id="1_hx3hq"]
+[ext_resource type="FontFile" uid="uid://naiyyvqn0252" path="res://assets/ui/fonts/Cute Dino.ttf" id="2_ueut4"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_iygrq"]
+font = ExtResource("2_ueut4")
+font_size = 54
+outline_size = 10
+outline_color = Color(0.029506557, 0.029506557, 0.029506557, 1)
+
+[node name="GameTimer" type="Timer"]
+script = ExtResource("1_hx3hq")
+
+[node name="Label" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+label_settings = SubResource("LabelSettings_iygrq")

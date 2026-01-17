@@ -14,9 +14,12 @@ var debug_text : String
 @onready var food_tray : FoodTray = $FoodTray
 
 
-func _process(delta):
+func _process(_delta: float):
 	if debug:
 		debug_label.text = debug_text
+		debug_label.show()
+	else:
+		debug_label.hide()
 
 
 ## Checks that the base burger matches the food tray ingredients.
@@ -34,7 +37,6 @@ func has_right_stuff():
 ## Star rating based on the proportion of perfect orders.
 func get_star_rating() -> int:
 	var rate: float = float(score.perfect_orders) / float(score.total_orders)
-	print_debug('Rating is ', rate)
 	if rate < 0.35:
 		return 1
 	if rate > 0.34 and rate < 0.75:

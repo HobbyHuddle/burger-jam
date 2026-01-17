@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Level" load_steps=5 format=3 uid="uid://c8cyalbbxlj1k"]
+
+[ext_resource type="Script" uid="uid://bqrg6edptvypw" path="res://assets/customers/customer.gd" id="1_vu1mo"]
+[ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="2_cbwhy"]
+[ext_resource type="Script" uid="uid://1hfxuyo1gtf6" path="res://assets/burgers/burger.gd" id="3_ngj21"]
+[ext_resource type="Script" uid="uid://dcplriiu2tn36" path="res://assets/levels/level.gd" id="4_e1xfv"]
+
+[resource]
+script = ExtResource("4_e1xfv")
+name = "6"
+summary = "Keep going ..."
+menu = Array[ExtResource("3_ngj21")]([null, null, null])
+metadata/_custom_type_script = "uid://dcplriiu2tn36"

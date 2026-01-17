@@ -8,7 +8,7 @@
 [ext_resource type="AudioStream" uid="uid://cmcivsuecnn0h" path="res://assets/sound/SFX_AnimeBoyAaaahEnthusiastic1.wav" id="6_ftieb"]
 [ext_resource type="AudioStream" uid="uid://cj37dsy6vgaci" path="res://assets/sound/SFX_AnimeBoyAhSurpriseCurious.wav" id="7_c6ku4"]
 [ext_resource type="Texture2D" uid="uid://cw7quwbsox0rw" path="res://assets/ui/textures/chat_bubble.png" id="8_bsglm"]
-[ext_resource type="Script" uid="uid://cm1b1h004q0rc" path="res://assets/ui/chat_bubble.gd" id="9_0fhke"]
+[ext_resource type="Script" uid="uid://cm1b1h004q0rc" path="res://assets/restaurant/ui/chat/chat_bubble.gd" id="9_0fhke"]
 [ext_resource type="LabelSettings" uid="uid://djek7lkr2hped" path="res://assets/ui/themes/label_chat_text.tres" id="9_bsglm"]
 
 [node name="Patron2D" type="Node2D" node_paths=PackedStringArray("chat_bubble")]

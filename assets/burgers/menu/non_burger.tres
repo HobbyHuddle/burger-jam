@@ -1,15 +1,15 @@
 [gd_resource type="Resource" script_class="Burger" load_steps=7 format=3 uid="uid://c578m66fja18h"]
 
 [ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="1_smb3m"]
-[ext_resource type="Texture2D" uid="uid://nk8oyiw7kjcb" path="res://assets/burgers/textures/burger_unmeat.png" id="1_wrr1f"]
+[ext_resource type="Texture2D" uid="uid://nk8oyiw7kjcb" path="res://assets/burgers/icons/burger_unmeat.png" id="1_wrr1f"]
 [ext_resource type="Resource" uid="uid://igld6q1pv008" path="res://assets/burgers/ingredients/cheese.tres" id="2_cpl2y"]
 [ext_resource type="Script" uid="uid://1hfxuyo1gtf6" path="res://assets/burgers/burger.gd" id="2_lhukg"]
-[ext_resource type="Resource" uid="uid://c78thyeacr7fl" path="res://assets/burgers/ingredients/onion.tres" id="3_wrr1f"]
 [ext_resource type="Resource" uid="uid://dewdcuyqxu1r5" path="res://assets/burgers/ingredients/tomato.tres" id="4_dei0r"]
+[ext_resource type="Resource" uid="uid://uk2oyxl5yjhv" path="res://assets/burgers/ingredients/unmeat.tres" id="5_wrr1f"]
 
 [resource]
 script = ExtResource("2_lhukg")
 name = "Not a Burger"
 icon = ExtResource("1_wrr1f")
-ingredients = Array[ExtResource("1_smb3m")]([ExtResource("2_cpl2y"), ExtResource("3_wrr1f"), ExtResource("4_dei0r")])
+ingredients = Array[ExtResource("1_smb3m")]([ExtResource("2_cpl2y"), ExtResource("4_dei0r"), ExtResource("5_wrr1f")])
 metadata/_custom_type_script = "uid://1hfxuyo1gtf6"

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Level" load_steps=18 format=3 uid="uid://csywoqlss7kb1"]
+[gd_resource type="Resource" script_class="Level" load_steps=19 format=3 uid="uid://csywoqlss7kb1"]
 
 [ext_resource type="Script" uid="uid://bqrg6edptvypw" path="res://assets/customers/customer.gd" id="1_mrwk7"]
 [ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="2_f7vgd"]
@@ -17,12 +17,17 @@
 [ext_resource type="Resource" uid="uid://degx2sp8prcpo" path="res://assets/customers/resources/george.tres" id="6_fse6t"]
 [ext_resource type="Resource" uid="uid://dx3e6wpa5qqsi" path="res://assets/shared/resources/story_welcome.tres" id="7_5ek2b"]
 [ext_resource type="Resource" uid="uid://cmxlmjd3nttuw" path="res://assets/burgers/ingredients/bun_top.tres" id="7_uaicb"]
+[ext_resource type="Resource" uid="uid://cd1rfp78vbeh8" path="res://assets/levels/resources/2.tres" id="16_t8r66"]
 
 [resource]
 script = ExtResource("4_7lxb4")
 name = "1"
 story = ExtResource("7_5ek2b")
+next = ExtResource("16_t8r66")
 menu = Array[ExtResource("3_nboyt")]([ExtResource("4_arv8n"), ExtResource("5_dn7kw")])
 ingredients = Array[ExtResource("2_f7vgd")]([ExtResource("3_784un"), ExtResource("4_672m5"), ExtResource("5_cce5g"), ExtResource("6_87xnm"), ExtResource("7_uaicb")])
 customers = Array[ExtResource("1_mrwk7")]([ExtResource("2_qq8tw"), ExtResource("3_t8r66"), ExtResource("4_hmmna"), ExtResource("5_b57am"), ExtResource("6_fse6t")])
+min_patience = 25.0
+min_customers = 6
+max_customers = 9
 metadata/_custom_type_script = "uid://dcplriiu2tn36"

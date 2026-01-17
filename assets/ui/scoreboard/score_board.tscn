@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://uq3u44lb78fm" path="res://assets/ui/scoreboard/textures/Icon_Large_Star.svg" id="7_ohw6w"]
 [ext_resource type="Texture2D" uid="uid://bgdjhcxfkwfxo" path="res://assets/ui/icons/emotes/emote_faceHappy.png" id="8_xbwrd"]
 [ext_resource type="Texture2D" uid="uid://clr1ei10n2bjw" path="res://assets/ui/icons/emotes/emote_heartBroken.png" id="9_drcvp"]
-[ext_resource type="PackedScene" uid="uid://ckxamyfbtlkmn" path="res://assets/ui/buttons/button_row.tscn" id="13_wff3m"]
+[ext_resource type="PackedScene" uid="uid://ckxamyfbtlkmn" path="res://assets/restaurant/ui/button_row/button_row.tscn" id="13_wff3m"]
 
 [sub_resource type="Resource" id="Resource_5d8fr"]
 script = ExtResource("2_pec13")

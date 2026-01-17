@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Level" load_steps=17 format=3 uid="uid://d5hp5jp1b525"]
+
+[ext_resource type="Script" uid="uid://bqrg6edptvypw" path="res://assets/customers/customer.gd" id="1_qei1u"]
+[ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="2_5o28e"]
+[ext_resource type="Resource" uid="uid://diavsoxvgb5ag" path="res://assets/burgers/ingredients/beef.tres" id="3_oggs3"]
+[ext_resource type="Resource" uid="uid://cbdv1hvb8257q" path="res://assets/burgers/ingredients/pickle.tres" id="4_ww3j6"]
+[ext_resource type="Resource" uid="uid://igld6q1pv008" path="res://assets/burgers/ingredients/cheese.tres" id="5_yv063"]
+[ext_resource type="Resource" uid="uid://c78thyeacr7fl" path="res://assets/burgers/ingredients/onion.tres" id="6_utjhj"]
+[ext_resource type="Resource" uid="uid://tq2i57onbv2p" path="res://assets/burgers/ingredients/mayo.tres" id="7_fhlb6"]
+[ext_resource type="Resource" uid="uid://bqkuabpwnnw7c" path="res://assets/burgers/ingredients/ketchup.tres" id="8_072eh"]
+[ext_resource type="Resource" uid="uid://dxpenxftk4fje" path="res://assets/burgers/ingredients/lettuce.tres" id="9_qvsi0"]
+[ext_resource type="Resource" uid="uid://dewdcuyqxu1r5" path="res://assets/burgers/ingredients/tomato.tres" id="10_qcuyw"]
+[ext_resource type="Script" uid="uid://1hfxuyo1gtf6" path="res://assets/burgers/burger.gd" id="11_yyxqs"]
+[ext_resource type="Resource" uid="uid://c0yxywq0svwuw" path="res://assets/burgers/menu/cheese_burger.tres" id="12_2eds6"]
+[ext_resource type="Resource" uid="uid://c3pu04w48h3jr" path="res://assets/burgers/menu/tasty_burger.tres" id="13_2xmc3"]
+[ext_resource type="Resource" uid="uid://c578m66fja18h" path="res://assets/burgers/menu/non_burger.tres" id="14_c4urb"]
+[ext_resource type="Script" uid="uid://dcplriiu2tn36" path="res://assets/levels/level.gd" id="15_5jcbf"]
+[ext_resource type="Resource" uid="uid://ckvsjtven6582" path="res://assets/levels/resources/4.tres" id="15_5o28e"]
+
+[resource]
+script = ExtResource("15_5jcbf")
+name = "3"
+summary = "Introducing a new burger!"
+next = ExtResource("15_5o28e")
+menu = Array[ExtResource("11_yyxqs")]([ExtResource("12_2eds6"), ExtResource("13_2xmc3"), ExtResource("14_c4urb")])
+ingredients = Array[ExtResource("2_5o28e")]([ExtResource("3_oggs3"), ExtResource("4_ww3j6"), ExtResource("5_yv063"), ExtResource("6_utjhj"), ExtResource("7_fhlb6"), ExtResource("8_072eh"), ExtResource("9_qvsi0"), ExtResource("10_qcuyw"), ExtResource("9_qvsi0")])
+max_patience = 25.0
+min_customers = 9
+max_customers = 12
+metadata/_custom_type_script = "uid://dcplriiu2tn36"

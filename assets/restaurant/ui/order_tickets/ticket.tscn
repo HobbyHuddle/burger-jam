@@ -1,0 +1,66 @@
+[gd_scene load_steps=6 format=3 uid="uid://by7vqth1xhcir"]
+
+[ext_resource type="Script" uid="uid://cmqy685usuht6" path="res://assets/restaurant/ui/order_tickets/ticket.gd" id="1_fo62s"]
+[ext_resource type="Texture2D" uid="uid://c54tgkn3hxkaf" path="res://assets/restaurant/textures/TicketsGreen.png" id="2_3he48"]
+[ext_resource type="Texture2D" uid="uid://dud3t8rivwqna" path="res://assets/items/food_icons/IconBread.png" id="3_6d2ij"]
+[ext_resource type="PackedScene" uid="uid://c5hc7bp0e0a2k" path="res://assets/ui/ingredient_icon.tscn" id="7_3he48"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p1pm2"]
+texture = ExtResource("2_3he48")
+
+[node name="FoodTicket" type="Control" node_paths=PackedStringArray("burger_icon", "item_grid")]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -0.040039063
+offset_right = 0.040039063
+grow_horizontal = 2
+size_flags_horizontal = 4
+script = ExtResource("1_fo62s")
+burger_icon = NodePath("MarginContainer/VBoxContainer/Burger")
+item_grid = NodePath("MarginContainer/VBoxContainer/IngredientGrid")
+grid_icon = ExtResource("7_3he48")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -145.25
+offset_right = 145.25
+offset_bottom = 346.15384
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_p1pm2")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06792453
+anchor_right = 0.9320755
+anchor_bottom = 1.0
+grow_horizontal = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Spacer" type="MarginContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_bottom = 50
+
+[node name="Burger" type="TextureRect" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(125, 125)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture = ExtResource("3_6d2ij")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="IngredientGrid" type="GridContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+columns = 3

@@ -20,7 +20,10 @@ func _ready():
 
 func _process(delta: float):
 	if debug:
+		debug_label.show()
 		debug_label.text = state_machine.current_state.name
+	else:
+		debug_label.hide()
 
 	if chatboard.is_active:
 		state_machine.is_active = false

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Ingredient" load_steps=5 format=3 uid="uid://cdomvk0itxu1h"]
+
+[ext_resource type="Texture2D" uid="uid://bmxbcbnlnm3n5" path="res://assets/items/food_icons/IconMushroom_2.png" id="1_3bkfx"]
+[ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="2_o1cwk"]
+[ext_resource type="AudioStream" uid="uid://d4m4it7kj25vo" path="res://assets/sound/SFX_Magicv1.wav" id="3_5baah"]
+[ext_resource type="Texture2D" uid="uid://cl8gouhkvpoft" path="res://assets/burgers/textures/mushrooms.png" id="4_na3pt"]
+
+[resource]
+script = ExtResource("2_o1cwk")
+type = 2
+texture = ExtResource("4_na3pt")
+name = "Mushrooms"
+icon = ExtResource("1_3bkfx")
+sfx = ExtResource("3_5baah")
+metadata/_custom_type_script = "uid://ha2cvtfxtyu8"

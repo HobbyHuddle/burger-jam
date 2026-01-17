@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Burger" load_steps=8 format=3 uid="uid://28mdw47s8ojs"]
+
+[ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="1_b40r0"]
+[ext_resource type="Texture2D" uid="uid://d1ny8jb0n8d4e" path="res://assets/burgers/icons/burger_sour.png" id="1_h10wv"]
+[ext_resource type="Resource" uid="uid://diavsoxvgb5ag" path="res://assets/burgers/ingredients/beef.tres" id="2_h10wv"]
+[ext_resource type="Resource" uid="uid://igld6q1pv008" path="res://assets/burgers/ingredients/cheese.tres" id="3_h5bfa"]
+[ext_resource type="Resource" uid="uid://cbdv1hvb8257q" path="res://assets/burgers/ingredients/pickle.tres" id="4_70q4v"]
+[ext_resource type="Resource" uid="uid://d1xg7ix6nuaha" path="res://assets/burgers/ingredients/mustard.tres" id="5_jyb2x"]
+[ext_resource type="Script" uid="uid://1hfxuyo1gtf6" path="res://assets/burgers/burger.gd" id="6_f5dyv"]
+
+[resource]
+script = ExtResource("6_f5dyv")
+name = "Sour Burger"
+icon = ExtResource("1_h10wv")
+ingredients = Array[ExtResource("1_b40r0")]([ExtResource("2_h10wv"), ExtResource("3_h5bfa"), ExtResource("4_70q4v"), ExtResource("5_jyb2x")])
+metadata/_custom_type_script = "uid://1hfxuyo1gtf6"

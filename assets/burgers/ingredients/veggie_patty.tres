@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Ingredient" load_steps=4 format=3 uid="uid://b2vl3283ljd3s"]
+
+[ext_resource type="Texture2D" uid="uid://xwpiqpodnq5c" path="res://assets/items/food_icons/IconVeggie.png" id="1_c0k7t"]
+[ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="2_6ycpx"]
+[ext_resource type="Texture2D" uid="uid://iw7t0gy8hivg" path="res://assets/burgers/textures/veggie_patty.png" id="3_ht2w2"]
+
+[resource]
+script = ExtResource("2_6ycpx")
+type = 2
+texture = ExtResource("3_ht2w2")
+name = "Veggie Patty"
+icon = ExtResource("1_c0k7t")
+metadata/_custom_type_script = "uid://ha2cvtfxtyu8"

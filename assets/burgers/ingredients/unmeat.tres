@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Ingredient" load_steps=5 format=3 uid="uid://uk2oyxl5yjhv"]
+
+[ext_resource type="Texture2D" uid="uid://cqbxbv3dtad3g" path="res://assets/items/food_icons/IconGroundVegan .png" id="1_ubjxd"]
+[ext_resource type="Script" uid="uid://ha2cvtfxtyu8" path="res://assets/burgers/ingredient.gd" id="2_vidd2"]
+[ext_resource type="AudioStream" uid="uid://cl40soidt3ddu" path="res://assets/sound/SFX_Punchv3.wav" id="3_anoyj"]
+[ext_resource type="Texture2D" uid="uid://c4pw1v4jwl6ep" path="res://assets/burgers/textures/unmeat.png" id="4_2fl3n"]
+
+[resource]
+script = ExtResource("2_vidd2")
+type = 4
+texture = ExtResource("4_2fl3n")
+name = "Unmeat"
+icon = ExtResource("1_ubjxd")
+sfx = ExtResource("3_anoyj")
+metadata/_custom_type_script = "uid://ha2cvtfxtyu8"
